@@ -20,7 +20,7 @@ internal static class RosuHelper
     public const string Prefix = "rosu-pp:";
 
     /// <summary>What a build must answer <c>--check</c> with, or it speaks another protocol.</summary>
-    public const string Protocol = "rosu-reworks-2";
+    public const string Protocol = "rosu-reworks-3";
 
     /// <summary>Every rework the wrapper prices, oldest first, by the month it went live.</summary>
     public static readonly string[] Reworks =
@@ -164,7 +164,8 @@ internal static class RosuHelper
         {
             start.Environment["PATH"] = $"{Path.GetDirectoryName(cargo)}{Path.PathSeparator}{Environment.GetEnvironmentVariable("PATH")}";
         }
-        foreach (var arg in new[] { "build", "--release", "--locked", "--target-dir", target }) start.ArgumentList.Add(arg);
+    foreach (var arg in new[] { "build", "--release", "--locked", "--target-dir", target })
+    start.ArgumentList.Add(arg);
         Process process;
         try
         {
@@ -289,23 +290,55 @@ internal sealed class RosuProcess : IDisposable
     /// One score: pp, stars, and aim, speed, accuracy, flashlight and reading pp. Throws with the
     /// rework's own reason when it can't price it.
     /// </summary>
-    public double[] Calculate(string rework, string beatmapPath, long[] fields)
+
+    public double[] Calculate(
+        string rework,
+        string beatmapPath,
+        long[] fields,
+        string modsJson)
     {
         lock (gate)
         {
-            if (process.HasExited) throw new InvalidOperationException("the rosu-pp calculator stopped");
-            process.StandardInput.WriteLine(string.Join('\t',
-                [rework, beatmapPath, .. fields.Select(n => n.ToString(CultureInfo.InvariantCulture))]));
-            // One that stops answering is stopped: a late answer would be taken for the next request's.
+            if (process.HasExited)
+                throw new InvalidOperationException("the rosu-pp calculator stopped");
+
+            if (fields.Length != 12)
+    throw new ArgumentException("Expected 12 score fields");
+
+            var request = new List<string>
+            {
+                rework,
+                beatmapPath,
+                fields[0].ToString(CultureInfo.InvariantCulture),
+                modsJson
+            };
+
+            request.AddRange(
+                fields.Skip(1).Select(n =>
+                    n.ToString(CultureInfo.InvariantCulture)));
+
+            process.StandardInput.WriteLine(string.Join('\t', request));
+
             if (ReadLine() is not { } answer)
             {
                 Dispose();
                 throw new TimeoutException("the rosu-pp calculator did not answer");
             }
-            if (answer.StartsWith("error ", StringComparison.Ordinal)) throw new InvalidOperationException(answer[6..]);
-            if (!answer.StartsWith("ok ", StringComparison.Ordinal)) throw new InvalidOperationException("the rosu-pp calculator answered something else");
-            var values = answer[3..].Split(' ').Select(s => double.Parse(s, CultureInfo.InvariantCulture)).ToArray();
-            if (values.Length != 7 || values.Any(v => !double.IsFinite(v))) throw new InvalidOperationException("the rosu-pp calculator answered something else");
+
+            if (answer.StartsWith("error ", StringComparison.Ordinal))
+                throw new InvalidOperationException(answer[6..]);
+
+            if (!answer.StartsWith("ok ", StringComparison.Ordinal))
+                throw new InvalidOperationException("the rosu-pp calculator answered something else");
+
+            var values = answer[3..]
+                .Split(' ')
+                .Select(s => double.Parse(s, CultureInfo.InvariantCulture))
+                .ToArray();
+
+            if (values.Length != 7 || values.Any(v => !double.IsFinite(v)))
+                throw new InvalidOperationException("the rosu-pp calculator answered something else");
+
             return values;
         }
     }
@@ -314,12 +347,15 @@ internal sealed class RosuProcess : IDisposable
     {
         try
         {
-            if (!process.HasExited) process.Kill(true);
+            if (!process.HasExited)
+                process.Kill(true);
         }
-        catch (Exception e) when (e is InvalidOperationException or System.ComponentModel.Win32Exception)
+        catch (Exception e) when (
+            e is InvalidOperationException or System.ComponentModel.Win32Exception)
         {
             /* gone */
         }
+
         process.Dispose();
     }
 }

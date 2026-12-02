@@ -1,32 +1,3 @@
-// A thin wrapper around osu!'s own difficulty and performance calculators.
-//
-// Every reimplementation of osu!'s pp algorithm lags its reworks, so this references the
-// official ppy.osu.Game.Rulesets.* packages instead. Keeping current with a rework is a
-// version bump in PpCalculator.csproj and nothing else.
-//
-// The replay is decoded by osu!'s own LegacyScoreDecoder rather than by us. That matters:
-// it sets IsLegacyScore from the replay version, populates MaximumStatistics from the
-// beatmap, fills LegacyTotalScore, and reads lazer's extended block (mods with their
-// settings). osu!stable and osu!lazer replays therefore both come out exactly as osu!
-// itself would interpret them, with no branching on our side.
-//
-// Protocol: one JSON request per line on stdin, one JSON response per line on stdout.
-// Staying resident avoids paying ~150ms of runtime startup for every score. The first line
-// out announces readiness and the osu! version whose calculators these are.
-//
-// Four kinds of request: a pp calculation (the default), `"type": "ranked"`, which asks
-// osu!'s own mod classes whether a mod combination is ranked, `"type": "judgements"`, the
-// judgement counts of a perfect play on a beatmap, for the app's pp calculator, and
-// `"type": "difficulty"`, which describes a beatmap for the ruleset and mods as song select does.
-//
-// A rosu-pp rework (Settings -> Calculator, #66) is handed in by the app as `rework`: osu!'s code
-// still reads the replay, mods and judgements, and only osu!standard's pp and stars come from the
-// rework. Every other ruleset is priced by osu! as ever. The separate helper never has one.
-//
-// A McOsu play has no replay of its own, so the app builds an osu!stable one from McOsu's
-// scores.db and hands that over like any other: the decoder still does all of the stable
-// work. What a stable replay cannot hold -- a custom speed, a difficulty override -- comes
-// alongside it as `mods`, applied after decoding.
 
 using System.Reflection;
 using System.Text.Json;
@@ -50,69 +21,39 @@ namespace OsuLocalProfiles.PpCalculator;
 
 public sealed class Request
 {
-    /// <summary>"ranked" for a ranked-mods question; absent for a pp calculation.</summary>
-    [JsonPropertyName("type")] public string? Type { get; set; }
+    [JsonPropertyName("type")]
+    public string? Type { get; set; }
 
-    /// <summary>The .osr replay to score. lazer stores these without a file extension.</summary>
-    [JsonPropertyName("replayPath")] public string ReplayPath { get; set; } = string.Empty;
+    [JsonPropertyName("replayPath")]
+    public string ReplayPath { get; set; } = string.Empty;
 
-    /// <summary>The .osu file the replay was set on, located by its MD5.</summary>
-    [JsonPropertyName("beatmapPath")] public string BeatmapPath { get; set; } = string.Empty;
+    [JsonPropertyName("beatmapPath")]
+    public string BeatmapPath { get; set; } = string.Empty;
 
-    /// <summary>
-    /// Acronyms to remove from the decoded score before calculating, so the play is scored
-    /// as if those mods had not been on.
-    /// </summary>
-    /// <remarks>
-    /// Used for Relax and Autopilot, which osu! never awards pp for. Removing the mod and
-    /// letting osu!'s own calculators score what is left produces a real osu! pp value for
-    /// a mod set the play did not literally use -- which the app labels as such. It is not
-    /// a second pp implementation: everything below this line is still osu!'s code.
-    ///
-    /// Only the mod list changes. The hit statistics, the beatmap, and the legacy handling
-    /// the decoder applied (including the Classic mod added to osu!stable replays) are all
-    /// left exactly as decoded.
-    /// </remarks>
-    [JsonPropertyName("stripMods")] public string[]? StripMods { get; set; }
+    [JsonPropertyName("stripMods")]
+    public string[]? StripMods { get; set; }
 
-    /// <summary>Ranked and judgements requests: the ruleset's legacy id (0 osu!, 1 taiko, 2 catch, 3 mania).</summary>
-    [JsonPropertyName("ruleset")] public int Ruleset { get; set; }
+    [JsonPropertyName("ruleset")]
+    public int Ruleset { get; set; }
 
-    /// <summary>
-    /// Ranked request: the mods a lazer replay recorded, with any settings the player changed.
-    /// Calculation request: the mods to score with in place of the ones the replay decoded to.
-    /// </summary>
-    /// <remarks>
-    /// For a McOsu play. McOsu writes no replay, so the app builds an osu!stable one from its
-    /// scores.db, and a stable replay's mod bitmask cannot say what McOsu can: a speed that is
-    /// not 1.5x or 0.75x, or a CS/AR/OD/HP override. Those arrive here as osu!'s own mods with
-    /// settings (Double Time at 1.2x, Difficulty Adjust), and replace the decoded list after
-    /// the decoder has done its stable work. The Classic mod it added stays.
-    /// </remarks>
-    [JsonPropertyName("mods")] public ModRequest[]? Mods { get; set; }
+    [JsonPropertyName("mods")]
+    public ModRequest[]? Mods { get; set; }
 
-    /// <summary>
-    /// Calculation request: price the play without the total score osu!stable recorded.
-    /// </summary>
-    /// <remarks>
-    /// osu! estimates a stable play's combo breaks from its total score, assuming stable's own
-    /// mod multipliers. A McOsu play at a speed its mod bits did not set, or with overridden
-    /// difficulty, recorded a total on a different footing, which would misstate the breaks.
-    /// Without it osu! estimates them from the combo, as it does for every lazer play. Only the
-    /// pp is affected: the classic score reported is still the one recorded.
-    /// </remarks>
-    [JsonPropertyName("ignoreLegacyTotalScore")] public bool IgnoreLegacyTotalScore { get; set; }
+    [JsonPropertyName("ignoreLegacyTotalScore")]
+    public bool IgnoreLegacyTotalScore { get; set; }
 
-    /// <summary>Ranked request: an osu!stable replay's mod bitmask, used in place of <see cref="Mods"/>.</summary>
-    [JsonPropertyName("legacyMods")] public long? LegacyMods { get; set; }
+    [JsonPropertyName("legacyMods")]
+    public long? LegacyMods { get; set; }
 }
 
 /// <summary>One mod as lazer writes it into a replay: an acronym and its changed settings.</summary>
 public sealed class ModRequest
 {
-    [JsonPropertyName("acronym")] public string Acronym { get; set; } = string.Empty;
+    [JsonPropertyName("acronym")]
+    public string Acronym { get; set; } = string.Empty;
 
-    [JsonPropertyName("settings")] public Dictionary<string, JsonElement>? Settings { get; set; }
+    [JsonPropertyName("settings")]
+    public Dictionary<string, JsonElement>? Settings { get; set; }
 }
 
 public static class Program
@@ -123,30 +64,27 @@ public static class Program
         DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
     };
 
-    /// <summary>
-    /// The osu! release these calculators come from -- the ppy.osu.Game package version, e.g.
-    /// 2026.730.0 -- so a stored pp value can say which algorithm produced it. The build
-    /// metadata after a '+' is a commit hash, not something a person reads.
-    /// </summary>
     private static readonly string OsuVersion =
         typeof(Beatmap).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion.Split('+')[0]
         ?? typeof(Beatmap).Assembly.GetName().Version?.ToString()
         ?? "unknown";
 
-    /// <summary>The line that announces readiness and the osu! version.</summary>
-    public static string ReadyLine() => JsonSerializer.Serialize(new { ready = true, version = OsuVersion }, JsonOptions);
+    public static string ReadyLine() =>
+        JsonSerializer.Serialize(new { ready = true, version = OsuVersion }, JsonOptions);
 
     /// <summary>
-    /// One request line answered with one response line: the whole protocol. Called by the loop
-    /// below for the separate helper, and directly by the C# port of the app (docs/csharp-port.md,
-    /// phase 3), so both answer with the same code.
+    /// One request line answered with one response line.
+    /// The rework callback receives the beatmap path, score fields and complete lazer mods JSON.
     /// </summary>
-    public static string Respond(string line, Func<string, long[], double[]>? rework = null)
+    public static string Respond(
+        string line,
+        Func<string, long[], string, double[]>? rework = null)
     {
         try
         {
             var request = JsonSerializer.Deserialize<Request>(line, JsonOptions)
                           ?? throw new InvalidOperationException("empty request");
+
             object result = request.Type switch
             {
                 null => Calculate(request, rework),
@@ -155,24 +93,30 @@ public static class Program
                 "difficulty" => Difficulty(request, rework),
                 _ => throw new ArgumentException($"unknown request type {request.Type}"),
             };
+
             return JsonSerializer.Serialize(result, JsonOptions);
         }
         catch (Exception ex)
         {
-            return JsonSerializer.Serialize(new { ok = false, error = ex.Message }, JsonOptions);
+            return JsonSerializer.Serialize(
+                new { ok = false, error = ex.Message },
+                JsonOptions
+            );
         }
     }
 
     public static int Main()
     {
-        // Announce readiness so the caller does not race the first request.
         Console.Out.WriteLine(ReadyLine());
         Console.Out.Flush();
 
         string? line;
+
         while ((line = Console.In.ReadLine()) != null)
         {
-            if (line.Length == 0) continue;
+            if (line.Length == 0)
+                continue;
+
             Console.Out.WriteLine(Respond(line));
             Console.Out.Flush();
         }
@@ -181,30 +125,41 @@ public static class Program
     }
 
     /// <summary>
-    /// osu!standard mods as a rosu-pp rework takes them: osu!'s own legacy bits. A mod those can't
-    /// carry, or one with its settings changed, is refused rather than priced as something else.
-    /// Classic says nothing a stable play's bits don't, and a lazer play's goes as its own flag.
+    /// Converts the mods to the legacy bitmask used by historical rosu-pp reworks.
+    /// Modern reworks receive the complete mods separately through ReworkModsJson.
     /// </summary>
-    private static long ReworkModBits(Ruleset ruleset, Mod[] mods, bool legacy)
+    private static long ReworkModBits(Ruleset ruleset, Mod[] mods)
     {
         var bits = ruleset.ConvertToLegacyMods(mods);
-        var represented = ruleset.ConvertFromLegacyMods(bits).Select(m => m.Acronym).ToHashSet();
-        foreach (var mod in mods)
-        {
-            if (mod is ModClassic && (legacy || mod.UsesDefaultConfiguration)) continue;
-            if (!represented.Contains(mod.Acronym) || !mod.UsesDefaultConfiguration)
-            {
-                throw new ArgumentException($"the rework can't price {mod.Acronym}{(mod.UsesDefaultConfiguration ? "" : " with its settings changed")}");
-            }
-        }
+
         return (long)bits;
     }
 
-    private static object Calculate(Request request, Func<string, long[], double[]>? rework)
+    /// <summary>
+    /// Serializes osu!'s actual mod objects, including non-default settings,
+    /// into the JSON representation expected by rosu-mods.
+    ///
+    /// Examples:
+    /// DT with speed_change = 1.25
+    /// DA with custom approach_rate, overall_difficulty, circle_size and drain_rate
+    /// </summary>
+    private static string ReworkModsJson(IEnumerable<Mod> mods)
+    {
+        var apiMods = mods
+            .Select(mod => new APIMod(mod))
+            .ToArray();
+
+        return Newtonsoft.Json.JsonConvert.SerializeObject(apiMods);
+    }
+
+    private static object Calculate(
+        Request request,
+        Func<string, long[], string, double[]>? rework)
     {
         var working = new ProcessorWorkingBeatmap(request.BeatmapPath);
 
         Score score;
+
         using (var stream = File.OpenRead(request.ReplayPath))
             score = new HelperScoreDecoder(working).Parse(stream);
 
@@ -214,90 +169,129 @@ public static class Program
         if (request.Mods != null)
         {
             var classic = scoreInfo.Mods.OfType<ModClassic>();
-            scoreInfo.Mods = BuildMods(ruleset, request.Mods).Concat(classic).ToArray();
+
+            scoreInfo.Mods = BuildMods(ruleset, request.Mods)
+                .Concat(classic)
+                .ToArray();
         }
 
         var stripped = false;
+
         if (request.StripMods is { Length: > 0 })
         {
-            var strip = new HashSet<string>(request.StripMods, StringComparer.OrdinalIgnoreCase);
-            var kept = scoreInfo.Mods.Where(m => !strip.Contains(m.Acronym)).ToArray();
+            var strip = new HashSet<string>(
+                request.StripMods,
+                StringComparer.OrdinalIgnoreCase
+            );
+
+            var kept = scoreInfo.Mods
+                .Where(m => !strip.Contains(m.Acronym))
+                .ToArray();
+
             stripped = kept.Length != scoreInfo.Mods.Length;
-            // Assigning always would rewrite the mod list even when nothing was removed,
-            // which is a needless round trip through APIMods.
-            if (stripped) scoreInfo.Mods = kept;
+
+            if (stripped)
+                scoreInfo.Mods = kept;
         }
 
-        var difficulty = ruleset.CreateDifficultyCalculator(working).Calculate(scoreInfo.Mods);
+        var difficulty = ruleset
+            .CreateDifficultyCalculator(working)
+            .Calculate(scoreInfo.Mods);
 
         var legacyTotalScore = scoreInfo.LegacyTotalScore;
-        if (request.IgnoreLegacyTotalScore) scoreInfo.LegacyTotalScore = null;
-        // A rosu-pp rework, for osu!standard alone: pp, stars, and aim, speed, accuracy, flashlight and reading.
+
+        if (request.IgnoreLegacyTotalScore)
+            scoreInfo.LegacyTotalScore = null;
+
+        // A rosu-pp rework, for osu!standard alone.
         double[]? reworked = null;
+
         if (rework is not null && scoreInfo.Ruleset.OnlineID == 0)
         {
-            long Hits(HitResult hit) => scoreInfo.Statistics.GetValueOrDefault(hit);
-            reworked = rework(request.BeatmapPath,
-            [
-                ReworkModBits(ruleset, scoreInfo.Mods, scoreInfo.IsLegacyScore), scoreInfo.MaxCombo,
-                Hits(HitResult.Great), Hits(HitResult.Ok), Hits(HitResult.Meh), Hits(HitResult.Miss),
-                scoreInfo.IsLegacyScore ? 0 : 1, Hits(HitResult.SliderTailHit), Hits(HitResult.LargeTickHit),
-                Hits(HitResult.SmallTickHit), scoreInfo.LegacyTotalScore ?? 0, scoreInfo.Mods.Any(m => m is ModClassic) ? 1 : 0,
-            ]);
+            long Hits(HitResult hit) =>
+                scoreInfo.Statistics.GetValueOrDefault(hit);
+
+            var modsJson = ReworkModsJson(scoreInfo.Mods);
+
+            reworked = rework(
+                request.BeatmapPath,
+                [
+                    ReworkModBits(ruleset, scoreInfo.Mods),
+                    scoreInfo.MaxCombo,
+                    Hits(HitResult.Great),
+                    Hits(HitResult.Ok),
+                    Hits(HitResult.Meh),
+                    Hits(HitResult.Miss),
+                    scoreInfo.IsLegacyScore ? 0 : 1,
+                    Hits(HitResult.SliderTailHit),
+                    Hits(HitResult.LargeTickHit),
+                    Hits(HitResult.SmallTickHit),
+                    scoreInfo.LegacyTotalScore ?? 0,
+                    scoreInfo.Mods.Any(m => m is ModClassic) ? 1 : 0,
+                ],
+                modsJson
+            );
         }
-        var performance = reworked is null ? ruleset.CreatePerformanceCalculator()?.Calculate(scoreInfo, difficulty) : null;
+
+        var performance = reworked is null
+            ? ruleset.CreatePerformanceCalculator()?.Calculate(scoreInfo, difficulty)
+            : null;
+
         scoreInfo.LegacyTotalScore = legacyTotalScore;
 
         return new
         {
             ok = true,
             stripped,
+
             stars = reworked?[1] ?? difficulty.StarRating,
+
             maxCombo = difficulty.MaxCombo,
-            // osu!'s own values, so they can be cross-checked against ours.
+
             accuracy = scoreInfo.Accuracy,
             combo = scoreInfo.MaxCombo,
             rank = scoreInfo.Rank.ToString(),
-            // The same play on osu!'s two scales, both as osu! itself computes them.
+
             standardisedScore = scoreInfo.GetDisplayScore(ScoringMode.Standardised),
             classicScore = scoreInfo.GetDisplayScore(ScoringMode.Classic),
-            // Set by the decoder for a stable replay: the number stable itself recorded.
+
             legacyTotalScore = scoreInfo.LegacyTotalScore,
             isLegacy = scoreInfo.IsLegacyScore,
-            mods = scoreInfo.Mods.Select(m => m.Acronym).ToArray(),
+
+            mods = scoreInfo.Mods
+                .Select(m => m.Acronym)
+                .ToArray(),
+
             pp = reworked?[0] ?? performance?.Total,
-            // The pp's own parts -- aim, speed, accuracy, flashlight and reading in
-            // osu!standard -- under the names osu! displays them by. Total is left out: it is
-            // `pp` above. The parts are not a plain sum of it; osu! combines them its own way.
+
             breakdown = reworked is not null
                 ? new[] { "Aim", "Speed", "Accuracy", "Flashlight", "Reading" }
-                    .Select((name, i) => new { key = name, name, pp = reworked[i + 2] })
+                    .Select((name, i) => new
+                    {
+                        key = name,
+                        name,
+                        pp = reworked[i + 2]
+                    })
                     .Where(part => part.pp != 0)
                     .ToArray()
                 : performance?.GetAttributesForDisplay()
                     .Where(a => a.PropertyName != nameof(performance.Total))
-                    .Select(a => new { key = a.PropertyName, name = a.DisplayName, pp = a.Value })
+                    .Select(a => new
+                    {
+                        key = a.PropertyName,
+                        name = a.DisplayName,
+                        pp = a.Value
+                    })
                     .ToArray(),
-            // Priced by the rework rather than by osu!, so the app labels it so.
+
             rework = reworked is not null,
             version = OsuVersion,
         };
     }
 
     /// <summary>
-    /// Whether osu! ranks a mod combination: osu!'s own <see cref="Mod.Ranked"/> on each mod,
-    /// built the way osu! builds it from a replay.
+    /// Whether osu! ranks a mod combination.
     /// </summary>
-    /// <remarks>
-    /// Which mods are ranked differs by ruleset (Mirror only in mania, Hard Rock everywhere
-    /// but mania) and by setting (a changed speed unranks Double Time; a changed pitch does
-    /// not), and osu! changes the list between releases. Asking osu! keeps all of that in one
-    /// place. Needs no beatmap, so it answers for plays whose .osu is not on disk.
-    ///
-    /// An osu!stable bitmask goes through osu!'s own legacy conversion. The Classic mod the
-    /// replay decoder adds to stable plays is deliberately not part of this: osu! ranks stable
-    /// plays, while a lazer player choosing Classic is unranked.
-    /// </remarks>
     private static object Ranked(Request request)
     {
         var ruleset = RulesetFor(request.Ruleset);
@@ -306,7 +300,10 @@ public static class Program
             ? ruleset.ConvertFromLegacyMods((LegacyMods)bits).ToArray()
             : BuildMods(ruleset, request.Mods ?? Array.Empty<ModRequest>());
 
-        var unranked = mods.Where(m => !m.Ranked).Select(m => m.Acronym).ToArray();
+        var unranked = mods
+            .Where(m => !m.Ranked)
+            .Select(m => m.Acronym)
+            .ToArray();
 
         return new
         {
@@ -318,55 +315,95 @@ public static class Program
     }
 
     /// <summary>
-    /// A beatmap as osu!'s song select describes it for the ruleset and mods: its star rating, length,
-    /// BPM, circles and sliders, and the ruleset's own difficulty settings (<c>GetBeatmapAttributesForDisplay</c>: mania's
-    /// key count, and AR and OD as a rate mod makes them feel), each before and after the mods.
+    /// A beatmap as osu!'s song select describes it for a ruleset and mods.
     /// </summary>
-    private static object Difficulty(Request request, Func<string, long[], double[]>? rework)
+    private static object Difficulty(
+        Request request,
+        Func<string, long[], string, double[]>? rework)
     {
         var ruleset = RulesetFor(request.Ruleset);
         var working = new ProcessorWorkingBeatmap(request.BeatmapPath);
-        var mods = BuildMods(ruleset, request.Mods ?? Array.Empty<ModRequest>());
-        var attributes = ruleset.CreateDifficultyCalculator(working).Calculate(mods);
-        var playable = working.GetPlayableBeatmap(ruleset.RulesetInfo, mods);
+
+        var mods = BuildMods(
+            ruleset,
+            request.Mods ?? Array.Empty<ModRequest>()
+        );
+
+        var attributes = ruleset
+            .CreateDifficultyCalculator(working)
+            .Calculate(mods);
+
+        var playable = working.GetPlayableBeatmap(
+            ruleset.RulesetInfo,
+            mods
+        );
+
         double rate = osu.Game.Utils.ModUtils.CalculateRateWithMods(mods);
 
-        // What osu! records of a beatmap when it imports one (BeatmapUpdater), which mania's key count
-        // for a converted beatmap is worked out from.
         var info = working.BeatmapInfo;
         var source = working.Beatmap;
+
         info.TotalObjectCount = source.HitObjects.Count;
-        info.EndTimeObjectCount = source.HitObjects.Count(h => h is osu.Game.Rulesets.Objects.Types.IHasDuration);
 
-        // Circles and sliders as the .osu file has them, which is what osu-web counts: mania's hold
-        // notes with the sliders, and the beatmap's own whatever ruleset it is played in.
-        var types = source.HitObjects.OfType<osu.Game.Rulesets.Objects.Legacy.IHasLegacyHitObjectType>().Select(h => h.LegacyType).ToList();
+        info.EndTimeObjectCount = source.HitObjects.Count(
+            h => h is osu.Game.Rulesets.Objects.Types.IHasDuration
+        );
 
-        // A rework's own star rating, for osu!standard: a perfect play, which stars don't depend on.
-        var stars = rework is not null && request.Ruleset == 0
-            ? rework(request.BeatmapPath,
-            [
-                ReworkModBits(ruleset, mods, false), attributes.MaxCombo, source.HitObjects.Count, 0, 0, 0, 1,
-                types.Count(t => t.HasFlag(LegacyHitObjectType.Slider)), 0, 0, 0, mods.Any(m => m is ModClassic) ? 1 : 0,
-            ])[1]
-            : attributes.StarRating;
+        var types = source.HitObjects
+            .OfType<osu.Game.Rulesets.Objects.Legacy.IHasLegacyHitObjectType>()
+            .Select(h => h.LegacyType)
+            .ToList();
+
+        // A rework's own star rating, for osu!standard.
+        var stars = attributes.StarRating;
+
+        if (rework is not null && request.Ruleset == 0)
+        {
+            stars = rework(
+                request.BeatmapPath,
+                [
+                    ReworkModBits(ruleset, mods),
+                    attributes.MaxCombo,
+                    source.HitObjects.Count,
+                    0, 0, 0, 1,
+                    types.Count(t => t.HasFlag(LegacyHitObjectType.Slider)),
+                    0, 0, 0,
+                    mods.Any(m => m is ModClassic) ? 1 : 0,
+                ],
+                ReworkModsJson(mods)
+            )[1];
+        }
 
         return new
         {
             ok = true,
             stars,
+
             maxCombo = attributes.MaxCombo,
-            // As osu-web's beatmapset page has it: from the start of the song to the end of its last object.
+
             lengthMs = BeatmapExtensions.CalculatePlayableBounds(playable.HitObjects).end / rate,
+
             bpm = 60000 / playable.GetMostCommonBeatLength() * rate,
-            circles = types.Count(t => t.HasFlag(LegacyHitObjectType.Circle)),
-            sliders = types.Count(t => (t & (LegacyHitObjectType.Slider | LegacyHitObjectType.Hold)) != 0),
+
+            circles = types.Count(
+                t => t.HasFlag(LegacyHitObjectType.Circle)
+            ),
+
+            sliders = types.Count(
+                t => (t & (LegacyHitObjectType.Slider | LegacyHitObjectType.Hold)) != 0
+            ),
+
 #if !OSU_SOURCE_LACKS_DISPLAY_ATTRIBUTES
             settings = ruleset.GetBeatmapAttributesForDisplay(info, mods)
-                .Select(a => new { acronym = a.Acronym, original = a.OriginalValue, adjusted = a.AdjustedValue, max = a.MaxValue })
+                .Select(a => new
+                {
+                    acronym = a.Acronym,
+                    original = a.OriginalValue,
+                    adjusted = a.AdjustedValue,
+                    max = a.MaxValue
+                })
                 .ToList(),
 #else
-            // A build from osu! source older than this (SourceHelper.SourceFeatures): as its song select had them.
             settings = SongSelectSettings(request.Ruleset, ruleset, info, mods, playable, rate),
 #endif
             version = OsuVersion,
@@ -374,37 +411,61 @@ public static class Program
     }
 
 #if OSU_SOURCE_LACKS_DISPLAY_ATTRIBUTES
-    /// <summary>
-    /// The settings song select showed before <c>GetBeatmapAttributesForDisplay</c> (osu! 2025.804.0),
-    /// worked out as it did from osu! 2023.1218.0: the mods applied to the beatmap's own, then adjusted
-    /// for the rate by the ruleset (<c>GetRateAdjustedDisplayDifficulty</c>), in the rows the ruleset
-    /// shows now. Older source, and the few weeks of 2025 between the two methods, show none.
-    /// </summary>
-    private static List<object> SongSelectSettings(int legacyId, Ruleset ruleset, BeatmapInfo info, Mod[] mods, IBeatmap playable, double rate)
+    private static List<object> SongSelectSettings(
+        int legacyId,
+        Ruleset ruleset,
+        BeatmapInfo info,
+        Mod[] mods,
+        IBeatmap playable,
+        double rate)
     {
 #if !OSU_SOURCE_LACKS_RATE_ADJUSTED_DIFFICULTY
         var original = info.Difficulty;
         var withMods = new BeatmapDifficulty(original);
-        foreach (var mod in mods.OfType<IApplicableToDifficulty>()) mod.ApplyToDifficulty(withMods);
-        var shown = ruleset.GetRateAdjustedDisplayDifficulty(withMods, rate);
 
-        object Row(string acronym, double before, double after, double max = 10) =>
-            new { acronym, original = before, adjusted = after, max };
+        foreach (var mod in mods.OfType<IApplicableToDifficulty>())
+            mod.ApplyToDifficulty(withMods);
+
+        var shown = ruleset.GetRateAdjustedDisplayDifficulty(
+            withMods,
+            rate
+        );
+
+        object Row(
+            string acronym,
+            double before,
+            double after,
+            double max = 10) =>
+            new
+            {
+                acronym,
+                original = before,
+                adjusted = after,
+                max
+            };
+
         var cs = Row("CS", original.CircleSize, shown.CircleSize);
         var ar = Row("AR", original.ApproachRate, shown.ApproachRate);
         var od = Row("OD", original.OverallDifficulty, shown.OverallDifficulty);
         var hp = Row("HP", original.DrainRate, shown.DrainRate);
+
         switch (legacyId)
         {
             case 1:
                 return [od, hp];
+
             case 2:
                 return [cs, ar, hp];
+
             case 3:
-                // The key count without mods, and the columns the beatmap has with them.
                 int keys = ((ILegacyRuleset)ruleset).GetKeyCount(info);
-                int columns = playable is osu.Game.Rulesets.Mania.Beatmaps.ManiaBeatmap mania ? mania.TotalColumns : keys;
+
+                int columns = playable is osu.Game.Rulesets.Mania.Beatmaps.ManiaBeatmap mania
+                    ? mania.TotalColumns
+                    : keys;
+
                 return [Row("KC", keys, columns, 18), od, hp];
+
             default:
                 return [cs, ar, od, hp];
         }
@@ -415,28 +476,36 @@ public static class Program
 #endif
 
     /// <summary>
-    /// The judgements of a perfect play, counted as osu!stable's results screen counts them, on the
-    /// beatmap as osu! converts it for the ruleset and mods: the pp calculator's starting point.
+    /// The judgements of a perfect play, counted as osu!stable's results screen counts them.
     /// </summary>
-    /// <remarks>
-    /// osu! and mania judge each object once in stable, a hold note included, so it is the object
-    /// count. taiko and catch are counted from osu!'s own judgements, nested objects included: a
-    /// taiko note is Great (drumroll ticks and swells are bonus), and catch's fruits, drops and
-    /// droplets are Great, LargeTickHit and SmallTickHit, stable's 300s, 100s and 50s. lazer judges a
-    /// mania hold note's head and tail apart, so a lazer play's perfect judgements are counted too.
-    /// </remarks>
     private static object Judgements(Request request)
     {
         var ruleset = RulesetFor(request.Ruleset);
         var working = new ProcessorWorkingBeatmap(request.BeatmapPath);
-        var mods = BuildMods(ruleset, request.Mods ?? Array.Empty<ModRequest>());
-        var playable = working.GetPlayableBeatmap(ruleset.RulesetInfo, mods);
 
-        int great = 0, largeTicks = 0, smallTicks = 0, sliderTails = 0, lazerPerfect = 0;
+        var mods = BuildMods(
+            ruleset,
+            request.Mods ?? Array.Empty<ModRequest>()
+        );
+
+        var playable = working.GetPlayableBeatmap(
+            ruleset.RulesetInfo,
+            mods
+        );
+
+        int great = 0;
+        int largeTicks = 0;
+        int smallTicks = 0;
+        int sliderTails = 0;
+        int lazerPerfect = 0;
+
         if (request.Ruleset is 3)
         {
             great = playable.HitObjects.Count;
-            lazerPerfect = playable.HitObjects.SelectMany(Flatten).Count(h => h.CreateJudgement().MaxResult == HitResult.Perfect);
+
+            lazerPerfect = playable.HitObjects
+                .SelectMany(Flatten)
+                .Count(h => h.CreateJudgement().MaxResult == HitResult.Perfect);
         }
         else
         {
@@ -444,54 +513,100 @@ public static class Program
             {
                 switch (hitObject.CreateJudgement().MaxResult)
                 {
-                    case HitResult.Great: great++; break;
-                    case HitResult.LargeTickHit: largeTicks++; break;
-                    case HitResult.SmallTickHit: smallTicks++; break;
-                    case HitResult.SliderTailHit: sliderTails++; break;
+                    case HitResult.Great:
+                        great++;
+                        break;
+
+                    case HitResult.LargeTickHit:
+                        largeTicks++;
+                        break;
+
+                    case HitResult.SmallTickHit:
+                        smallTicks++;
+                        break;
+
+                    case HitResult.SliderTailHit:
+                        sliderTails++;
+                        break;
                 }
             }
-            // osu!stable judges each object once, a slider included: the head is Great only without Classic.
-            if (request.Ruleset is 0) great = playable.HitObjects.Count;
+
+            if (request.Ruleset is 0)
+                great = playable.HitObjects.Count;
         }
 
         return new
         {
             ok = true,
-            // By the replay counter each sits in: mania's perfect judgement is stable's MAX, its geki.
+
             counts = request.Ruleset switch
             {
-                2 => new Dictionary<string, int> { ["c300"] = great, ["c100"] = largeTicks, ["c50"] = smallTicks },
-                3 => new Dictionary<string, int> { ["geki"] = great },
-                _ => new Dictionary<string, int> { ["c300"] = great },
+                2 => new Dictionary<string, int>
+                {
+                    ["c300"] = great,
+                    ["c100"] = largeTicks,
+                    ["c50"] = smallTicks
+                },
+
+                3 => new Dictionary<string, int>
+                {
+                    ["geki"] = great
+                },
+
+                _ => new Dictionary<string, int>
+                {
+                    ["c300"] = great
+                },
             },
-            // What lazer judges otherwise: in osu!, its sliders' ends and ticks besides each object (repeats
-            // included); in mania, each note and each hold note's head and tail.
+
             lazer = request.Ruleset switch
             {
-                0 => new Dictionary<string, int> { ["slider_tail_hit"] = sliderTails, ["large_tick_hit"] = largeTicks },
-                3 => new Dictionary<string, int> { ["perfect"] = lazerPerfect },
+                0 => new Dictionary<string, int>
+                {
+                    ["slider_tail_hit"] = sliderTails,
+                    ["large_tick_hit"] = largeTicks
+                },
+
+                3 => new Dictionary<string, int>
+                {
+                    ["perfect"] = lazerPerfect
+                },
+
                 _ => null,
             },
+
             version = OsuVersion,
         };
     }
 
-    private static IEnumerable<osu.Game.Rulesets.Objects.HitObject> Flatten(osu.Game.Rulesets.Objects.HitObject hitObject) =>
-        hitObject.NestedHitObjects.SelectMany(Flatten).Prepend(hitObject);
+    private static IEnumerable<osu.Game.Rulesets.Objects.HitObject> Flatten(
+        osu.Game.Rulesets.Objects.HitObject hitObject) =>
+        hitObject.NestedHitObjects
+            .SelectMany(Flatten)
+            .Prepend(hitObject);
 
     /// <summary>
-    /// osu!'s own mod objects, built the way osu! builds them from a lazer replay. An acronym
-    /// this ruleset does not have comes back as osu!'s UnknownMod, which is not ranked.
+    /// osu!'s own mod objects, built the way osu! builds them from a lazer replay.
     /// </summary>
-    private static Mod[] BuildMods(Ruleset ruleset, IEnumerable<ModRequest> mods) =>
-        mods.Select(m => new APIMod { Acronym = m.Acronym, Settings = SettingValues(m.Settings) }.ToMod(ruleset))
+    private static Mod[] BuildMods(
+        Ruleset ruleset,
+        IEnumerable<ModRequest> mods) =>
+        mods.Select(m => new APIMod
+            {
+                Acronym = m.Acronym,
+                Settings = SettingValues(m.Settings)
+            }
+            .ToMod(ruleset))
             .ToArray();
 
     /// <summary>JSON setting values as the plain values osu!'s bindables parse.</summary>
-    private static Dictionary<string, object> SettingValues(Dictionary<string, JsonElement>? settings)
+    private static Dictionary<string, object> SettingValues(
+        Dictionary<string, JsonElement>? settings)
     {
         var values = new Dictionary<string, object>();
-        if (settings == null) return values;
+
+        if (settings == null)
+            return values;
 
         foreach (var (name, value) in settings)
         {
@@ -499,10 +614,17 @@ public static class Program
             {
                 JsonValueKind.True => true,
                 JsonValueKind.False => false,
-                // Whole numbers stay integral so an enum setting written as a number parses.
-                JsonValueKind.Number => value.TryGetInt64(out long whole) ? whole : value.GetDouble(),
+
+                JsonValueKind.Number =>
+                    value.TryGetInt64(out long whole)
+                        ? whole
+                        : value.GetDouble(),
+
                 JsonValueKind.String => value.GetString()!,
-                _ => throw new ArgumentException($"setting {name} has an unsupported value"),
+
+                _ => throw new ArgumentException(
+                    $"setting {name} has an unsupported value"
+                ),
             };
         }
 
@@ -520,8 +642,7 @@ public static class Program
 }
 
 /// <summary>
-/// A <see cref="LegacyScoreDecoder"/> pinned to one already-loaded beatmap, so decoding
-/// never needs a beatmap database to look the map up by hash.
+/// A LegacyScoreDecoder pinned to one already-loaded beatmap.
 /// </summary>
 public sealed class HelperScoreDecoder : LegacyScoreDecoder
 {
@@ -544,7 +665,7 @@ public sealed class HelperScoreDecoder : LegacyScoreDecoder
     protected override WorkingBeatmap GetBeatmap(string md5Hash) => beatmap;
 }
 
-/// <summary>A <see cref="WorkingBeatmap"/> backed by a .osu file on disk.</summary>
+/// <summary>A WorkingBeatmap backed by a .osu file on disk.</summary>
 public sealed class ProcessorWorkingBeatmap : WorkingBeatmap
 {
     private readonly Beatmap beatmap;
@@ -564,12 +685,17 @@ public sealed class ProcessorWorkingBeatmap : WorkingBeatmap
     {
         using var stream = File.OpenRead(filename);
         using var reader = new LineBufferedReader(stream);
+
         return Decoder.GetDecoder<Beatmap>(reader).Decode(reader);
     }
 
     protected override osu.Game.Skinning.ISkin GetSkin() => null!;
+
     public override Stream GetStream(string storagePath) => null!;
+
     protected override IBeatmap GetBeatmap() => beatmap;
+
     public override osu.Framework.Graphics.Textures.Texture GetBackground() => null!;
+
     protected override osu.Framework.Audio.Track.Track GetBeatmapTrack() => null!;
 }
