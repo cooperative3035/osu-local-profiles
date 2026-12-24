@@ -221,17 +221,6 @@ account, and has **Keep Favorite Beatmaps the same on every profile**.
 Deleting a profile deletes its scores and asks for confirmation. The last profile can't be deleted;
 use **Reset this profile** at the end of Edit profile instead.
 
-### Watching an osu! profile
-
-Under **Options -> Profiles**, type a username or paste a profile link under **Watch an osu! profile**
-and press **Watch**. It opens that player's osu! profile here with osu!'s own figures: global and
-country ranking, rank history, pp, play count, top plays, medals and me!. It can be your own account or
-anyone's.
-
-It's read only and separate from your profiles. Plays you set while looking at one are still recorded
-to the profile you were on, and **Back to** returns there. It's read from osu! again when you open it
-and the copy is over an hour old, or when you press **Refresh**.
-
 ### Editing the profile
 
 Under *Edit profile*, or click the avatar or the name:
@@ -911,9 +900,9 @@ even after you reconnect, which is why the app reads local files.
 | host | what for | if it fails |
 |---|---|---|
 | `assets.ppy.sh` | cover art and medal icons, and a linked account's banner | a drawn placeholder |
-| `a.ppy.sh` | a linked account's avatar, when you import it, and a watched profile's | it says so |
+| `a.ppy.sh` | a linked account's avatar, when you import it | it says so |
 | `b.ppy.sh` | a favourite's audio preview, when you press play | no preview |
-| `osu.ppy.sh` | Look up, imports, a watched profile when you open it, score links, a new favourite's details, downloading a beatmap a score needs, and, with your own account linked, where your plays placed (at launch and after a play) | it says so, or Recent waits for the next try |
+| `osu.ppy.sh` | Look up, imports, score links, a new favourite's details, downloading a beatmap a score needs, and, with your own account linked, where your plays placed (at launch and after a play) | it says so, or Recent waits for the next try |
 | GitHub | the update check, patch notes and the update download; with **Host on GitHub Pages** connected, publishing your page | no update notice; the page isn't published and it says why |
 | Google | with **Back up to Google Drive** connected, signing in and uploading backups | no backup, and it says why |
 | `data.ppy.sh` | the rank curves, at most once a day while **Update global rank estimates** is on | the curves it has keep working |

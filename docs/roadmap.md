@@ -100,7 +100,7 @@ does not have to make it again.
 | 5.86 | Scores: every score, sorted, filtered and exported        | done   |
 | 5.87 | First Place Ranks                                         | done   |
 | 5.88 | Torii's and Ritsu's mods                                  | done   |
-| 5.89 | Watch profiles: an osu! account, read only                | done   |
+| 5.89 | Watch profiles: an osu! account, read only                | todo   |
 
 ## Constraints on every item
 
@@ -1921,7 +1921,7 @@ locations. Torii and Ritsu can also use lazer's own folder in place.
 
 ## 5.89 - Watch profiles: an osu! account, read only
 
-**Status:** done. Decided in the review of [#71](https://github.com/jonathant09/osu-local-profiles/pull/71), which showed osu!'s statistics in place of a profile's own.
+**Status:** todo. Needs the owner's own thought and design before any more is built. Decided in the review of [#71](https://github.com/jonathant09/osu-local-profiles/pull/71), which showed osu!'s statistics in place of a profile's own.
 
 A profile kind of its own that shows an osu! account as osu! has it (pp, ranks, play count, play
 time, rank history) and records nothing. Every profile today is local: its figures are worked out
@@ -1941,14 +1941,22 @@ figures and its own can never be mixed on one page.
   level, rank history or first places: those are the profile's own.
 - **A local profile may copy from a watch profile once**, at its start or when asked, as Import
   from osu! does today, never kept in step with it.
-- **How often it asks osu!: when its page is opened and the copy is over an hour old, and on
-  Refresh.** Never in the background. A read is five to nine requests, one ruleset at a time, through
-  `OsuWeb`'s gate.
-- **It isn't a row in `profiles`.** An account being watched is in `watched_accounts`, and its page
-  is the app's own page at `?watch=<user id>`, read only as a shared copy is. So the profile being
-  recorded to never changes while one is open, and no write, import, total or ranking can reach one.
-- **What it shows is what osu! shows publicly:** ranks, rank history, pp, play count and time,
-  accuracy, grades, level, top, pinned, first place and recent plays, most played, play history,
-  recent leaderboard places, medals (the app's own groups) and me!. Favourites and mapped beatmaps are
-  left out, since each would add requests. A score opens on osu!.
-- **Left for later:** one in Rankings beside the local profiles, and copying one into a local profile.
+- **Not decided: how often a watch profile asks osu!.** AGENTS.md allows no polling; a linked
+  profile's details are fetched once a day. Something like "when its page is opened and the copy is
+  older than an hour, and on Refresh" would keep to one request at a time through `OsuWeb`'s gate.
+
+### A first version, built and removed on 2026-12-24
+
+Built in one go without the owner's design, and taken out before any release. The code is in
+`7cf8e31` (`git show 7cf8e31`), to take from or ignore. Ask the owner what it should be first.
+
+- **What it did:** Options -> Profiles took a username or link, and the app's own page opened at
+  `?watch=<user id>`, read only as a shared copy is, with a strip to refresh or go back.
+- **What held up:** the account was kept apart from `profiles`, so no play, import, total or ranking
+  could reach it. osu!'s public profile page and the lists under it gave ranks, rank history, pp, play
+  count, grades, medals, me! and the top, pinned, first place and recent plays with no login, in five to
+  nine requests. It asked only when opened with a copy over an hour old, or on Refresh.
+- **What it left out:** favourites, mapped beatmaps, Rankings, and copying into a local profile.
+- **Open for the owner:** what it is for (your own account, other players, or both), where it lives and
+  how it is reached, how it should look beside a local profile, whether it belongs in Rankings, and how
+  often it may ask osu!.

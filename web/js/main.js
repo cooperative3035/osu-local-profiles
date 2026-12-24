@@ -5,7 +5,7 @@
  * refetch followed by a re-render of the affected block, which is plenty for a page that
  * changes once every few minutes when a play lands.
  */
-import { assetUrl, isStatic, snapshot, watching } from './static-mode.js';
+import { assetUrl, isStatic, snapshot } from './static-mode.js';
 import { reloadCustomCss } from './custom-css.js';
 import {
   MODE_NAMES,
@@ -809,8 +809,7 @@ function renderStats(next, medalTotal, imported) {
           pp: fmtPp(stats.bonusPp),
           ...maps,
         });
-  // osu! doesn't say how its total divides.
-  $('totalPp').title = watching ? '' : t('stats.ppTitle', {
+  $('totalPp').title = t('stats.ppTitle', {
     pp: fmtPp(stats.weightedPp),
     bonus,
   });
@@ -882,7 +881,7 @@ function renderRank(data) {
             ? t('rank.sampleSize', { n: fmt(data.rankSource.sampled) })
             : '')) +
       '. ' +
-      (watching ? '' : t('rank.approximate')) +
+      t('rank.approximate') +
       // The ladder is release pp; pp from the player's own source is measured against it anyway.
       (data.counting?.ppSource
         ? ` ${data.counting.ppSource.startsWith('rosu-pp ') ? t('rank.fromRework') : t('rank.fromSource')}`
@@ -1217,8 +1216,7 @@ async function loadProfile() {
         : createdOrJoined))
     : null;
   const detailChart = rankPoints.length
-    // osu!'s own graph is its last 90 days, not back to when the account was made.
-    ? rankChart(rankPoints, { startAt: !watching && Number.isFinite(rankStartAt) ? rankStartAt : null, endAt: Date.now() })
+    ? rankChart(rankPoints, { startAt: Number.isFinite(rankStartAt) ? rankStartAt : null, endAt: Date.now() })
     : ppChart(
         data.ppHistory,
         data.stats.playcount > 0 ? t('chart.noRankedPlays') : t('chart.unranked'),
@@ -1326,99 +1324,6 @@ async function loadProfile() {
   // call that cannot be forgotten when a chart moves.
   bindCharts(document);
   restoreScroll();
-  if (watching) renderWatchBar(data.readAt);
-}
-
-/* ------------------------------------------------------- watched accounts */
-
-/*
- * An osu! account shown as osu! has it (roadmap 5.89), at ?watch=<user id>. The page is the same one,
- * read only (static-mode.js). osu! is asked when a ruleset is opened with a copy over an hour old,
- * which the app decides, and on Refresh.
- */
-let watchReading = false;
-const watchModesAsked = new Set();
-
-function renderWatchBar(readAt, error = '') {
-  $('watchBar').hidden = false;
-  $('watchText').textContent = [
-    t('watch.bar', { name: profile?.name ?? '' }),
-    error ? t('watch.failed', { reason: error }) : watchReading ? t('watch.reading') : readAt ? t('watch.updated', { when: timeAgo(readAt) }) : '',
-  ].filter(Boolean).join(' ');
-  $('watchRefresh').disabled = watchReading;
-  if (!watchModesAsked.has(mode)) void refreshWatched(readAt);
-}
-
-async function refreshWatched(readAt, force = false) {
-  watchModesAsked.add(mode);
-  watchReading = true;
-  // An up to date copy is answered at once, so nothing is said for that.
-  const said = setTimeout(() => renderWatchBar(readAt), 300);
-  const asked = mode;
-  let error = '';
-  try {
-    const d = await postJson(`/api/watch/refresh?mode=${asked}${force ? '&force=1' : ''}`, {}, 'could not reach osu!');
-    watchReading = false;
-    if (d.fetched) await loadState();
-    if (d.fetched && asked === mode) return void (await loadProfile());
-  } catch (err) {
-    error = err.message;
-  } finally {
-    clearTimeout(said);
-    watchReading = false;
-  }
-  renderWatchBar(readAt, error);
-}
-$('watchRefresh').onclick = () => void refreshWatched(null, true);
-
-/** The accounts being watched, in the Profiles dialog and Settings -> Profile. */
-async function loadWatched() {
-  try {
-    const r = await fetch('/api/watch');
-    if (r.ok) renderWatched((await r.json()).accounts);
-  } catch {
-    /* the list stays as it was */
-  }
-}
-
-function renderWatched(accounts) {
-  const html = accounts.map((a) => `<div class="profile-row">
-      <a class="profile-row__name" href="?watch=${a.userId}">${escapeHtml(a.username)}${
-        a.readAt ? `<span class="profile-row__meta">${escapeHtml(t('watch.updated', { when: timeAgo(a.readAt) }))}</span>` : ''}</a>
-      <div class="profile-row__actions">
-        <button type="button" class="profile-row__delete danger" data-watch-remove="${a.userId}"
-          title="${escapeHtml(t('watch.remove'))}" aria-label="${escapeHtml(t('watch.remove'))}: ${escapeHtml(a.username)}">${TRASH_ICON}</button>
-      </div>
-    </div>`).join('');
-  for (const list of document.querySelectorAll('[data-watch-list]')) {
-    list.innerHTML = html;
-    list.hidden = accounts.length === 0;
-  }
-}
-
-for (const manager of document.querySelectorAll('[data-watch-manager]')) {
-  const query = manager.querySelector('[data-watch-query]');
-  const add = manager.querySelector('[data-watch-add]');
-  add.onclick = async () => {
-    if (!query.value.trim()) return void query.focus();
-    add.disabled = true;
-    profileHint(t('watch.reading'));
-    try {
-      const d = await postJson('/api/watch', { action: 'add', query: query.value });
-      location.assign(`?watch=${d.account.userId}`);
-    } catch (err) {
-      profileHint(err.message, true);
-    } finally {
-      add.disabled = false;
-    }
-  };
-  query.onkeydown = (e) => { if (e.key === 'Enter') add.click(); };
-  manager.addEventListener('click', (e) => {
-    const remove = e.target.closest('[data-watch-remove]');
-    if (!remove) return;
-    postJson('/api/watch', { action: 'remove', userId: Number(remove.dataset.watchRemove) })
-      .then((d) => renderWatched(d.accounts), (err) => profileHint(err.message, true));
-  });
 }
 
 /** osu-web's title for each of a mapper's lists. Literal keys, which the i18n check can see. */
@@ -1474,7 +1379,6 @@ async function loadState() {
   sharing = s.sharing ?? sharing;
   modesWithPlays = s.modesWithPlays ?? [];
   welcomeOffered = Boolean(s.welcome);
-  if (watching) $('watchBack').textContent = t('watch.back', { name: s.watching?.recording ?? '' });
   renderStarRatingNotice(Boolean(s.starRatingNotice));
   refreshOpenProfiles();
 
@@ -1493,7 +1397,7 @@ async function loadState() {
   $('footerVersion').textContent = app.version
     ? `osu! local profiles v${app.version}`
     : 'osu! local profiles';
-  if (snapshot) {
+  if (isStatic) {
     $('footerVersion').textContent += t('footer.copyAsOf', {
       date: shortDate(Date.parse(snapshot.exportedAt)),
     });
@@ -5408,7 +5312,7 @@ function openPlayMenu(button) {
   menu.querySelector('[data-act="unpin"]').hidden = !isScore || !pinned;
   // osu-web's order: pin, View Details, Download Replay -- the last only when the score has
   // a replay, which an unfinished play never does.
-  menu.querySelector('[data-act="details"]').hidden = !isScore || inCard || watching !== null;
+  menu.querySelector('[data-act="details"]').hidden = !isScore || inCard;
   menu.querySelector('[data-act="replay"]').hidden = !isScore || inCard || button.dataset.replay !== '1';
   // The card has it as a button. An unfinished play opens its beatmap, when it has one.
   menu.dataset.md5 = button.dataset.md5 ?? '';
@@ -5551,8 +5455,6 @@ $('playMenu').onclick = async (e) => {
 let scoreCardId = null;
 
 async function openScoreCard(id) {
-  // A watched account's score is only on osu!.
-  if (watching) return void window.open(`https://osu.ppy.sh/scores/${id}`, '_blank', 'noopener');
   const opening = scoreCardId !== id;
   scoreCardId = id;
   if (opening) {
@@ -6032,10 +5934,6 @@ function profileMoveButtons(p, index) {
   </div>`;
 }
 
-/** Font Awesome Free 5.15.4's trash. */
-const TRASH_ICON =
-  '<svg viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M432 32H312l-9.4-18.7A24 24 0 0 0 281.1 0H166.8a23.72 23.72 0 0 0-21.4 13.3L136 32H16A16 16 0 0 0 0 48v32a16 16 0 0 0 16 16h416a16 16 0 0 0 16-16V48a16 16 0 0 0-16-16zM53.2 467a48 48 0 0 0 47.9 45h245.8a48 48 0 0 0 47.9-45L416 128H32z"/></svg>';
-
 function renderProfiles() {
   const html = profiles
     .map((p, index) => {
@@ -6065,7 +5963,7 @@ function renderProfiles() {
           <button type="button" class="danger profile-row__delete" data-act="delete" data-id="${p.id}"
                   aria-label="${escapeHtml(deleteLabel)}"
                   title="${escapeHtml(deleteLabel)}"${canDelete ? '' : ' disabled'}>
-            ${TRASH_ICON}
+            <svg viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M432 32H312l-9.4-18.7A24 24 0 0 0 281.1 0H166.8a23.72 23.72 0 0 0-21.4 13.3L136 32H16A16 16 0 0 0 0 48v32a16 16 0 0 0 16 16h416a16 16 0 0 0 16-16V48a16 16 0 0 0-16-16zM53.2 467a48 48 0 0 0 47.9 45h245.8a48 48 0 0 0 47.9-45L416 128H32z"/></svg>
           </button>
         </div>
       </div>`;
@@ -6073,7 +5971,6 @@ function renderProfiles() {
     .join('');
   $('profileList').innerHTML = html;
   $('settingsProfileList').innerHTML = html;
-  void loadWatched();
 }
 
 async function profileAction(payload) {

@@ -81,9 +81,6 @@ internal sealed class ServerOptions
     /// <summary>Backups to Google Drive; null where nothing backs up (the tests).</summary>
     public Cloud.GoogleDrive? Drive { get; init; }
 
-    /// <summary>The osu! accounts being watched (roadmap 5.89), made with the server.</summary>
-    internal WatchedAccounts? Watched { get; set; }
-
     /// <summary>osu! API v2 once the player connects it; null where nothing can (the tests).</summary>
     public Clients.OsuApi? OsuApi { get; init; }
 
@@ -141,7 +138,6 @@ internal static partial class Server
             kestrel.Limits.MaxRequestBodySize = null;
         });
         opts.Cache ??= new ProfileCache(opts.Db);
-        opts.Watched ??= new WatchedAccounts(opts.Db, opts.Osu);
         // A newer release found while the app runs, or a download finishing: the page follows live.
         if (opts.Updater is { } updater) updater.Changed += (_, found) => opts.Events.Broadcast("update", StateApi.UpdateView(opts, found));
         // A build from the player's osu! source, or a switch: what Settings shows, as it happens.
@@ -352,8 +348,6 @@ internal static partial class Server
             await Json(context, new { ok = true });
             return;
         }
-
-        if (await Watch(context, opts, Current())) return;
 
         if (pathname == "/api/state")
         {

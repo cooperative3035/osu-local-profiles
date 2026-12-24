@@ -4819,39 +4819,6 @@ html.sticky-section-tabs {
 }
 
 /* Up and down, stacked at the row's start: quiet until pointed at. */
-a.profile-row__name {
-  color: inherit;
-}
-
-.watch-manager {
-  margin-top: 16px;
-  border-top: 1px solid hsl(var(--hsl-b3));
-}
-
-.settings-page > .profile-section:first-child .watch-manager .identity-heading {
-  margin-top: 12px;
-}
-
-/* The strip over a watched osu! profile (?watch=<user id>). */
-.watch-bar {
-  background-color: hsl(var(--hsl-b3));
-}
-
-.watch-bar__inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 10px;
-  padding-top: 8px;
-  padding-bottom: 8px;
-}
-
-.watch-bar__text {
-  flex: 1 1 240px;
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
 .profile-row__move {
   display: flex;
   flex-direction: column;

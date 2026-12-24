@@ -113,7 +113,6 @@ internal static partial class AppReset
             {
                 OsuLocalProfiles.Profiles.DeleteAll(db);
                 db.Run("DELETE FROM shared_favorite_beatmapsets");
-                db.Run("DELETE FROM watched_accounts");
                 // Start over as a new install does: welcomed, with the favourites decided afresh.
                 db.Run("DELETE FROM kv WHERE key = 'favoritesShared'");
                 ProfileData.OfferWelcome(db);

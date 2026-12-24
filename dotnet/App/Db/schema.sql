@@ -431,25 +431,4 @@ CREATE TABLE IF NOT EXISTS online_stats (
   PRIMARY KEY (profile_id, mode)
 );
 
--- The osu! accounts being watched (roadmap 5.89): shown as osu! has them, and never written to by
--- anything but a read of osu!. Not profiles, so no play, import or total can reach one. `account` is
--- the account as its public page gives it (OsuWebUser, JSON).
-CREATE TABLE IF NOT EXISTS watched_accounts (
-  user_id   INTEGER PRIMARY KEY,
-  username  TEXT NOT NULL,
-  account   TEXT NOT NULL,
-  added_at  INTEGER NOT NULL
-);
-
--- A watched account's page in each ruleset opened, as /api/profile answers one (JSON), and when it
--- was read. `shape` is the version of that answer: one the app no longer draws is read again.
-CREATE TABLE IF NOT EXISTS watched_pages (
-  user_id  INTEGER NOT NULL REFERENCES watched_accounts(user_id) ON DELETE CASCADE,
-  mode     INTEGER NOT NULL,
-  shape    INTEGER NOT NULL,
-  page     TEXT NOT NULL,
-  read_at  INTEGER NOT NULL,
-  PRIMARY KEY (user_id, mode)
-);
-
 CREATE TABLE IF NOT EXISTS kv (key TEXT PRIMARY KEY, value TEXT NOT NULL);

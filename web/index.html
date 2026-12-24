@@ -122,15 +122,6 @@
   -->
   <div class="header-nav-mobile" id="modesMobile"></div>
 
-  <!-- Over an osu! profile being watched (?watch=<user id>): whose it is, how old, and the way back. -->
-  <div class="watch-bar band" id="watchBar" hidden>
-    <div class="band__inner watch-bar__inner">
-      <span class="watch-bar__text" id="watchText" role="status"></span>
-      <button type="button" class="btn-osu-big btn-osu-big--rounded" id="watchRefresh" data-i18n="watch.refresh">Refresh</button>
-      <a class="btn-osu-big btn-osu-big--rounded" id="watchBack" href="./"></a>
-    </div>
-  </div>
-
   <div class="profile-info__bg" id="cover">
     <!--
       osu-web's `.profile-page-cover-editor-button` (`profile-edit-button.tsx`): a pencil on the
@@ -984,17 +975,6 @@
               <button id="settingsProfileStartFresh" type="button" class="primary" data-i18n="profiles.startFresh">Start fresh</button>
               <button id="settingsProfileDuplicate" type="button" data-i18n="profiles.duplicate">Duplicate</button>
               <select id="settingsProfileCopyFrom" aria-label="Profile to duplicate" data-i18n-attr="aria-label:profiles.copyFrom"></select>
-            </div>
-            <!-- osu! accounts shown read only (roadmap 5.89): drawn by renderWatched, one list wherever profiles are managed. -->
-            <div class="watch-manager" data-watch-manager>
-              <h4 class="identity-heading" data-i18n="watch.heading">Watch an osu! profile</h4>
-              <p data-i18n="watch.hint">Shows any player's osu! profile, read only.</p>
-              <div class="profile-list" data-watch-list hidden></div>
-              <div class="identity-link">
-                <input type="text" maxlength="120" data-watch-query placeholder="osu! username or profile link"
-                       aria-label="osu! username or profile link" data-i18n-attr="placeholder:watch.placeholder;aria-label:watch.placeholder">
-                <button type="button" data-watch-add data-i18n="watch.add">Watch</button>
-              </div>
             </div>
             <div class="profile-hint" id="settingsProfileHint" role="status" aria-live="polite">&nbsp;</div>
           </section>
@@ -1926,17 +1906,6 @@
       <button id="profileStartFresh" type="button" class="primary" data-i18n="profiles.startFresh">Start fresh</button>
       <button id="profileDuplicate" type="button" data-i18n="profiles.duplicate">Duplicate</button>
       <select id="profileCopyFrom" aria-label="Profile to duplicate" data-i18n-attr="aria-label:profiles.copyFrom"></select>
-    </div>
-    <!-- osu! accounts shown read only (roadmap 5.89): drawn by renderWatched, one list wherever profiles are managed. -->
-    <div class="watch-manager" data-watch-manager>
-      <h4 class="identity-heading" data-i18n="watch.heading">Watch an osu! profile</h4>
-      <p data-i18n="watch.hint">Shows any player's osu! profile, read only.</p>
-      <div class="profile-list" data-watch-list hidden></div>
-      <div class="identity-link">
-        <input type="text" maxlength="120" data-watch-query placeholder="osu! username or profile link"
-               aria-label="osu! username or profile link" data-i18n-attr="placeholder:watch.placeholder;aria-label:watch.placeholder">
-        <button type="button" data-watch-add data-i18n="watch.add">Watch</button>
-      </div>
     </div>
     <div class="profile-hint" id="profileHint" role="status" aria-live="polite">&nbsp;</div>
     <div class="actions">

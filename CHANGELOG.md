@@ -30,10 +30,6 @@
   likes better than osu!'s, to tick one by one or all at once. The first two are separate sections and
   the taller rank graph, both as they were before this version.
 
-- **Watch an osu! profile.** Add your own account or any player's under **Options → Profiles** to see
-  its osu! ranks, pp, play count, top plays and more here, read only. Plays are still recorded to your
-  own profile.
-
 - **Several profiles on GitHub Pages.** Tick the profiles to put online in **Settings → Share &
   back up**, and each gets a link of its own. The link you have now keeps working.
 

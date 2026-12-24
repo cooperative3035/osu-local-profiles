@@ -31,7 +31,6 @@ function profilesList() {
     CHEVRON_UP_PATH: '',
     CHEVRON_FLIP: '',
     profileAction: async (payload: any) => { actions.push(payload); return {}; },
-    loadWatched: async () => {},
     toast() {},
     loadState: async () => {},
     loadProfile: async () => {},
