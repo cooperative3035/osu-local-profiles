@@ -1213,10 +1213,11 @@ async function loadProfile() {
         : createdOrJoined))
     : null;
   const detailChart = rankPoints.length
-    ? rankChart(rankPoints, { startAt: Number.isFinite(rankStartAt) ? rankStartAt : null })
+    ? rankChart(rankPoints, { startAt: Number.isFinite(rankStartAt) ? rankStartAt : null, endAt: Date.now() })
     : ppChart(
         data.ppHistory,
         data.stats.playcount > 0 ? t('chart.noRankedPlays') : t('chart.unranked'),
+        { endAt: Date.now() },
       );
   $('ppChart').innerHTML = detailChart;
   $('v2Chart').innerHTML = detailChart;

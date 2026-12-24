@@ -21,6 +21,8 @@
 import { daysAgoLabel, escapeHtml, fmt, fmtPp, monthLabel, monthTitle } from './format.js';
 import { t } from './i18n.js';
 
+const DAY_MS = 86_400_000;
+
 const EMPTY = (message) => `<div class="profile-detail-stats__empty-chart">${escapeHtml(message)}</div>`;
 
 function extent(values) {
@@ -40,16 +42,21 @@ function extent(values) {
  * the two strings are the tooltip's lines, already formatted. Formatting at render time
  * rather than on hover is what keeps the hover handler a pure lookup -- it never has to know
  * what kind of chart it is attached to.
+ *
+ * `days` is `[from, to]` for a chart whose points each hold until the next one (their `at` is
+ * then needed too): the line stays level across the days with no point of their own, and those
+ * days answer to the mouse with the point they hold.
  */
-function render(plotted, { area = false, labels = '', caption = '' } = {}) {
-  const line = plotted
+function render(plotted, { area = false, labels = '', caption = '', days = null } = {}) {
+  const corners = days ? held(plotted, days) : plotted;
+  const line = corners
     .map(({ x, y }, i) => `${i === 0 ? 'M' : 'L'}${x.toFixed(2)} ${y.toFixed(2)}`)
     .join(' ');
 
   let fill = '';
   if (area) {
     const first = plotted[0];
-    const last = plotted[plotted.length - 1];
+    const last = corners[corners.length - 1];
     // A unique gradient id per chart: several of these can be on the page at once.
     const grad = `fill${Math.random().toString(36).slice(2, 8)}`;
     const path = `${line} L${last.x.toFixed(2)} 100 L${first.x.toFixed(2)} 100 Z`;
@@ -72,7 +79,7 @@ function render(plotted, { area = false, labels = '', caption = '' } = {}) {
    */
   const data = escapeHtml(JSON.stringify(plotted));
 
-  return `<div class="chart" data-chart-points="${data}">
+  return `<div class="chart" data-chart-points="${data}"${days ? ` data-chart-days="${days.join(' ')}"` : ''}>
   <div class="chart__plot">
     <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
       ${fill}
@@ -90,6 +97,17 @@ function render(plotted, { area = false, labels = '', caption = '' } = {}) {
   ${labels}
   ${caption}
 </div>`;
+}
+
+/** The corners of a line that stays level until the day before its next point. */
+function held(plotted, [from, to]) {
+  const span = to - from || 1;
+  return plotted.flatMap((p, i) => {
+    const next = plotted[i + 1];
+    if (next && next.at - p.at <= DAY_MS) return [p];
+    const until = next ? next.at - DAY_MS : to;
+    return until > p.at ? [p, { x: ((until - from) / span) * 100, y: p.y }] : [p];
+  });
 }
 
 /** One point draws as an invisible zero-length path; extend it into a flat line. */
@@ -110,12 +128,16 @@ function dateCaption(from, to) {
  * is better and belongs at the top; and it is log-scaled, because rank spans six orders of
  * magnitude and a new profile lives in the long tail where a linear axis would flatten
  * every gain to nothing.
+ *
+ * A point exists only for a day with plays on it. The days between hold the last one, and
+ * `endAt` carries the line on to today: nothing played changes nothing here.
  */
-export function rankChart(input, { startAt = null } = {}) {
+export function rankChart(input, { startAt = null, endAt = null } = {}) {
   if (!input || input.length === 0) return EMPTY(t('chart.unranked'));
 
   let points = widen(input);
-  const [dataMinX, maxX] = extent(points.map((p) => p.at));
+  const [dataMinX, dataMaxX] = extent(points.map((p) => p.at));
+  const maxX = lastDay(dataMaxX, endAt);
   // Keep the line visible over the full account lifetime. We do not have rank samples before
   // the first point, so extend its earliest value as a clearly-labelled baseline, rather than
   // leaving an empty part of the chart before the first recorded rank.
@@ -135,6 +157,7 @@ export function rankChart(input, { startAt = null } = {}) {
   const spanY = Math.log(worstRank) - lo;
 
   const plotted = points.map((p) => ({
+    at: p.at,
     x: ((p.at - minX) / spanX) * 100,
     // A flat series has no span; park it mid-chart rather than dividing by zero.
     y: spanY > 0 ? 6 + ((Math.log(p.rank) - lo) / spanY) * 88 : 50,
@@ -144,7 +167,12 @@ export function rankChart(input, { startAt = null } = {}) {
     sub: daysAgoLabel(p.at),
   }));
 
-  return render(plotted);
+  return render(plotted, { days: [minX, maxX] });
+}
+
+/** Where a daily chart ends: the day (UTC, as its points are) of `endAt`, never before its last point. */
+function lastDay(last, endAt) {
+  return Number.isFinite(endAt) ? Math.max(last, Math.floor(endAt / DAY_MS) * DAY_MS) : last;
 }
 
 /**
@@ -187,23 +215,25 @@ export function ratingChart(input) {
  * The baseline is anchored at zero rather than at the lowest value: a new profile starts
  * there, and letting the floor float would make a 2pp wobble look like a career.
  */
-export function ppChart(input, emptyMessage = t('chart.noRankedPlays')) {
+export function ppChart(input, emptyMessage = t('chart.noRankedPlays'), { endAt = null } = {}) {
   if (!input || input.length === 0) return EMPTY(emptyMessage);
 
   const points = widen(input);
-  const [minX, maxX] = extent(points.map((p) => p.at));
+  const [minX, dataMaxX] = extent(points.map((p) => p.at));
+  const maxX = lastDay(dataMaxX, endAt);
   const [, maxY] = extent(points.map((p) => p.pp));
   const spanX = maxX - minX || 1;
   const spanY = maxY || 1;
 
   const plotted = points.map((p) => ({
+    at: p.at,
     x: ((p.at - minX) / spanX) * 100,
     y: 96 - (p.pp / spanY) * 92,
     title: `<strong>Performance</strong> ${fmtPp(p.pp)}pp`,
     sub: daysAgoLabel(p.at),
   }));
 
-  return render(plotted, { area: true });
+  return render(plotted, { area: true, days: [minX, maxX] });
 }
 
 /**
@@ -254,7 +284,6 @@ function padMonths(input) {
 /* ------------------------------------------------------- pixel-space line chart */
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
-const DAY_MS = 86_400_000;
 // osu-web's defaults, with the profile page's wider right margin for the last label.
 const MARGIN = { top: 20, right: 60, bottom: 50, left: 60 };
 const DESKTOP = '(min-width: 900px)';
@@ -512,15 +541,35 @@ function drawLineChart(root) {
 /* ------------------------------------------------------------------- hover */
 
 /**
+ * The point the mouse is reading, `fraction` percent of the way across.
+ *
+ * The cursor snaps to the *nearest* point rather than interpolating, which is what gives the
+ * rank chart its daily granularity and the play history its monthly one: you are always
+ * reading a real value that was really recorded, never a number between two of them. On a daily
+ * chart (`data-chart-days`) it snaps to the day instead, and a day without a point reads the one
+ * before it, which still held.
+ */
+export function chartPointAt(points, days, fraction) {
+  if (days) {
+    const [from, to] = days;
+    const at = from + (fraction / 100) * (to - from);
+    const day = Math.min(to, Math.max(from, Math.round(at / DAY_MS) * DAY_MS));
+    const point = points.findLast((p) => p.at <= day) ?? points[0];
+    return { ...point, x: ((day - from) / (to - from || 1)) * 100, sub: daysAgoLabel(day) };
+  }
+  let nearest = points[0];
+  for (const point of points) {
+    if (Math.abs(point.x - fraction) < Math.abs(nearest.x - fraction)) nearest = point;
+  }
+  return nearest;
+}
+
+/**
  * Make every chart under `root` respond to the mouse.
  *
  * Called after the page writes new markup, since that replaces the nodes any previous
  * listener was attached to. Listeners go on the plot element itself, so they are discarded
  * with it and there is nothing to clean up.
- *
- * The cursor snaps to the *nearest* point rather than interpolating, which is what gives the
- * rank chart its daily granularity and the play history its monthly one: you are always
- * reading a real value that was really recorded, never a number between two of them.
  */
 export function bindCharts(root) {
   for (const chart of root.querySelectorAll('.line-chart[data-line-chart]')) {
@@ -537,6 +586,7 @@ export function bindCharts(root) {
       continue; // a malformed chart should not take the page down
     }
     if (!Array.isArray(points) || points.length === 0) continue;
+    const days = chart.dataset.chartDays?.split(' ').map(Number);
 
     const plot = chart.querySelector('.chart__plot');
     const hover = chart.querySelector('.chart__hover');
@@ -552,15 +602,7 @@ export function bindCharts(root) {
       if (rect.width === 0) return;
       const fraction = ((event.clientX - rect.left) / rect.width) * 100;
 
-      let nearest = points[0];
-      let best = Infinity;
-      for (const point of points) {
-        const distance = Math.abs(point.x - fraction);
-        if (distance < best) {
-          best = distance;
-          nearest = point;
-        }
-      }
+      const nearest = chartPointAt(points, days, fraction);
 
       hover.hidden = false;
       line.style.left = `${nearest.x}%`;
