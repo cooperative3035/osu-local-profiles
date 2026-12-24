@@ -930,6 +930,8 @@
   "settingsGroup.profilePage": "Strona profilu",
   "settingsGroup.scoreLists": "Listy wyników",
   "settingsNav.label": "Strony ustawień",
+  "settingsSearch.none": "Brak pasujących ustawień.",
+  "settingsSearch.placeholder": "Szukaj ustawień",
   "settingsPage.appearance": "Wygląd",
   "settingsPage.profile": "Profil",
   "settingsPage.scores": "Wyniki i pp",

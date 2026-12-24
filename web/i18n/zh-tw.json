@@ -921,6 +921,8 @@
   "settingsGroup.profilePage": "檔案頁面",
   "settingsGroup.scoreLists": "成績列表",
   "settingsNav.label": "設定頁面",
+  "settingsSearch.none": "沒有符合的設定。",
+  "settingsSearch.placeholder": "搜尋設定",
   "settingsPage.appearance": "外觀",
   "settingsPage.profile": "檔案",
   "settingsPage.scores": "成績與 pp",

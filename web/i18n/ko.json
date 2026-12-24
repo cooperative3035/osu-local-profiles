@@ -916,6 +916,8 @@
   "settingsGroup.profilePage": "프로필 페이지",
   "settingsGroup.scoreLists": "점수 목록",
   "settingsNav.label": "설정 페이지",
+  "settingsSearch.none": "일치하는 설정이 없습니다.",
+  "settingsSearch.placeholder": "설정 검색",
   "settingsPage.appearance": "모양",
   "settingsPage.profile": "프로필",
   "settingsPage.scores": "점수 및 pp",

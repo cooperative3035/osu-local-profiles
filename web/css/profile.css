@@ -8808,6 +8808,84 @@ s.bbcode-editor__glyph {
   margin: 0;
 }
 
+.settings__head:has(.settings__search) {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 56px 12px 22px;
+}
+
+.settings__search {
+  flex: 0 1 260px;
+  min-width: 0;
+  margin-left: auto;
+  padding: 7px 14px;
+  border: 0;
+  border-radius: 10000px;
+  background-color: hsl(var(--hsl-b5));
+  color: hsl(var(--hsl-c1));
+  font: inherit;
+}
+
+.settings__search::placeholder {
+  color: hsl(var(--hsl-f1));
+}
+
+.settings__search:focus-visible {
+  outline: 2px solid hsl(var(--hsl-h2));
+}
+
+.settings__none {
+  margin: 24px 0;
+  color: hsl(var(--hsl-f1));
+  text-align: center;
+}
+
+/* While searching: every page with a match, one under the other, each under its own name. */
+.settings-miss {
+  display: none !important;
+}
+
+.settings__pages--searching .settings-page::before {
+  content: attr(data-title);
+  display: block;
+  margin-bottom: 8px;
+  color: hsl(var(--hsl-h1));
+  font-size: var(--fs-title-small);
+  font-weight: 700;
+}
+
+.settings__pages--searching .settings-page > .settings-page__title:first-child {
+  display: none;
+}
+
+.settings__pages--searching .settings-page + .settings-page {
+  margin-top: 28px;
+}
+
+.settings-nav__item--missing {
+  opacity: 0.4;
+}
+
+::highlight(settings-search) {
+  background-color: hsl(var(--hsl-h2) / 0.55);
+  color: #fff;
+}
+
+/* GitHub's and Google Drive's own logos (web/brands/), unaltered, beside what connects to them. */
+.brand-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-logo {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
 .settings__body {
   display: grid;
   grid-template-columns: 200px minmax(0, 1fr);

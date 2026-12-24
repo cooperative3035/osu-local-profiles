@@ -898,6 +898,8 @@
   "settingsGroup.profilePage": "Profilsida",
   "settingsGroup.scoreLists": "Resultatlistor",
   "settingsNav.label": "Inställningssidor",
+  "settingsSearch.none": "Inga inställningar matchar.",
+  "settingsSearch.placeholder": "Sök inställningar",
   "settingsPage.appearance": "Utseende",
   "settingsPage.profile": "Profil",
   "settingsPage.scores": "Resultat och pp",

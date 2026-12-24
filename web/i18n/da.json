@@ -890,6 +890,8 @@
   "settingsGroup.profilePage": "Profilside",
   "settingsGroup.scoreLists": "Resultatlister",
   "settingsNav.label": "Indstillingssider",
+  "settingsSearch.none": "Ingen indstillinger matcher.",
+  "settingsSearch.placeholder": "Søg i indstillinger",
   "settingsPage.appearance": "Udseende",
   "settingsPage.profile": "Profil",
   "settingsPage.scores": "Resultater og pp",

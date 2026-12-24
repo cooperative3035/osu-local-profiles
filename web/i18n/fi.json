@@ -921,6 +921,8 @@
   "settingsGroup.profilePage": "Profiilisivu",
   "settingsGroup.scoreLists": "Tulosluettelot",
   "settingsNav.label": "Asetussivut",
+  "settingsSearch.none": "Ei vastaavia asetuksia.",
+  "settingsSearch.placeholder": "Hae asetuksista",
   "settingsPage.appearance": "Ulkoasu",
   "settingsPage.profile": "Profiili",
   "settingsPage.scores": "Tulokset ja pp",

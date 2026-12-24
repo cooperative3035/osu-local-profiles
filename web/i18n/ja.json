@@ -921,6 +921,8 @@
   "settingsGroup.profilePage": "プロフィールページ",
   "settingsGroup.scoreLists": "スコア一覧",
   "settingsNav.label": "設定のページ",
+  "settingsSearch.none": "一致する設定はありません。",
+  "settingsSearch.placeholder": "設定を検索",
   "settingsPage.appearance": "外観",
   "settingsPage.profile": "プロフィール",
   "settingsPage.scores": "スコアと pp",

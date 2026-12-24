@@ -935,6 +935,9 @@
   <div class="modal modal--settings" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
     <div class="settings__head">
       <h3 id="settingsTitle" data-i18n="settingsTitle">Settings</h3>
+      <!-- Every page at once, narrowed as it is typed: web/js/settings-search.js. -->
+      <input type="search" class="settings__search" id="settingsSearch" autocomplete="off" spellcheck="false" placeholder="Search settings"
+             aria-label="Search settings" data-i18n-attr="placeholder:settingsSearch.placeholder;aria-label:settingsSearch.placeholder">
       <button type="button" class="modal__dismiss settings__close" id="settingsClose" aria-label="Close" title="Close"
               data-i18n-attr="title:settingsClose.title;aria-label:settingsClose.title">&times;</button>
     </div>
@@ -955,6 +958,7 @@
       </nav>
 
       <div class="settings__pages" id="settingsPages">
+        <p class="settings__none" id="settingsSearchNone" role="status" hidden data-i18n="settingsSearch.none">No settings match.</p>
         <!-- Who this profile is. Import from osu! is lent to the one-time welcome while that shows (#welcomeModal). -->
         <section class="settings-page" data-page="profile" hidden>
           <section class="profile-section" id="settingsProfileManager" data-profile-manager="settings">
@@ -1571,7 +1575,7 @@
           <!-- This page as a website on the player's own GitHub account: dotnet/App/Cloud/GitHubPages.cs. -->
           <div class="share-option">
             <div class="share-option__detail">
-              <b data-i18n="cloud.pages">Host on GitHub Pages</b>
+              <span class="brand-title"><img class="brand-logo" src="brands/github.svg" alt="" width="20" height="20"><b data-i18n="cloud.pages">Host on GitHub Pages</b></span>
               <div class="setting__hint" data-i18n="cloud.pagesHint">A free website for this page, on your GitHub account.</div>
               <div class="setting__hint cloud-status" id="pagesStatus" hidden></div>
               <label class="cloud-auto" id="pagesAutoRow" hidden>
@@ -1640,7 +1644,7 @@
           <!-- The same backup, to the player's own Google Drive: dotnet/App/Cloud/GoogleDrive.cs. -->
           <div class="share-option" id="driveOption">
             <div class="share-option__detail">
-              <b data-i18n="cloud.drive">Back up to Google Drive</b>
+              <span class="brand-title"><img class="brand-logo" src="brands/google-drive.png" alt="" width="20" height="20"><b data-i18n="cloud.drive">Back up to Google Drive</b></span>
               <div class="setting__hint" data-i18n="cloud.driveHint">Backs up when you quit the app, at most once a day. Keeps the last 3.</div>
               <div class="setting__hint cloud-status" id="driveStatus" hidden></div>
             </div>
@@ -1697,7 +1701,7 @@
             </label>
             <div class="setting__hint" data-i18n="installSettings.startupHint">Start in the tray when you sign in to your computer, without opening this page.</div>
           </div>
-          <div class="setting">
+          <div class="setting" data-search="startup launch">
             <label class="field">
               <span data-i18n="installSettings.openInBrowserOnStart">Open in browser on start</span>
               <input type="checkbox" id="openBrowserSetting">

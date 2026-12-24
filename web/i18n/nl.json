@@ -879,6 +879,8 @@
   "settingsGroup.profilePage": "Profielpagina",
   "settingsGroup.scoreLists": "Scorelijsten",
   "settingsNav.label": "Instellingenpagina's",
+  "settingsSearch.none": "Geen instellingen gevonden.",
+  "settingsSearch.placeholder": "Instellingen zoeken",
   "settingsPage.appearance": "Weergave",
   "settingsPage.profile": "Profiel",
   "settingsPage.scores": "Scores en pp",

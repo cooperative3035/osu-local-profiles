@@ -902,6 +902,8 @@
   "settingsGroup.profilePage": "Página do perfil",
   "settingsGroup.scoreLists": "Listas de pontuações",
   "settingsNav.label": "Páginas de configurações",
+  "settingsSearch.none": "Nenhuma configuração encontrada.",
+  "settingsSearch.placeholder": "Buscar configurações",
   "settingsPage.appearance": "Aparência",
   "settingsPage.profile": "Perfil",
   "settingsPage.scores": "Pontuações e pp",

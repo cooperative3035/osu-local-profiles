@@ -895,6 +895,8 @@
   "settingsGroup.profilePage": "Page de profil",
   "settingsGroup.scoreLists": "Listes de scores",
   "settingsNav.label": "Pages des réglages",
+  "settingsSearch.none": "Aucun réglage ne correspond.",
+  "settingsSearch.placeholder": "Rechercher un réglage",
   "settingsPage.appearance": "Apparence",
   "settingsPage.profile": "Profil",
   "settingsPage.scores": "Scores et pp",

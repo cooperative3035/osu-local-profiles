@@ -1151,6 +1151,8 @@
   "settingsGroup.profilePage": "Profile page",
   "settingsGroup.scoreLists": "Score lists",
   "settingsNav.label": "Settings pages",
+  "settingsSearch.none": "No settings match.",
+  "settingsSearch.placeholder": "Search settings",
   "settingsPage.appearance": "Appearance",
   "settingsPage.profile": "Profile",
   "settingsPage.scores": "Scores & pp",

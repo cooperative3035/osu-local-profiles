@@ -105,6 +105,7 @@ import {
 import { closeManual, openManual, setManualMods } from './manual-entry.js';
 import { syncPlayers } from './audio-player.js';
 import { holdScroll, setHtml } from './steady.js';
+import { bindSettingsSearch } from './settings-search.js';
 import {
   activityList,
   applyCoverLook,
@@ -4653,6 +4654,7 @@ function renderSettingsNav() {
 
 /** Each page fetches what it shows when it is shown, so a page nobody opens costs nothing. */
 function showSettingsPage(page) {
+  settingsSearch.clear();
   settingsPage = SETTINGS_PAGES.includes(page) ? page : 'profile';
   if (settingsPage === 'profile') renderProfiles();
   for (const item of $('settingsNav').querySelectorAll('[data-settings-page]')) {
@@ -4667,19 +4669,29 @@ function showSettingsPage(page) {
   $('settingsPages').scrollTop = 0;
   // The cover's import notice shows whenever Import from osu! is out of sight.
   renderOsuImport(osuImportState);
-  if (settingsPage === 'tracking') void loadOsuFolders();
-  if (settingsPage === 'scores') void loadPpSource();
-  if (settingsPage === 'tracking') {
-    void renderRemovedScores();
-    void renderDeclinedPlays();
-  }
-  if (settingsPage === 'share') {
-    renderSharePage();
-    void showDataFolder();
-    void loadCloud();
-  }
-  if (settingsPage === 'system') void loadStartup();
+  void loadSettingsPage(settingsPage);
 }
+
+function loadSettingsPage(page) {
+  switch (page) {
+    case 'scores': return loadPpSource();
+    case 'tracking': return Promise.all([loadOsuFolders(), renderRemovedScores(), renderDeclinedPlays()]);
+    case 'share':
+      renderSharePage();
+      return Promise.all([showDataFolder(), loadCloud()]);
+    case 'system': return loadStartup();
+    default: return null;
+  }
+}
+
+const settingsSearch = bindSettingsSearch({
+  input: $('settingsSearch'),
+  pages: $('settingsPages'),
+  nav: $('settingsNav'),
+  empty: $('settingsSearchNone'),
+  load: () => Promise.allSettled(SETTINGS_PAGES.map((page) => loadSettingsPage(page))),
+  close: () => showSettingsPage(settingsPage),
+});
 
 /**
  * `page` is one of SETTINGS_PAGES. `section`, an element id, is scrolled to: the avatar and the

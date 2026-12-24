@@ -929,6 +929,8 @@
   "settingsGroup.profilePage": "Страница профиля",
   "settingsGroup.scoreLists": "Списки результатов",
   "settingsNav.label": "Разделы параметров",
+  "settingsSearch.none": "Подходящих параметров нет.",
+  "settingsSearch.placeholder": "Поиск параметров",
   "settingsPage.appearance": "Внешний вид",
   "settingsPage.profile": "Профиль",
   "settingsPage.scores": "Результаты и pp",

@@ -890,6 +890,8 @@
   "settingsGroup.profilePage": "Profilseite",
   "settingsGroup.scoreLists": "Score-Listen",
   "settingsNav.label": "Einstellungsseiten",
+  "settingsSearch.none": "Keine passenden Einstellungen.",
+  "settingsSearch.placeholder": "Einstellungen suchen",
   "settingsPage.appearance": "Darstellung",
   "settingsPage.profile": "Profil",
   "settingsPage.tracking": "Verfolgung",
