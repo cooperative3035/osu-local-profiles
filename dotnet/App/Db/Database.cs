@@ -621,10 +621,4 @@ internal static class RowExtensions
         var i = r.GetOrdinal(column);
         return r.IsDBNull(i) ? null : r.GetString(i);
     }
-
-    public static double? RealOrNull(this SqliteDataReader r, string column)
-    {
-        var i = r.GetOrdinal(column);
-        return r.IsDBNull(i) ? null : r.GetDouble(i);
-    }
 }

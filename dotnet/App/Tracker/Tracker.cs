@@ -102,9 +102,6 @@ internal sealed class PlayTracker(Database db, BeatmapResolver resolver, IReadOn
     public Stopper RecalculationStop { get; } = new();
     public bool IsTracking => enabled;
 
-    /// <summary>Plays from before this are not live tracking's: the later of the tracking start and the launch.</summary>
-    public double LiveCutoff => Math.Max(since, liveFrom);
-
     public int ScoresAdded => added;
     public int PlaysFiltered => filtered;
     public int PlaysRefused => refused;
@@ -711,9 +708,6 @@ internal sealed class PlayTracker(Database db, BeatmapResolver resolver, IReadOn
         var current = calculator ?? throw new InvalidOperationException("the pp calculator is not available");
         return await Recompute.Scores(db, resolver, profile, current, onlyMissing, null, onProgress);
     });
-
-    public Task<RecomputeResult?> RecomputeScore(long id, long forProfile) => Enqueue(async () =>
-        calculator is null ? null : await Recompute.Scores(db, resolver, forProfile, calculator, ids: [id]));
 
     /// <summary>
     /// Reprice every score from its replay, or only those another osu! release priced, in batches that

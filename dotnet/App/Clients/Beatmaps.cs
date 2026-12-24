@@ -24,9 +24,6 @@ internal sealed record StatusRefresh(long Beatmaps, long Scores);
 /// <summary>What <c>online.db</c> knows of one beatmap.</summary>
 internal sealed record OnlineBeatmap(double BeatmapId, double BeatmapsetId, double Status);
 
-/// <summary>One difficulty of a beatmapset, as lazer's <c>online.db</c> records it.</summary>
-internal sealed record OnlineSetBeatmap(object? BeatmapId, object? Md5, string? Version, object? UserId, object? Status);
-
 /// <summary>
 /// A played beatmap, resolved with no network: src/clients/beatmaps.ts's <c>ResolvedBeatmap</c>.
 /// Original-language names are <c>''</c> when the file was read and carried none, so "looked and
@@ -691,21 +688,6 @@ internal sealed partial class BeatmapResolver
 
     /// <summary>Text matched as itself by <c>LIKE … ESCAPE '\'</c>: its wildcards made literal.</summary>
     public static string LikeEscaped(string text) => text.Replace("\\", "\\\\").Replace("%", "\\%").Replace("_", "\\_");
-
-    [GeneratedRegex(@"\[([^\]]*)\]\.osu\z", RegexOptions.IgnoreCase)]
-    private static partial Regex FilenameVersion();
-
-    /// <summary>Every difficulty of a set <c>online.db</c> knows, for a favourite card built without a network.</summary>
-    public List<OnlineSetBeatmap> BeatmapsInSet(double beatmapsetId) => FromOnline(o =>
-    {
-        var rows = o.Rows("SELECT beatmap_id, checksum, filename, user_id, approved FROM osu_beatmaps WHERE beatmapset_id = ?", beatmapsetId);
-        if (rows.Count == 0) return null;
-        return rows.Select(r =>
-        {
-            var m = FilenameVersion().Match(r.Str("filename") ?? "");
-            return new OnlineSetBeatmap(r["beatmap_id"], r["checksum"], m.Success ? m.Groups[1].Value : null, r["user_id"], r["approved"]);
-        }).ToList();
-    }) ?? [];
 
     /// <summary>A mapper's username from <c>online.db</c>'s <c>users</c>, or null.</summary>
     public string? Username(double userId) =>

@@ -1,4 +1,3 @@
-using System.Text;
 using System.Text.RegularExpressions;
 
 namespace OsuLocalProfiles;
@@ -112,6 +111,4 @@ internal static partial class NodePath
         }
         return null;
     }
-
-    public static string Utf8Lossless(byte[] bytes) => new UTF8Encoding(false).GetString(bytes);
 }

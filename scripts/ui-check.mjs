@@ -4698,10 +4698,10 @@ check(
   ].join('|'))()`),
   'Recent Plays|true|true|Recent',
 );
-// McOsu's own mods are one MC badge, whose tooltip says which (roadmap 5.58). The filter's chips are not it.
+// McOsu's own mods are one MC badge, whose tooltip says which (roadmap 5.58). A filter's buttons are not it.
 {
   const title = await evaluate(
-    "[...document.querySelectorAll('.mod__icon--MC')].find((e) => !e.closest('.backdrop'))?.parentElement.getAttribute('title') ?? null",
+    "[...document.querySelectorAll('.mod__icon--MC')].find((e) => !e.closest('.backdrop, button'))?.parentElement.getAttribute('title') ?? null",
   );
   check('an MC badge names the McOsu mods it stands for', title === null ? SKIP : /^McOsu \(.+\)$/.test(title), true);
 }

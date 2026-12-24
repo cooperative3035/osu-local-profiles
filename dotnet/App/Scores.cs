@@ -305,8 +305,6 @@ internal static partial class Identity
     [GeneratedRegex(@"^/api/about-image/([0-9]+)/([0-9a-f]{16})\.(png|jpg|webp|gif)\z")]
     private static partial Regex AboutImageRoute();
 
-    public static bool IsAboutImageRoute(string pathname) => AboutImageRoute().IsMatch(pathname);
-
     /// <summary>The file behind a me! image's address, or null for anything else or a file that is gone.</summary>
     public static (string File, string Mime)? AboutImageFile(string dataDir, string pathname)
     {

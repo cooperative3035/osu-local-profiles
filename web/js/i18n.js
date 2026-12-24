@@ -222,11 +222,6 @@ function pluralRules() {
   return rules;
 }
 
-/** Whether a key has any translation at all, for a caller that wants to leave text alone. */
-export function hasTranslation(key) {
-  return key in messages || key in fallback;
-}
-
 /**
  * Put a language's strings in place.
  *

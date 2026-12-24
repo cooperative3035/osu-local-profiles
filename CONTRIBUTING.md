@@ -49,6 +49,9 @@ You'll be credited on the entry, so there's no need to add that yourself.
 - [`docs/maintaining.md`](docs/maintaining.md): development commands, releases and keeping pp
   current.
 - [`docs/osu-web-fidelity.md`](docs/osu-web-fidelity.md): matching the page to osu!'s own site.
+- [`docs/behavior.md`](docs/behavior.md): how favorites are transferred and how the app makes
+  requests.
+- [`docs/easier-installs.md`](docs/easier-installs.md): a plan for installers, not started.
 
 A few worth knowing before you start:
 

@@ -34,7 +34,6 @@ export function plural(
   many: () => string,
 ): string;
 export function formatMessage(text: string, vars?: Record<string, unknown>): string;
-export function hasTranslation(key: string): boolean;
 export function installMessages(
   strings: Record<string, string>,
   english?: Record<string, string>,

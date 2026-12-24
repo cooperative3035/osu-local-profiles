@@ -866,9 +866,6 @@ internal sealed partial class OsuWeb
         return output;
     }
 
-    /// <summary>An account's latest rank events: one request, for the 100 newest events of every kind.</summary>
-    public async Task<List<RankEvent>> FetchRankEvents(double userId) => (await FetchRecentActivity(userId)).Ranks;
-
     /// <summary>One request for the 100 newest events: the ranks reached, and the first places lost.</summary>
     public async Task<RecentActivity> FetchRecentActivity(double userId)
     {

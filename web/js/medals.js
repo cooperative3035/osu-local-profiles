@@ -43,9 +43,6 @@ function groupTitle(grouping) {
 /** Every medal currently on the page, by slug, for the hover card to read from. */
 let medalsBySlug = new Map();
 
-/** A medal on the page, for anything else that describes one (the HTML export does). */
-export const medalFor = (slug) => medalsBySlug.get(slug);
-
 /** What this page last saw earned, so a newly unlocked medal can be announced once. */
 let lastEarned = { key: null, slugs: new Set() };
 

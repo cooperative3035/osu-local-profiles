@@ -629,10 +629,6 @@
   background-color: hsla(var(--hsl-b5), 0.9);
 }
 
-.quit-pill__caret {
-  margin-left: -2px;
-}
-
 /*
  * Restart and Quit, under the pill: the Options menu's look, sized to its two items and never
  * narrower than the pill. Two classes, or `.menu`'s min-width further down wins.
@@ -1980,21 +1976,6 @@
   font-weight: 600;
   text-align: left;
   cursor: pointer;
-}
-
-.profile-links__refresh {
-  padding: 0 6px;
-  border: 0;
-  background: transparent;
-  color: hsl(var(--hsl-l2));
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.profile-links__refresh:disabled {
-  opacity: 0.6;
-  cursor: wait;
 }
 
 @media (min-width: 900px) {
@@ -4100,42 +4081,9 @@ html.sticky-section-tabs {
   line-height: 1.55;
 }
 
-.about-edit__footer {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 8px;
-}
-
 .about-edit__count {
   color: hsl(var(--hsl-f1));
   font-size: var(--fs-normal);
-}
-
-.about-edit__actions {
-  display: flex;
-  gap: 8px;
-  margin-left: auto;
-}
-
-.about-edit__actions button {
-  padding: 7px 14px;
-  border-radius: var(--radius-base);
-  background-color: hsl(var(--hsl-b3));
-}
-
-.about-edit__actions button:hover:not(:disabled) {
-  background-color: hsl(var(--hsl-b2));
-}
-
-.about-edit__actions button.primary {
-  background-color: hsl(var(--hsl-h2));
-  color: #fff;
-  font-weight: 600;
-}
-
-.about-edit__actions button.primary:hover:not(:disabled) {
-  background-color: hsl(var(--hsl-p));
 }
 
 /* ======================================================================== */
@@ -4350,7 +4298,6 @@ html.sticky-section-tabs {
   background: hsl(var(--hsl-b3));
 }
 .image-crop__actions button.primary { background: hsl(var(--hsl-h2)); color: #fff; font-weight: 700; }
-.image-crop__actions button.danger-square:hover { background: hsl(0, 72%, 34%); }
 .image-crop__actions button:disabled { opacity: 0.5; cursor: wait; }
 
 .identity-link {
@@ -5017,14 +4964,6 @@ html.sticky-section-tabs {
   margin-top: 4px;
 }
 
-/* The same rule as above Removed scores, for a setting that starts a new group. */
-.setting--divided,
-.setting + .setting--divided {
-  margin-top: 16px;
-  border-top: 1px solid hsl(var(--hsl-b3));
-  padding-top: 12px;
-}
-
 .setting__how,
 .osu-api .setting__hint a {
   color: hsl(var(--hsl-l2));
@@ -5229,25 +5168,6 @@ html.sticky-section-tabs {
   gap: 6px;
   white-space: nowrap;
   cursor: pointer;
-}
-
-/*
- * A button that reads as a link, inside a hint. For sending someone to the setting a hint is
- * talking about -- it is an action, so it is a button, and it sits in a sentence, so it is
- * not shaped like one.
- */
-.hint-link {
-  background: none;
-  border: 0;
-  padding: 0;
-  font: inherit;
-  color: hsl(var(--hsl-h1));
-  text-decoration: underline;
-  cursor: pointer;
-}
-
-.hint-link:hover {
-  color: hsl(var(--hsl-l1));
 }
 
 .setting .field input[type="text"],
@@ -5690,12 +5610,6 @@ html.sticky-section-tabs {
 .manual-beatmap .u-ellipsis {
   flex: 1;
   min-width: 0;
-}
-
-.manual-beatmap__mode {
-  flex: none;
-  color: hsl(var(--hsl-f1));
-  font-size: var(--fs-normal);
 }
 
 /* The beatmap chosen, with the way back to choosing another. */
@@ -10191,7 +10105,6 @@ s.bbcode-editor__glyph {
 .play-detail__group--top > .leaderboard-table__player { flex: 0 0 176px; min-width: 0; gap: 7px; }
 .play-detail__group--top > .leaderboard-table__player .leaderboard-table__avatar,
 .play-detail__group--top > .leaderboard-table__player .leaderboard-table__avatar-placeholder { width: 30px; height: 30px; }
-.leaderboard-table__player--table .leaderboard-table__avatar { display: none; }
 
 @media (max-width: 700px) {
   .play-detail__group--top > .leaderboard-table__player { flex: 1 1 100%; }
