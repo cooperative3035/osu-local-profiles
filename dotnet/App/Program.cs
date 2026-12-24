@@ -362,9 +362,10 @@ rankHttp.DefaultRequestHeaders.UserAgent.ParseAdd("osu-local-profiles");
 using var rankChecks = new OsuLocalProfiles.Calc.RankRefresh(db,
     () => config["updateRankEstimates"] is not { ValueKind: System.Text.Json.JsonValueKind.False }, rankHttp).KeepChecking();
 // GitHub Pages' auto-update: the page built as Save as a web page builds it, in a browser no one sees.
-using var pagesAuto = new OsuLocalProfiles.Cloud.PagesAutoUpdate(github,
-    () => Screenshot.Queued(() => Screenshot.ShareCopy($"http://127.0.0.1:{config.Port}/?export=1")));
-tracker.Score += _ => pagesAuto.ScoreSet();
+using var pagesAuto = new OsuLocalProfiles.Cloud.PagesAutoUpdate(github, () => Profiles.ActiveId(db),
+    async id => new OsuLocalProfiles.Cloud.PageContent(id, Profiles.Get(db, id)?.Name ?? "",
+        await Screenshot.Queued(() => Screenshot.ShareCopy($"http://127.0.0.1:{config.Port}/?export=1", id))));
+tracker.Score += score => pagesAuto.ScoreSet(score.ProfileId);
 // A Drive backup the last quit couldn't finish, done a minute in.
 if (drive.Unfinished)
 {

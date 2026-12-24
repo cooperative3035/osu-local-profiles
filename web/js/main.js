@@ -2529,7 +2529,7 @@ function applyExportMode() {
   if (new URLSearchParams(location.search).get('export') !== '1') return;
   document.body.classList.add('export-mode');
   // GitHub Pages' auto-update builds the page's copy here, in a browser no one sees (Screenshot.ShareCopy).
-  window.buildShareCopy = () => buildInteractiveHtml();
+  window.buildShareCopy = (profileId) => buildInteractiveHtml(undefined, profileId);
 }
 
 /** Hand the browser a file to save, without going near the server. */
@@ -2654,7 +2654,8 @@ function renderCloud() {
   } else if (gh.connected) {
     pages.push(t('cloud.connectedAs', { name: gh.login }));
     if (gh.publishing) pages.push(' ', t('cloud.publishing'));
-    else if (gh.pageUrl) pages.push(' ', t('cloud.published', { when: timeAgo(gh.publishedAt) }), ' ', cloudLink(gh.pageUrl));
+    // Several profiles' links are beside their names instead.
+    else if (gh.pageUrl && !(profiles.length > 1 && gh.pages?.length)) pages.push(' ', t('cloud.published', { when: timeAgo(gh.publishedAt) }), ' ', cloudLink(gh.pageUrl));
   }
   if (gh.error) pages.push(cloudError(gh.error));
   cloudStatus('pagesStatus', pages);
@@ -2662,7 +2663,7 @@ function renderCloud() {
   $('pagesConnect').disabled = Boolean(gh.signIn);
   $('pagesPublish').hidden = !gh.connected;
   $('pagesPublish').textContent = gh.pageUrl ? t('cloud.update') : t('cloud.publish');
-  $('pagesPublish').disabled = gh.publishing;
+  renderPagesProfiles();
   $('pagesDisconnect').hidden = !gh.connected;
   $('pagesAutoRow').hidden = !gh.connected;
   $('pagesAuto').checked = gh.autoUpdate;
@@ -2686,6 +2687,54 @@ function renderCloud() {
   $('driveDisconnect').hidden = !g.connected;
 }
 
+/** The profiles ticked for the site and not published yet; null while they are as published. */
+let pagesPicked = null;
+
+/** The profiles with a page: those published, or before there are any, the current one. */
+const publishedIds = () => {
+  const ids = (cloud?.github.pages ?? []).map((p) => p.profileId).filter((id) => profiles.some((p) => p.id === id));
+  return ids.length > 0 ? ids : [profile?.id].filter((id) => id != null);
+};
+const pagesToPublish = () => (pagesPicked ?? publishedIds()).filter((id) => profiles.some((p) => p.id === id));
+
+function renderPagesProfiles() {
+  const gh = cloud.github;
+  $('pagesProfiles').hidden = !gh.connected || profiles.length < 2;
+  const picked = pagesToPublish();
+  $('pagesProfileList').replaceChildren(...profiles.map((p) => {
+    const row = document.createElement('div');
+    row.className = 'cloud-profiles__row';
+    const label = document.createElement('label');
+    const box = document.createElement('input');
+    box.type = 'checkbox';
+    box.value = String(p.id);
+    box.checked = picked.includes(p.id);
+    box.disabled = gh.publishing;
+    const name = document.createElement('span');
+    name.className = 'u-ellipsis';
+    name.textContent = p.name;
+    label.append(box, name);
+    row.append(label);
+    const page = gh.pages?.find((x) => x.profileId === p.id);
+    if (page && box.checked) {
+      const link = cloudLink(page.url);
+      link.title = page.publishedAt ? timeAgo(page.publishedAt) : '';
+      row.append(link);
+    } else if (page) {
+      const note = document.createElement('span');
+      note.textContent = t('cloud.pagesRemoved');
+      row.append(note);
+    }
+    return row;
+  }));
+  $('pagesPublish').disabled = gh.publishing || picked.length === 0;
+}
+
+$('pagesProfileList').onchange = () => {
+  pagesPicked = [...$('pagesProfileList').querySelectorAll('input:checked')].map((b) => Number(b.value));
+  renderPagesProfiles();
+};
+
 /** One button's work: the error, if any, said in Settings' status line. */
 async function cloudAction(button, work) {
   button.disabled = true;
@@ -2706,11 +2755,16 @@ $('pagesConnect').onclick = () => cloudAction($('pagesConnect'), async () => {
 
 $('pagesPublish').onclick = () => cloudAction($('pagesPublish'), async () => {
   shareHint(t('share.building'));
-  const html = await buildInteractiveHtml((message) => shareHint(message));
+  const pages = [];
+  for (const id of pagesToPublish()) {
+    const name = profiles.find((p) => p.id === id)?.name ?? '';
+    pages.push({ profileId: id, html: await buildInteractiveHtml((message) => shareHint(profiles.length > 1 ? `${name}: ${message}` : message), id) });
+  }
   shareHint(t('cloud.publishing'));
-  const done = cloudPost('github/publish', html);
+  const done = cloudPost('github/publish', JSON.stringify({ pages }));
   void loadCloud();
   await done;
+  pagesPicked = null;
   shareHint(t('cloud.publishedHint'));
 });
 

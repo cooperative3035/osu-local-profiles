@@ -92,15 +92,18 @@ function listedScores(profiles) {
 
 /**
  * Build the copy. `progress` is told what is happening, for a profile big enough to take a
- * moment: most of the time goes on View Details, one request per score.
+ * moment: most of the time goes on View Details, one request per score. `profileId` is whose page,
+ * the current profile's when left out.
  */
-export async function buildInteractiveHtml(progress = () => {}) {
+export async function buildInteractiveHtml(progress = () => {}, profileId = null) {
   progress(t('copy.readingProfile'));
-  const state = await fetchJson('/api/state');
+  // Another profile than the one being shown is read by its id, with no switch to it.
+  const whose = profileId == null ? {} : { profile: String(profileId) };
+  const state = await fetchJson(`/api/state?${new URLSearchParams(whose)}`);
 
   const profiles = {};
   for (const mode of [0, 1, 2, 3]) {
-    const query = new URLSearchParams({ mode: String(mode) });
+    const query = new URLSearchParams({ mode: String(mode), ...whose });
     for (const [section, length] of Object.entries(LENGTHS)) query.set(section, String(length));
     profiles[mode] = await fetchJson(`/api/profile?${query}`);
   }

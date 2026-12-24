@@ -6,19 +6,32 @@ namespace OsuLocalProfiles.Cloud;
 
 /// <summary>Who is signed in to GitHub, and where their page went: <c>data/github.json</c>.</summary>
 internal sealed record GitHubAccount(string Token, string Login, string? Repo = null, bool AutoUpdate = false,
-    double? PublishedAt = null, string? PageUrl = null);
+    double? PublishedAt = null, string? PageUrl = null, List<ProfilePage>? Pages = null);
+
+/// <summary>
+/// One profile's page in the repository. <c>Path</c> is its folder, or empty for the site's own
+/// address, and stays the same whatever the profile is renamed to, so a link sent out keeps working.
+/// </summary>
+internal sealed record ProfilePage(long ProfileId, string Path, double? PublishedAt = null);
+
+/// <summary>A page to publish: the profile, its name (for a first page's address) and the page itself.</summary>
+internal sealed record PageContent(long ProfileId, string Name, string Html);
+
+/// <summary>A profile's page as Settings shows it.</summary>
+internal sealed record PageView(long ProfileId, string Url, double? PublishedAt);
 
 /// <summary>A sign-in waiting for its code to be entered on github.com.</summary>
 internal sealed record GitHubSignIn(string UserCode, string VerificationUri, double ExpiresAt);
 
 /// <summary>GitHub Pages as Settings shows it.</summary>
 internal sealed record GitHubState(bool Connected, string? Login, string? Repo, string? PageUrl, bool AutoUpdate,
-    double? PublishedAt, GitHubSignIn? SignIn, string? Error, bool Publishing);
+    double? PublishedAt, GitHubSignIn? SignIn, string? Error, bool Publishing, List<PageView> Pages);
 
 /// <summary>
 /// The profile page on the player's own GitHub Pages: signed in with GitHub's device flow (a code
 /// entered on github.com, no password through the app), then a repository of theirs,
 /// <see cref="RepoName"/>, holding the page's share copy as <c>index.html</c> with Pages turned on.
+/// Other profiles' pages go beside it, each an <c>index.html</c> in a folder of its own.
 /// Only ever on request (or after a new score, with auto-update on). A repository of that name the
 /// app didn't make is never written to.
 /// </summary>
@@ -54,7 +67,8 @@ internal sealed class GitHubPages(HttpClient http, string dataDir)
         lock (gate)
         {
             return new GitHubState(account is not null, account?.Login, account?.Repo, account?.PageUrl, account?.AutoUpdate ?? false,
-                account?.PublishedAt, signIn, error, publishing);
+                account?.PublishedAt, signIn, error, publishing,
+                [.. (account?.Pages ?? []).Select(p => new PageView(p.ProfileId, PageUrl(account!, p.Path), p.PublishedAt))]);
         }
     }
 
@@ -164,17 +178,24 @@ internal sealed class GitHubPages(HttpClient http, string dataDir)
         if (Account is { } account) CloudFile.Write(AccountFile, account with { AutoUpdate = on });
     }
 
+    private static string SiteUrl(GitHubAccount account) =>
+        account.PageUrl ?? $"https://{account.Login.ToLowerInvariant()}.github.io/{account.Repo ?? RepoName}/";
+
+    private static string PageUrl(GitHubAccount account, string path) => path.Length == 0 ? SiteUrl(account) : $"{SiteUrl(account)}{path}/";
+
     /// <summary>
-    /// Publish the page: the repository made the first time, <c>index.html</c> written, Pages turned
-    /// on. The page's address, which GitHub can take a minute to serve after the first publish.
+    /// Publish <paramref name="contents"/>, and take down the page of any profile not in
+    /// <paramref name="keep"/>: the repository made the first time, the pages written in one commit,
+    /// Pages turned on. The site's address, which GitHub can take a minute to serve after the first
+    /// publish.
     /// </summary>
-    public async Task<string> Publish(string html)
+    public async Task<string> Publish(IReadOnlyList<PageContent> contents, IReadOnlyCollection<long> keep)
     {
         await publishGate.WaitAsync();
         lock (gate) publishing = true;
         try
         {
-            var url = await PublishNow(html);
+            var url = await PublishNow(contents, keep);
             Fail(null);
             return url;
         }
@@ -190,9 +211,50 @@ internal sealed class GitHubPages(HttpClient http, string dataDir)
         }
     }
 
-    private async Task<string> PublishNow(string html)
+    /// <summary>
+    /// The pages the site will have: those kept, then the new ones. The first page ever has the site's
+    /// own address, and each one after it a folder named for the profile.
+    /// </summary>
+    internal static List<ProfilePage> Plan(IReadOnlyList<ProfilePage> before, IReadOnlyList<PageContent> contents, IReadOnlyCollection<long> keep)
+    {
+        var pages = before.Where(p => keep.Contains(p.ProfileId)).ToList();
+        foreach (var content in contents.Where(c => keep.Contains(c.ProfileId) && pages.All(p => p.ProfileId != c.ProfileId)))
+        {
+            // Not a path in use before either: another profile's old link must not start showing this one.
+            var taken = before.Concat(pages).Select(p => p.Path).ToHashSet(StringComparer.Ordinal);
+            var path = "";
+            if (taken.Count > 0)
+            {
+                var name = Slug(content.Name) is { Length: > 0 } slug ? slug : $"profile-{content.ProfileId}";
+                path = name;
+                for (var n = 2; taken.Contains(path); n++) path = $"{name}-{n}";
+            }
+            pages.Add(new ProfilePage(content.ProfileId, path));
+        }
+        return pages;
+    }
+
+    /// <summary>A profile's name as a folder: lower case letters and digits, a dash for anything else.</summary>
+    internal static string Slug(string name)
+    {
+        var plain = new StringBuilder();
+        foreach (var c in name.Normalize(NormalizationForm.FormD))
+        {
+            if (char.IsAsciiLetterOrDigit(c)) plain.Append(char.ToLowerInvariant(c));
+            else if (System.Globalization.CharUnicodeInfo.GetUnicodeCategory(c) != System.Globalization.UnicodeCategory.NonSpacingMark
+                && plain.Length > 0 && plain[^1] != '-') plain.Append('-');
+        }
+        return plain.ToString().Trim('-');
+    }
+
+    private static string FileOf(string path) => path.Length == 0 ? "index.html" : $"{path}/index.html";
+
+    private async Task<string> PublishNow(IReadOnlyList<PageContent> contents, IReadOnlyCollection<long> keep)
     {
         var account = Account ?? throw new InvalidOperationException("Not connected to GitHub.");
+        var before = account.Pages ?? [];
+        var plan = Plan(before, contents, keep);
+        if (plan.Count == 0) throw new InvalidOperationException("No profile was picked.");
         var repo = account.Repo ?? RepoName;
         var owner = account.Login;
         var pageUrl = $"https://{owner.ToLowerInvariant()}.github.io/{repo}/";
@@ -225,17 +287,33 @@ internal sealed class GitHubPages(HttpClient http, string dataDir)
         }
 
         const string branch = Branch;
-        var content = Convert.ToBase64String(Encoding.UTF8.GetBytes(html));
         var hasPages = status == 200 && HasPages(existing);
-        var (hasBranch, _) = await Call(account, HttpMethod.Get, $"/repos/{owner}/{repo}/git/ref/heads/{branch}");
+        var (hasBranch, head) = await Call(account, HttpMethod.Get, $"/repos/{owner}/{repo}/git/ref/heads/{branch}");
+        if (hasBranch is not (200 or 404)) throw Refused("read the page's branch", head);
+
+        var files = new Dictionary<string, string>(StringComparer.Ordinal);
+        foreach (var content in contents.Where(c => keep.Contains(c.ProfileId)))
+        {
+            files[plan.First(p => p.ProfileId == content.ProfileId).Path] = await Blob(account, owner, repo, content.Html);
+        }
+        var gone = before.Select(p => p.Path).Except(plan.Select(p => p.Path)).ToList();
+        // The site's own address always has a page, or a link to it would stop working: with its
+        // profile taken down, the next one's shows there as well as in its own folder.
+        if (plan.All(p => p.Path.Length > 0))
+        {
+            gone.Remove("");
+            if (files.TryGetValue(plan[0].Path, out var next)) files[""] = next;
+        }
+
         if (hasBranch == 404)
         {
-            await FirstCommit(account, owner, repo, content);
+            if (!files.ContainsKey("")) files[""] = files.Values.First();
+            await FirstCommit(account, owner, repo, files);
             hasPages = await PagesTurnedOn(account, owner, repo);
         }
         else
         {
-            await Replace(account, owner, repo, content);
+            await NextCommit(account, owner, repo, files, gone);
         }
 
         /*
@@ -250,44 +328,89 @@ internal sealed class GitHubPages(HttpClient http, string dataDir)
             var (turnedOn, pages) = await Call(account, HttpMethod.Post, $"/repos/{owner}/{repo}/pages", new { source = new { branch, path = "/" } });
             if (turnedOn == 201 && Str(pages, "html_url") is { Length: > 0 } served) url = served;
         }
-        if (Account is { } now) CloudFile.Write(AccountFile, now with { Repo = repo, PublishedAt = Js.Now(), PageUrl = url });
+        if (Account is { } now)
+        {
+            var at = Js.Now();
+            var written = contents.Select(c => c.ProfileId).ToHashSet();
+            CloudFile.Write(AccountFile, now with
+            {
+                Repo = repo,
+                PublishedAt = at,
+                PageUrl = url,
+                Pages = [.. plan.Select(p => written.Contains(p.ProfileId) ? p with { PublishedAt = at } : p)],
+            });
+        }
         return url;
     }
 
-    /*
-     * The first publish makes the page's branch in one commit, the page and a .nojekyll that has
-     * GitHub serve it as it is: one push, so one Pages build. Made from the default branch and then
-     * written to, the two pushes start two builds at once, and GitHub emails the one that fails.
-     */
-    private async Task FirstCommit(GitHubAccount account, string owner, string repo, string content)
+    /// <summary>A page's bytes in the repository, not yet in any commit: its sha.</summary>
+    private async Task<string> Blob(GitHubAccount account, string owner, string repo, string html)
     {
+        var content = Convert.ToBase64String(Encoding.UTF8.GetBytes(html));
         // A repository made a moment ago can answer 409 for a moment.
-        var (blobMade, blob) = (0, default(JsonElement));
+        var (made, blob) = (0, default(JsonElement));
         for (var attempt = 0; attempt < 4; attempt++)
         {
             if (attempt > 0) await Task.Delay(TimeSpan.FromSeconds(2));
-            (blobMade, blob) = await Call(account, HttpMethod.Post, $"/repos/{owner}/{repo}/git/blobs", new { content, encoding = "base64" });
-            if (blobMade != 409) break;
+            (made, blob) = await Call(account, HttpMethod.Post, $"/repos/{owner}/{repo}/git/blobs", new { content, encoding = "base64" });
+            if (made != 409) break;
         }
-        if (blobMade != 201 || Str(blob, "sha") is not { } page) throw Refused("take the page", blob);
-        var (treeMade, tree) = await Call(account, HttpMethod.Post, $"/repos/{owner}/{repo}/git/trees", new
-        {
-            tree = new object[]
-            {
-                new { path = "index.html", mode = "100644", type = "blob", sha = page },
-                new { path = ".nojekyll", mode = "100644", type = "blob", content = "" },
-            },
-        });
-        if (treeMade != 201 || Str(tree, "sha") is not { } files) throw Refused("take the page", tree);
-        var (commitMade, commit) = await Call(account, HttpMethod.Post, $"/repos/{owner}/{repo}/git/commits", new
-        {
-            message = "Publish my osu! profile",
-            tree = files,
-            parents = Array.Empty<string>(),
-        });
-        if (commitMade != 201 || Str(commit, "sha") is not { } sha) throw Refused("take the page", commit);
+        return made == 201 && Str(blob, "sha") is { } sha ? sha : throw Refused("take the page", blob);
+    }
+
+    private static object File(string path, string sha) => new { path, mode = "100644", type = "blob", sha };
+
+    /// <summary>A commit of a tree: its sha.</summary>
+    private async Task<string> Commit(GitHubAccount account, string owner, string repo, object tree, string message, string[] parents)
+    {
+        var (treeMade, made) = await Call(account, HttpMethod.Post, $"/repos/{owner}/{repo}/git/trees", tree);
+        if (treeMade != 201 || Str(made, "sha") is not { } files) throw Refused("take the page", made);
+        var (commitMade, commit) = await Call(account, HttpMethod.Post, $"/repos/{owner}/{repo}/git/commits", new { message, tree = files, parents });
+        return commitMade == 201 && Str(commit, "sha") is { } sha ? sha : throw Refused("take the page", commit);
+    }
+
+    /*
+     * The first publish makes the page's branch in one commit, the pages and a .nojekyll that has
+     * GitHub serve them as they are: one push, so one Pages build. Made from the default branch and
+     * then written to, the two pushes start two builds at once, and GitHub emails the one that fails.
+     */
+    private async Task FirstCommit(GitHubAccount account, string owner, string repo, Dictionary<string, string> files)
+    {
+        var tree = files.Select(f => File(FileOf(f.Key), f.Value))
+            .Append(new { path = ".nojekyll", mode = "100644", type = "blob", content = "" }).ToArray();
+        var sha = await Commit(account, owner, repo, new { tree }, "Publish my osu! profile", []);
         var (refMade, made) = await Call(account, HttpMethod.Post, $"/repos/{owner}/{repo}/git/refs", new { @ref = $"refs/heads/{Branch}", sha });
         if (refMade != 201) throw Refused("make the page's branch", made);
+    }
+
+    /// <summary>
+    /// The pages replaced, and the ones taken down removed, in one commit on what is there: anything
+    /// else in the branch (a CNAME, say) stays. Written to by something else meanwhile, it is made again.
+    /// </summary>
+    private async Task NextCommit(GitHubAccount account, string owner, string repo, Dictionary<string, string> files, List<string> gone)
+    {
+        for (var attempt = 0; ; attempt++)
+        {
+            var (_, head) = await Call(account, HttpMethod.Get, $"/repos/{owner}/{repo}/git/ref/heads/{Branch}");
+            var parent = Str(Js.Get(head, "object") ?? default, "sha") ?? throw Refused("read the page's branch", head);
+            var (_, listed) = await Call(account, HttpMethod.Get, $"/repos/{owner}/{repo}/git/trees/{parent}?recursive=1");
+            var baseTree = Str(listed, "sha") ?? throw Refused("read the page's branch", listed);
+            var there = Js.Get(listed, "tree") is { ValueKind: JsonValueKind.Array } entries
+                ? entries.EnumerateArray().Select(e => Str(e, "path")).ToHashSet(StringComparer.Ordinal)
+                : [];
+            // Removing a file is naming it with a null sha, and GitHub refuses that for one that isn't there.
+            var tree = files.Select(f => File(FileOf(f.Key), f.Value))
+                .Concat(gone.Select(FileOf).Where(there.Contains).Select(path => (object)new Dictionary<string, object?>
+                {
+                    ["path"] = path, ["mode"] = "100644", ["type"] = "blob", ["sha"] = null,
+                })).ToArray();
+            if (tree.Length == 0) return;
+            var sha = await Commit(account, owner, repo, new { base_tree = baseTree, tree }, "Update my osu! profile", [parent]);
+            var (moved, answer) = await Call(account, HttpMethod.Patch, $"/repos/{owner}/{repo}/git/refs/heads/{Branch}", new { sha });
+            if (moved == 200) return;
+            if (moved is not (409 or 422) || attempt >= 3) throw Refused("write the page", answer);
+            await Task.Delay(TimeSpan.FromSeconds(2));
+        }
     }
 
     /// <summary>How long a new gh-pages branch is given to turn Pages on, between looks.</summary>
@@ -306,30 +429,6 @@ internal sealed class GitHubPages(HttpClient http, string dataDir)
             if (found == 200 && HasPages(repository)) return true;
         }
         return false;
-    }
-
-    /// <summary>The page replaced, by its sha. A repository made a moment ago can answer 409 once.</summary>
-    private async Task Replace(GitHubAccount account, string owner, string repo, string content)
-    {
-        for (var attempt = 0; ; attempt++)
-        {
-            var (found, current) = await Call(account, HttpMethod.Get, $"/repos/{owner}/{repo}/contents/index.html?ref={Branch}");
-            var sha = found == 200 ? Str(current, "sha") : null;
-            var (written, answer) = await Call(account, HttpMethod.Put, $"/repos/{owner}/{repo}/contents/index.html", new
-            {
-                message = "Update my osu! profile",
-                content,
-                branch = Branch,
-                sha,
-            });
-            if (written is 200 or 201) return;
-            if (written == 409 && attempt < 3)
-            {
-                await Task.Delay(TimeSpan.FromSeconds(2));
-                continue;
-            }
-            throw Refused("write the page", answer);
-        }
     }
 
     private static InvalidOperationException Refused(string what, JsonElement answer) =>

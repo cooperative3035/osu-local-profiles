@@ -275,6 +275,12 @@ internal static partial class Server
         var db = opts.Db;
 
         long Current() => Profiles.ActiveId(db);
+        // Another profile's page read without switching to it, for a copy of it: `?profile=`.
+        long Viewed()
+        {
+            var asked = Js.StringToNumber(request.Query.TryGetValue("profile", out var named) && named.Count > 0 ? named[0] ?? "" : "");
+            return double.IsFinite(asked) && asked == Math.Floor(asked) && Profiles.Get(db, (long)asked) is not null ? (long)asked : Current();
+        }
         ProfileSettings SettingsFor(long profileId) => SettingsStore.Get(db, profileId, opts.Config.SettingsFallbacks());
 
         // Which app this is: asked by a second start, and polled by the tray launcher.
@@ -345,7 +351,7 @@ internal static partial class Server
 
         if (pathname == "/api/state")
         {
-            await Json(context, StateApi.Answer(opts, Current(), opts.FromTray));
+            await Json(context, StateApi.Answer(opts, Viewed(), opts.FromTray));
             return;
         }
 
@@ -367,7 +373,7 @@ internal static partial class Server
 
         if (pathname == "/api/profile")
         {
-            await Json(context, ProfileApi.Answer(request, opts, opts.Cache!, Current()));
+            await Json(context, ProfileApi.Answer(request, opts, opts.Cache!, Viewed()));
             return;
         }
 
@@ -400,11 +406,7 @@ internal static partial class Server
         var image = ImageRoute().Match(pathname);
         if (image.Success && method != "PUT")
         {
-            var asked = Js.StringToNumber(request.Query.TryGetValue("profile", out var profileParam) && profileParam.Count > 0 ? profileParam[0] ?? "" : "");
-            var imageProfile = double.IsFinite(asked) && asked == Math.Floor(asked) && Profiles.Get(db, (long)asked) is not null
-                ? (long)asked
-                : Current();
-            var file = Identity.FindImage(opts.Paths.DataDir, imageProfile, image.Groups[1].Value);
+            var file = Identity.FindImage(opts.Paths.DataDir, Viewed(), image.Groups[1].Value);
             if (file is null || !File.Exists(file))
             {
                 await Text(context, 404, "not found", "text/plain");

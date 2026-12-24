@@ -1446,6 +1446,14 @@ Publish, and for auto-update (a minute after the last new score, `PagesAutoUpdat
 itself in the headless browser Share's image uses (`Screenshot.ShareCopy`, `window.buildShareCopy`
 under `?export=1`), so it needs no tab open. One publish at a time.
 
+Several profiles can have a page. `Pages` in `data/github.json` holds each one's folder in the
+repository (`Plan`): the first ever published has the site's own address, each later one a folder
+named for the profile, which a rename never changes. A page sent out as a link never starts showing
+another profile, except the site's own address, which always has a page. Every publish is one commit
+on the branch's own tree (`NextCommit`), so one Pages build, and files the app didn't write stay.
+Another profile's copy is read with `?profile=` on `/api/state` and `/api/profile`, with no switch to
+it, and auto-update publishes only the profiles that were played.
+
 **Google Drive** (`GoogleDrive`) signs in with PKCE, Google sending the browser back to
 `/api/cloud/google/callback` on the address the page uses (`LoopbackHost`), with a one-time state.
 The scope is `drive.file`: the app sees only the files it made, so pruning to `Keep` can't touch

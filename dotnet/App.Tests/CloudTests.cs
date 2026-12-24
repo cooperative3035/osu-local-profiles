@@ -39,6 +39,8 @@ public sealed class CloudTests : IDisposable
 
     private static (HttpStatusCode, object?, string?) Ok(object? body = null) => (HttpStatusCode.OK, body, null);
 
+    private static Task<string> Publish(GitHubPages pages, string html) => pages.Publish([new PageContent(1, "Player", html)], [1]);
+
     private void SignInToGitHub(string? repo = null) =>
         CloudFile.Write(Path.Combine(dir, "github.json"), new GitHubAccount("token", "Player", repo));
 
@@ -67,7 +69,7 @@ public sealed class CloudTests : IDisposable
         });
         var pages = new GitHubPages(new HttpClient(handler), dir) { PagesWait = TimeSpan.Zero };
 
-        var url = await pages.Publish("<!DOCTYPE html><p>hi</p>");
+        var url = await Publish(pages, "<!DOCTYPE html><p>hi</p>");
 
         Assert.Equal("https://player.github.io/osu-profile/", url);
         var repository = JsonDocument.Parse(handler.Asked.Single(a => a.Url.EndsWith("/user/repos", StringComparison.Ordinal)).Body).RootElement;
@@ -118,51 +120,100 @@ public sealed class CloudTests : IDisposable
             var other => throw new InvalidOperationException($"unexpected {other}"),
         });
 
-        var url = await new GitHubPages(new HttpClient(handler), dir) { PagesWait = TimeSpan.Zero }.Publish("<p></p>");
+        var url = await Publish(new GitHubPages(new HttpClient(handler), dir) { PagesWait = TimeSpan.Zero }, "<p></p>");
 
         Assert.Equal("https://player.github.io/osu-profile/", url);
         Assert.Equal(2, looks);
     }
 
-    [Fact]
-    public async Task A_new_page_file_is_written_without_a_sha()
+    /// <summary>A repository with its branch made, holding <paramref name="files"/>; what each blob holds is its sha.</summary>
+    private static FakeHandler Site(params string[] files) => new((request, body) => (request.Method.Method, request.RequestUri!.AbsolutePath) switch
     {
-        SignInToGitHub(repo: "osu-profile");
-        var handler = new FakeHandler((request, _) => (request.Method.Method, request.RequestUri!.AbsolutePath) switch
+        ("GET", "/repos/Player/osu-profile") => Ok(new { has_pages = true }),
+        ("GET", "/repos/Player/osu-profile/git/ref/heads/gh-pages") => Ok(new { @object = new { sha = "head" } }),
+        ("GET", "/repos/Player/osu-profile/git/trees/head") => Ok(new { sha = "tree", tree = files.Select(path => new { path }) }),
+        ("POST", "/repos/Player/osu-profile/git/blobs") => (HttpStatusCode.Created, new
         {
-            ("GET", "/repos/Player/osu-profile") => Ok(new { default_branch = "main" }),
-            ("GET", "/repos/Player/osu-profile/git/ref/heads/gh-pages") => Ok(new { @object = new { sha = "page" } }),
-            ("GET", "/repos/Player/osu-profile/contents/index.html") => (HttpStatusCode.NotFound, null, null),
-            ("PUT", "/repos/Player/osu-profile/contents/index.html") => (HttpStatusCode.Created, new { }, null),
-            ("POST", "/repos/Player/osu-profile/pages") => (HttpStatusCode.Conflict, null, null),
-            var other => throw new InvalidOperationException($"unexpected {other}"),
-        });
+            sha = Encoding.UTF8.GetString(Convert.FromBase64String(JsonDocument.Parse(body).RootElement.GetProperty("content").GetString()!)),
+        }, null),
+        ("POST", "/repos/Player/osu-profile/git/trees") => (HttpStatusCode.Created, new { sha = "files" }, null),
+        ("POST", "/repos/Player/osu-profile/git/commits") => (HttpStatusCode.Created, new { sha = "next" }, null),
+        ("PATCH", "/repos/Player/osu-profile/git/refs/heads/gh-pages") => Ok(new { }),
+        var other => throw new InvalidOperationException($"unexpected {other}"),
+    });
 
-        await new GitHubPages(new HttpClient(handler), dir).Publish("<p></p>");
-
-        // GitHub reads "sha": null as a sha.
-        Assert.False(JsonDocument.Parse(handler.Asked.Single(a => a.Method == HttpMethod.Put).Body).RootElement.TryGetProperty("sha", out _));
+    /// <summary>What the one commit changed: each file's path and its sha, null for one taken away.</summary>
+    private static Dictionary<string, string?> Changed(FakeHandler handler)
+    {
+        var tree = JsonDocument.Parse(handler.Asked.Single(a => a.Method == HttpMethod.Post && a.Url.EndsWith("/git/trees", StringComparison.Ordinal)).Body).RootElement;
+        Assert.Equal("tree", tree.GetProperty("base_tree").GetString());
+        return tree.GetProperty("tree").EnumerateArray().ToDictionary(f => f.GetProperty("path").GetString()!, f => f.GetProperty("sha").GetString());
     }
 
     [Fact]
-    public async Task Publishing_again_replaces_the_page_by_its_sha()
+    public async Task A_page_published_before_profiles_were_picked_is_replaced_where_it_is()
     {
         SignInToGitHub(repo: "osu-profile");
-        var handler = new FakeHandler((request, _) => (request.Method.Method, request.RequestUri!.AbsolutePath) switch
+        var handler = Site(".nojekyll", "CNAME", "index.html");
+
+        await Publish(new GitHubPages(new HttpClient(handler), dir), "again");
+
+        // Only the page is named, so whatever else is in the branch stays.
+        Assert.Equal(new Dictionary<string, string?> { ["index.html"] = "again" }, Changed(handler));
+        var commit = JsonDocument.Parse(handler.Asked.Single(a => a.Url.EndsWith("/git/commits", StringComparison.Ordinal)).Body).RootElement;
+        Assert.Equal("head", commit.GetProperty("parents")[0].GetString());
+    }
+
+    [Fact]
+    public async Task Each_profile_has_an_address_of_its_own_that_a_rename_keeps()
+    {
+        SignInToGitHub(repo: "osu-profile");
+        var pages = new GitHubPages(new HttpClient(Site("index.html")), dir);
+
+        await pages.Publish([new PageContent(1, "Main", "a"), new PageContent(2, "Left Hand!", "b"), new PageContent(3, "左手", "c"), new PageContent(4, "left hand", "d")], [1, 2, 3, 4]);
+        await new GitHubPages(new HttpClient(Site("index.html", "left-hand/index.html")), dir).Publish([new PageContent(2, "Renamed", "b2")], [1, 2, 3, 4]);
+
+        Assert.Equal(["", "left-hand", "profile-3", "left-hand-2"], pages.Account!.Pages!.Select(p => p.Path));
+        Assert.Equal("https://player.github.io/osu-profile/left-hand/", pages.State().Pages[1].Url);
+    }
+
+    [Fact]
+    public async Task A_profile_left_out_is_taken_down_and_the_first_address_still_has_a_page()
+    {
+        SignInToGitHub(repo: "osu-profile");
+        await new GitHubPages(new HttpClient(Site("index.html")), dir)
+            .Publish([new PageContent(1, "Main", "a"), new PageContent(2, "Two", "b"), new PageContent(3, "Three", "c")], [1, 2, 3]);
+
+        var withoutThree = Site("index.html", "two/index.html", "three/index.html");
+        await new GitHubPages(new HttpClient(withoutThree), dir).Publish([new PageContent(1, "Main", "a"), new PageContent(2, "Two", "b")], [1, 2]);
+        Assert.Equal(new Dictionary<string, string?> { ["index.html"] = "a", ["two/index.html"] = "b", ["three/index.html"] = null }, Changed(withoutThree));
+
+        var withoutMain = Site("index.html", "two/index.html");
+        var pages = new GitHubPages(new HttpClient(withoutMain), dir);
+        await pages.Publish([new PageContent(2, "Two", "b")], [2]);
+        Assert.Equal(new Dictionary<string, string?> { ["two/index.html"] = "b", ["index.html"] = "b" }, Changed(withoutMain));
+        Assert.Equal(["two"], pages.Account!.Pages!.Select(p => p.Path));
+    }
+
+    [Fact]
+    public async Task Auto_update_builds_only_published_profiles_that_were_played()
+    {
+        CloudFile.Write(Path.Combine(dir, "github.json"), new GitHubAccount("token", "Player", "osu-profile", AutoUpdate: true,
+            Pages: [new ProfilePage(1, ""), new ProfilePage(2, "two")]));
+        var handler = Site("index.html", "two/index.html");
+        var built = new List<long>();
+        using var auto = new PagesAutoUpdate(new GitHubPages(new HttpClient(handler), dir), () => 1, id =>
         {
-            ("GET", "/repos/Player/osu-profile") => Ok(new { default_branch = "main", has_pages = true }),
-            ("GET", "/repos/Player/osu-profile/git/ref/heads/gh-pages") => Ok(new { @object = new { sha = "page" } }),
-            ("GET", "/repos/Player/osu-profile/contents/index.html") => Ok(new { sha = "abc" }),
-            ("PUT", "/repos/Player/osu-profile/contents/index.html") => Ok(new { }),
-            var other => throw new InvalidOperationException($"unexpected {other}"),
+            built.Add(id);
+            return Task.FromResult(new PageContent(id, "x", $"page {id}"));
         });
 
-        await new GitHubPages(new HttpClient(handler), dir).Publish("<p>again</p>");
+        auto.ScoreSet(3);
+        auto.ScoreSet(2);
+        await auto.Run();
 
-        var put = JsonDocument.Parse(handler.Asked.Single(a => a.Method == HttpMethod.Put).Body).RootElement;
-        Assert.Equal("abc", put.GetProperty("sha").GetString());
-        Assert.Equal("gh-pages", put.GetProperty("branch").GetString());
-        Assert.DoesNotContain(handler.Asked, a => a.Method == HttpMethod.Post);
+        Assert.Equal([2], built);
+        Assert.Equal(new Dictionary<string, string?> { ["two/index.html"] = "page 2" }, Changed(handler));
     }
 
     [Fact]
@@ -174,7 +225,7 @@ public sealed class CloudTests : IDisposable
             : throw new InvalidOperationException($"unexpected {request.Method} {request.RequestUri}"));
         var pages = new GitHubPages(new HttpClient(handler), dir);
 
-        var refused = await Assert.ThrowsAsync<InvalidOperationException>(() => pages.Publish("<p></p>"));
+        var refused = await Assert.ThrowsAsync<InvalidOperationException>(() => Publish(pages, "<p></p>"));
 
         Assert.Contains("didn't make", refused.Message, StringComparison.Ordinal);
         Assert.Single(handler.Asked);

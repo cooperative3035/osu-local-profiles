@@ -136,6 +136,8 @@
   "chart.unranked": "未计入排名",
   "cloud.pages": "发布到 GitHub Pages",
   "cloud.pagesHint": "在你的 GitHub 账号上为此页面建一个免费网站。",
+  "cloud.pagesProfiles": "网站上的个人资料",
+  "cloud.pagesRemoved": "按下“更新”后会从网站移除。",
   "cloud.pagesAuto": "每次有新成绩后更新",
   "cloud.connect": "连接",
   "cloud.publish": "发布",

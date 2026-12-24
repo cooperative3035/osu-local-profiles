@@ -130,6 +130,8 @@
   "chart.beforeRecordedRankHistory": "Vóór de vastgelegde ranggeschiedenis",
   "cloud.pages": "Publiceren op GitHub Pages",
   "cloud.pagesHint": "Een gratis website voor deze pagina, op je GitHub-account.",
+  "cloud.pagesProfiles": "Profielen op de site",
+  "cloud.pagesRemoved": "Verdwijnt van de site als je op Bijwerken drukt.",
   "cloud.pagesAuto": "Bijwerken na elke nieuwe score",
   "cloud.connect": "Verbinden",
   "cloud.publish": "Publiceren",

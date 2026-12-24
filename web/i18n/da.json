@@ -132,6 +132,8 @@
   "chart.unranked": "uranket",
   "cloud.pages": "Udgiv på GitHub Pages",
   "cloud.pagesHint": "En gratis hjemmeside for denne side, på din GitHub-konto.",
+  "cloud.pagesProfiles": "Profiler på siden",
+  "cloud.pagesRemoved": "Tages af siden, når du trykker Opdater.",
   "cloud.pagesAuto": "Opdater efter hver ny score",
   "cloud.connect": "Forbind",
   "cloud.publish": "Udgiv",

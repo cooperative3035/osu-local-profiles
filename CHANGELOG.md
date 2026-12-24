@@ -30,6 +30,18 @@
   likes better than osu!'s, to tick one by one or all at once. The first two are separate sections and
   the taller rank graph, both as they were before this version.
 
+- **Several profiles on GitHub Pages.** Tick the profiles to put online in **Settings → Share &
+  export**, and each gets a link of its own. The link you have now keeps working.
+
+- **Search every setting.** The box at the top of Settings filters all of its pages as you type.
+
+- **All profiles in Scores with one press.** The button beside Profiles switches between every
+  profile's scores and the current one's.
+
+- **The rank graph runs up to today.** Days without plays keep the last rank instead of being left out.
+
+- **The page stays where it is when a score arrives.** It could move when me! had a picture.
+
 - **Anything imported from osu! can be removed again.** **Settings → Profile** lists the scores,
   medals, first places and mapped beatmaps copied from osu!, each with Remove. Removed scores can be
   put back. Unlinking also removes the account's team icon, Ranked Play and Daily Challenge.

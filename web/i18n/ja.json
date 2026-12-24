@@ -136,6 +136,8 @@
   "chart.unranked": "ランク外",
   "cloud.pages": "GitHub Pages で公開",
   "cloud.pagesHint": "このページを GitHub アカウント上の無料ウェブサイトにします。",
+  "cloud.pagesProfiles": "サイトに載せるプロフィール",
+  "cloud.pagesRemoved": "「更新」を押すとサイトから外れます。",
   "cloud.pagesAuto": "新しいスコアのたびに更新",
   "cloud.connect": "接続",
   "cloud.publish": "公開",

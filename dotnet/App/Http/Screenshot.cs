@@ -147,11 +147,11 @@ internal static class Screenshot
     /// The page's Save as HTML copy, built by the page itself in a browser no one sees: what GitHub
     /// Pages' auto-update publishes while the app's own page may be closed.
     /// </summary>
-    public static Task<string> ShareCopy(string url, int port = 9455) =>
+    public static Task<string> ShareCopy(string url, long? profileId = null, int port = 9455) =>
         Drive(url, port, 1280, null, ShareCopyLimitMs, "the browser took too long to build the page", async (devtools, limit) =>
         {
             await Rendered(devtools, limit);
-            var built = await devtools.Send("Runtime.evaluate", new { expression = "window.buildShareCopy()", awaitPromise = true, returnByValue = true });
+            var built = await devtools.Send("Runtime.evaluate", new { expression = $"window.buildShareCopy({(profileId is { } id ? id.ToString(System.Globalization.CultureInfo.InvariantCulture) : "")})", awaitPromise = true, returnByValue = true });
             if (Js.Get(Js.Get(built, "result"), "exceptionDetails") is { ValueKind: JsonValueKind.Object } thrown)
             {
                 throw new InvalidOperationException(Js.IsString(Js.Get(Js.Get(thrown, "exception"), "description"), out var why) ? why : "the page couldn't build its copy");

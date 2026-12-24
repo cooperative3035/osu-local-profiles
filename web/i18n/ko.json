@@ -136,6 +136,8 @@
   "chart.unranked": "랭크되지 않음",
   "cloud.pages": "GitHub Pages에 게시",
   "cloud.pagesHint": "이 페이지를 GitHub 계정의 무료 웹사이트로 만듭니다.",
+  "cloud.pagesProfiles": "사이트에 올릴 프로필",
+  "cloud.pagesRemoved": "업데이트를 누르면 사이트에서 내려갑니다.",
   "cloud.pagesAuto": "새 점수마다 업데이트",
   "cloud.connect": "연결",
   "cloud.publish": "게시",

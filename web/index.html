@@ -1575,9 +1575,14 @@
           <!-- This page as a website on the player's own GitHub account: dotnet/App/Cloud/GitHubPages.cs. -->
           <div class="share-option">
             <div class="share-option__detail">
-              <span class="brand-title"><img class="brand-logo" src="brands/github.svg" alt="" width="20" height="20"><b data-i18n="cloud.pages">Host on GitHub Pages</b></span>
+              <span class="brand-title"><img class="brand-logo" loading="lazy" src="brands/github.svg" alt="" width="20" height="20"><b data-i18n="cloud.pages">Host on GitHub Pages</b></span>
               <div class="setting__hint" data-i18n="cloud.pagesHint">A free website for this page, on your GitHub account.</div>
               <div class="setting__hint cloud-status" id="pagesStatus" hidden></div>
+              <!-- Which profiles have a page, each at its own address. With one profile there is nothing to pick. -->
+              <fieldset class="cloud-profiles" id="pagesProfiles" hidden>
+                <legend data-i18n="cloud.pagesProfiles">Profiles on the site</legend>
+                <div id="pagesProfileList"></div>
+              </fieldset>
               <label class="cloud-auto" id="pagesAutoRow" hidden>
                 <input type="checkbox" id="pagesAuto">
                 <span data-i18n="cloud.pagesAuto">Update after each new score</span>
@@ -1644,7 +1649,7 @@
           <!-- The same backup, to the player's own Google Drive: dotnet/App/Cloud/GoogleDrive.cs. -->
           <div class="share-option" id="driveOption">
             <div class="share-option__detail">
-              <span class="brand-title"><img class="brand-logo" src="brands/google-drive.png" alt="" width="20" height="20"><b data-i18n="cloud.drive">Back up to Google Drive</b></span>
+              <span class="brand-title"><img class="brand-logo" loading="lazy" src="brands/google-drive.png" alt="" width="20" height="20"><b data-i18n="cloud.drive">Back up to Google Drive</b></span>
               <div class="setting__hint" data-i18n="cloud.driveHint">Backs up when you quit the app, at most once a day. Keeps the last 3.</div>
               <div class="setting__hint cloud-status" id="driveStatus" hidden></div>
             </div>

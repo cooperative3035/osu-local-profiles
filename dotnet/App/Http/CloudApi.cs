@@ -1,6 +1,7 @@
-using System.Text;
+using System.Text.Json;
 using Microsoft.AspNetCore.Http;
 using OsuLocalProfiles.Cloud;
+using OsuLocalProfiles.Db;
 
 namespace OsuLocalProfiles.Http;
 
@@ -20,6 +21,29 @@ internal static partial class Server
         return host.Host is "localhost" or "127.0.0.1" or "[::1]" && host.Port is { } port
             ? $"{host.Host}:{port}"
             : $"127.0.0.1:{context.Connection.LocalPort}";
+    }
+
+    /// <summary>The pages sent to publish, each a profile that exists; the current one first, which has the site's own address.</summary>
+    private static List<PageContent> PagesOf(Database db, byte[] upload)
+    {
+        var contents = new List<PageContent>();
+        try
+        {
+            using var body = JsonDocument.Parse(upload);
+            if (Js.Get(body.RootElement, "pages") is not { ValueKind: JsonValueKind.Array } pages) return contents;
+            foreach (var page in pages.EnumerateArray())
+            {
+                if (Js.Get(page, "profileId") is not { ValueKind: JsonValueKind.Number } id || !id.TryGetInt64(out var profileId)) continue;
+                if (GitHubPages.Str(page, "html") is not { Length: > 0 } html || contents.Any(c => c.ProfileId == profileId)) continue;
+                if (Profiles.Get(db, profileId) is { } profile) contents.Add(new PageContent(profileId, profile.Name, html));
+            }
+        }
+        catch (JsonException)
+        {
+            contents.Clear();
+        }
+        var active = Profiles.ActiveId(db);
+        return [.. contents.OrderByDescending(c => c.ProfileId == active)];
     }
 
     /// <summary>
@@ -77,8 +101,14 @@ internal static partial class Server
                     await Json(context, new { ok = true });
                     return true;
                 case "/api/cloud/github/publish":
-                    if (await ReadUpload(context, MaxPageBytes, "the page is too large for GitHub") is not { } html) return true;
-                    await Json(context, new { url = await github.Publish(Encoding.UTF8.GetString(html)) });
+                    // { pages: [{ profileId, html }] }: every profile that should have a page, and no other keeps one.
+                    if (await ReadUpload(context, MaxPageBytes, "the page is too large for GitHub") is not { } upload) return true;
+                    if (PagesOf(opts.Db, upload) is not { Count: > 0 } contents)
+                    {
+                        await Json(context, new { error = "no profile was picked" }, 400);
+                        return true;
+                    }
+                    await Json(context, new { url = await github.Publish(contents, [.. contents.Select(c => c.ProfileId)]) });
                     return true;
                 case "/api/cloud/google/connect":
                     await Json(context, new { url = drive.SignInUrl($"http://{LoopbackHost(context)}/api/cloud/google/callback") });

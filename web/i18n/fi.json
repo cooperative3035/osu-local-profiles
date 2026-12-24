@@ -136,6 +136,8 @@
   "chart.unranked": "rankkaamaton",
   "cloud.pages": "Julkaise GitHub Pagesissa",
   "cloud.pagesHint": "Ilmainen verkkosivusto tälle sivulle GitHub-tililläsi.",
+  "cloud.pagesProfiles": "Sivuston profiilit",
+  "cloud.pagesRemoved": "Poistetaan sivustolta, kun painat Päivitä.",
   "cloud.pagesAuto": "Päivitä jokaisen uuden tuloksen jälkeen",
   "cloud.connect": "Yhdistä",
   "cloud.publish": "Julkaise",

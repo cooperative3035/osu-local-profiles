@@ -136,6 +136,8 @@
   "chart.unranked": "sin rankear",
   "cloud.pages": "Publicar en GitHub Pages",
   "cloud.pagesHint": "Un sitio web gratuito para esta página, en tu cuenta de GitHub.",
+  "cloud.pagesProfiles": "Perfiles en el sitio",
+  "cloud.pagesRemoved": "Se quitará del sitio al pulsar Actualizar.",
   "cloud.pagesAuto": "Actualizar tras cada nueva puntuación",
   "cloud.connect": "Conectar",
   "cloud.publish": "Publicar",

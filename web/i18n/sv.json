@@ -132,6 +132,8 @@
   "chart.unranked": "orankad",
   "cloud.pages": "Publicera på GitHub Pages",
   "cloud.pagesHint": "En gratis webbplats för den här sidan, på ditt GitHub-konto.",
+  "cloud.pagesProfiles": "Profiler på sidan",
+  "cloud.pagesRemoved": "Tas bort från sidan när du trycker på Uppdatera.",
   "cloud.pagesAuto": "Uppdatera efter varje nytt resultat",
   "cloud.connect": "Anslut",
   "cloud.publish": "Publicera",

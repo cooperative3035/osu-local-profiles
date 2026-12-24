@@ -160,6 +160,8 @@
   "cloud.pages": "Host on GitHub Pages",
   "cloud.pagesAuto": "Update after each new score",
   "cloud.pagesHint": "A free website for this page, on your GitHub account.",
+  "cloud.pagesProfiles": "Profiles on the site",
+  "cloud.pagesRemoved": "Taken off the site when you press Update.",
   "cloud.publish": "Publish",
   "cloud.published": "Published {when}:",
   "cloud.publishedHint": "Published. GitHub can take a minute to show the change.",

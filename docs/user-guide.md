@@ -622,8 +622,8 @@ be downloaded as a replay. Any score osu! has gets **View osu! score link** in i
 ## Settings
 
 **Options -> Settings** has a page per topic: **Profile**, **Scores & pp**, **Appearance**,
-**Tracking**, **Calculator**, **Removed scores**, **Plays not tracked**, **Share & export** and
-**System**. A change applies as soon as you make it. A setting marked **This profile** belongs to
+**Tracking**, **Share & export** and **System**. The search box at the top looks through all of them
+as you type. A change applies as soon as you make it. A setting marked **This profile** belongs to
 the current profile; the rest are saved to `data/config.json` for every profile.
 
 The settings below are on **Scores & pp**, except **Unfinished plays in Recent Plays** and
@@ -854,6 +854,11 @@ them), but these exports outlive the app.
 3. **Update** publishes it again. **Update after each new score** does that for you a minute after
    your last new score, while the app is running; it builds the page with the Chrome or Edge on your
    machine, as **Save as an image** does.
+
+With more than one profile, tick the ones to put online under **Profiles on the site**. The first one
+published has the address above and each other one its own, such as
+`https://<your-name>.github.io/osu-profile/left-hand/`, shown beside its name. An address stays the
+same if you rename the profile. Untick a profile and press **Update** to take its page down.
 
 If you already have a repository called `osu-profile` that the app didn't make, it's left alone
 and the app says so. **Disconnect** forgets the sign-in; the repository and the page stay. To
