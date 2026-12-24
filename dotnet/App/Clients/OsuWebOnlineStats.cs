@@ -26,7 +26,11 @@ internal sealed partial class OsuWeb
     public static OnlineStatsPage ExtractOnlineStats(string html)
     {
         var match = InitialData().Match(html);
-        if (!match.Success || Parse(DecodeInitialData(match.Groups[1].Value)) is not { } payload) return new(null, null);
+        return match.Success && Parse(DecodeInitialData(match.Groups[1].Value)) is { } payload ? ExtractOnlineStats(payload) : new(null, null);
+    }
+
+    private static OnlineStatsPage ExtractOnlineStats(JsonElement payload)
+    {
         var user = Js.Get(payload, "user");
         return new(DailyChallengeFromJson(Js.Get(user, "daily_challenge_user_stats")), RankedPlayFromJson(Js.Get(user, "matchmaking_stats")));
     }

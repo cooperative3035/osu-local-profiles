@@ -555,6 +555,22 @@ relax the server's loopback-only rule.
 `dotnet/App/Clients/OsuWeb.cs` fails loudly rather than returning an empty user. One request per button
 press, copied into `data/`, nothing on a timer.
 
+## Watch profiles: an osu! account, read only
+
+`WatchedAccounts` and `Http/WatchApi.cs` (roadmap 5.89). An account being watched is kept in
+`watched_accounts` and `watched_pages`, never in `profiles`: everything that records, imports, edits
+or adds up works on profiles, so it can't reach one, and the tracker's profile stays what it was.
+
+- `?watch=<user id>` is the same page. `web/js/static-mode.js` sends its `/api/state` and
+  `/api/profile` to `/api/watch/<id>/` and refuses everything else, as it does for a shared copy
+  (`isStatic` covers both; `watching` is this one).
+- `OsuWeb.FetchAccount` reads osu!'s public profile page and the lists under it and builds
+  `/api/profile`'s answer from osu!'s figures alone. That JSON is what is stored. Change its shape and
+  raise `WatchedAccounts.Shape`, and older copies are read again.
+- The app decides whether a copy is old enough to read again (`MaxAgeMs`, an hour), so several tabs
+  make one read. A read that fails keeps the copy and says why.
+- Its id on the page is the osu! user id below zero, so it is never a profile's.
+
 ## Server: localhost only, checked on every request
 
 The page can reset and delete profiles and remove scores with no auth, so `startServer` refuses

@@ -312,6 +312,35 @@ internal static class Medals
         return new MedalSummary(medals, medals.Count(m => m.AchievedAt is not null), medals.Count, fcUnknown);
     }
 
+    /// <summary>
+    /// The same medals for an osu! account being watched (roadmap 5.89), earned as osu! says: nothing
+    /// is worked out, so every one has osu!'s date.
+    /// </summary>
+    public static MedalSummary FromAccount(int mode, IEnumerable<Clients.EarnedMedal> held)
+    {
+        var at = held.GroupBy(m => m.Slug).ToDictionary(g => g.Key, g => g.First().AchievedAt, StringComparer.Ordinal);
+        var family = Table.Modes.TryGetValue(Js.NumberToString(mode), out var f) ? f : [];
+        IEnumerable<Medal> Of(Definition[] definitions, string familyName) => definitions.Select(d => new Medal
+        {
+            Slug = d.Slug,
+            Name = d.Name,
+            Description = d.Description,
+            Icon = d.Icon,
+            Family = familyName,
+            Threshold = d.Threshold,
+            AchievedAt = at.TryGetValue(d.Slug, out var earned) ? earned : null,
+            Dated = true,
+            Grouping = familyName == "intro" ? "Mod Introduction" : "Skill & Dedication",
+        });
+        IEnumerable<Medal> Named(string name) => family.TryGetValue(name, out var list) ? Of(list, name) : [];
+        List<Medal> medals =
+        [
+            .. Of(Table.Intro, "intro"), .. Named("combo"), .. Named("plays"), .. Of(Table.Rank, "rank"),
+            .. Named("hits"), .. Named("pass"), .. Named("fc"),
+        ];
+        return new MedalSummary(medals, medals.Count(m => m.AchievedAt is not null), medals.Count, 0);
+    }
+
     /// <summary>The medals an import copied from an osu! account, by slug, with osu!'s dates.</summary>
     public static Dictionary<string, object?> ImportedMedals(Database db, long profileId)
     {

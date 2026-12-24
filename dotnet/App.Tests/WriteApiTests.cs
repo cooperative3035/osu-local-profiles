@@ -173,6 +173,29 @@ public sealed class WriteApiTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task A_watched_account_answers_as_a_profile_and_the_recording_profile_stays_the_same()
+    {
+        osuAnswers = _ => FakeOsu.Answer("<div data-initial-data=\"{&quot;user&quot;:{&quot;id&quot;:2,&quot;username&quot;:&quot;peppy&quot;,&quot;country_code&quot;:&quot;AU&quot;}}\"></div>");
+        var before = Profiles.ActiveId(opts.Db);
+        var (status, body) = await Post("/api/watch", new { action = "add", query = "peppy" });
+        Assert.Equal(HttpStatusCode.OK, status);
+        Assert.Equal(2, body.GetProperty("account").GetProperty("userId").GetInt32());
+
+        var state = JsonDocument.Parse(await client.GetStringAsync("/api/watch/2/state")).RootElement;
+        Assert.Equal(("peppy", -2), (state.GetProperty("profile").GetProperty("name").GetString(), state.GetProperty("profile").GetProperty("id").GetInt32()));
+        // Nothing read yet is an empty page rather than an error.
+        var page = JsonDocument.Parse(await client.GetStringAsync("/api/watch/2/profile?mode=3")).RootElement;
+        Assert.Equal((3, 0, JsonValueKind.Null), (page.GetProperty("mode").GetInt32(), page.GetProperty("top").GetArrayLength(), page.GetProperty("readAt").ValueKind));
+        Assert.Equal(before, Profiles.ActiveId(opts.Db));
+
+        // Another website's page can't add or remove one.
+        using var foreign = new HttpRequestMessage(HttpMethod.Post, "/api/watch") { Content = new StringContent("""{"action":"remove","userId":2}""") };
+        foreign.Headers.Add("Origin", "https://example.com");
+        Assert.Equal(HttpStatusCode.Forbidden, (await client.SendAsync(foreign)).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await client.GetAsync("/api/watch/3/state")).StatusCode);
+    }
+
+    [Fact]
     public async Task App_config_takes_each_option_only_with_a_value_of_its_type_and_keeps_hand_edits()
     {
         var (status, body) = await Post("/api/app-config", new { openBrowser = false });
