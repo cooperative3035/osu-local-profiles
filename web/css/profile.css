@@ -8879,24 +8879,30 @@ s.bbcode-editor__glyph {
 .settings__head:has(.settings__search) {
   display: flex;
   align-items: center;
-  gap: 16px;
   padding: 12px 56px 12px 22px;
 }
 
+/* As wide as the sidebar, so the search box starts where the page beside it does. */
+.settings__head:has(.settings__search) h3 {
+  flex: 0 0 200px;
+}
+
+/* The dialog's other fields, with a magnifying glass. */
 .settings__search {
-  flex: 0 1 260px;
+  flex: 0 1 400px;
   min-width: 0;
-  margin-left: auto;
-  padding: 7px 14px;
-  border: 0;
-  border-radius: 10000px;
-  background-color: hsl(var(--hsl-b5));
+  padding: 7px 10px 7px 34px;
+  border: 1px solid hsl(var(--hsl-b3));
+  border-radius: var(--radius-base);
+  background: hsl(var(--hsl-b6))
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-opacity='.7' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='6.5' cy='6.5' r='4.5'/%3E%3Cpath d='m10 10 4.5 4.5'/%3E%3C/svg%3E")
+    no-repeat 10px center / 15px;
   color: hsl(var(--hsl-c1));
   font: inherit;
 }
 
 .settings__search::placeholder {
-  color: hsl(var(--hsl-f1));
+  color: hsl(var(--hsl-l1));
 }
 
 .settings__search:focus-visible {
@@ -9089,6 +9095,15 @@ s.bbcode-editor__glyph {
 @media (max-width: 640px) {
   .modal--settings {
     height: calc(100dvh - 40px);
+  }
+
+  .settings__head:has(.settings__search) h3 {
+    flex: none;
+    margin-right: 14px;
+  }
+
+  .settings__search {
+    flex: 1;
   }
 
   .settings__body {
