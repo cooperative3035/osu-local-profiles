@@ -254,6 +254,8 @@ var ppSources = new PpSource(PpSourceTracker.Of(tracker), paths.DataDir,
     // Said on the page too, not only in the console: pp has stopped, and Settings is the fix.
     startupProblem: ppSource.Length > 0 ? calculatorProblem : null);
 
+// Memory a burst of work left behind goes back to the system once the app is quiet.
+using var idleMemory = new IdleMemory();
 var appEvents = new LiveFeed();
 var app = Server.Build(new ServerOptions
 {

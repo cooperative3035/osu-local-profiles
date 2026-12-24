@@ -42,6 +42,9 @@
 - **All profiles in Scores with one press.** The button beside Profiles switches between every
   profile's scores and the current one's.
 
+- **Less memory while the app waits.** What indexing, recalculating or an export needed is given back
+  once the app is quiet.
+
 - **The rank graph runs up to today.** Days without plays keep the last rank instead of being left out.
 
 - **The page stays where it is when a score arrives.** It could move when me! had a picture.

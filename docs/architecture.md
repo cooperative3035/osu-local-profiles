@@ -1297,6 +1297,17 @@ failed check shows nothing.
   notice at the foot of the page for an important version, or once the oldest missing one is 14 days
   old; dismissed, it stays away 7 days unless something important comes out.
 
+## Memory: given back when quiet
+
+The runtime keeps the memory a burst of work needed in case of another. `IdleMemory` compacts the heap
+and returns it once 24MB or more has been allocated since the last time and a 30 second look finds the
+app quiet. On a 33MB data folder with four profiles, private memory after a normal session went from
+about 78MB to 32MB, for a pause of 8ms (2026-12-24). About 60MB of the working set is the app's own
+files, mapped from disk, which Windows takes back by itself when it needs to.
+
+Measured and left alone: `gcConcurrent=0` used twice as much, `GCgen0size` varied from run to run, and
+`GCConserveMemory` and `TieredPGO=0` saved about 10MB, which the above already returns.
+
 ## Asking osu!
 
 Everything the app itself asks of an osu! domain goes through `fetchWithTimeout` in
