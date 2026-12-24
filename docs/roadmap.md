@@ -1910,15 +1910,14 @@ locations. Torii and Ritsu can also use lazer's own folder in place.
   stable it is McOsu's, and on any other it is Miss Challenge, so every play carries its client to
   the page. The filter's MC chip and the Scores view's MC filter cover both.
 - **The tracking filter keeps four-letter acronyms**, for RandomV2's RDV2.
-- **Custom clients' mods are offered only for a client found on this computer** (McOsu's, neomod's,
-  Torii's and Ritsu's): McOsu and neomod by a folder of theirs, tracked or only found, and Torii and
-  Ritsu by their own data folder (`Torii.ClientsWithOwnMods`). Other settings' "Show mods from custom
-  clients" (off by default) offers all of them, and a mod the saved filter names is shown either way.
-  While some are hidden, the filter says so in a note that can be dismissed for good. Only the
-  tracking filter offers them: the calculator and Manually enter a score offer osu!'s own mods only.
+- **The tracking filter offers every custom client's mods** (McOsu's, neomod's, Torii's and Ritsu's),
+  whichever clients are found. Until 2026-12-24 it offered those of the clients found here, and a
+  setting, "Show mods from custom clients", showed the rest. Plays are recorded with their mods either
+  way, so the owner had it removed. The calculator and Manually enter a score offer osu!'s own mods
+  only. `Torii.ClientsWithOwnMods` still says which clients are here, for which mod MC's chip is.
 
-`dotnet/App/Clients/Torii.cs`, `web/js/torii-mods.js`, `web/js/client-mods.js`; tests in
-`ToriiTests`, `test/badges.test.ts` and `test/client-mods.test.ts`.
+`dotnet/App/Clients/Torii.cs`, `web/js/torii-mods.js`; tests in `ToriiTests` and
+`test/badges.test.ts`.
 
 ## 5.89 - Watch profiles: an osu! account, read only
 

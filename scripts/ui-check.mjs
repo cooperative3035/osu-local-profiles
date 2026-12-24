@@ -671,38 +671,22 @@ check(
   11,
 );
 // Every mod in all four rulesets, less Autoplay, Cinema and ScoreV2, plus this app's own nomod: 67.
-// Then other clients' mods (McOsu's MC, neomod's NEO, Torii's and Ritsu's, whose Miss Challenge
-// shares MC's chip) only for a client found here or with Settings' switch on, and any the
-// saved filter names (web/js/client-mods.js).
-const clientMods = await evaluate(`(async () => {
-  const s = await (await fetch('/api/state')).json();
-  const { shownClientMods } = await import('/js/client-mods.js');
-  const clients = s.clientsWithOwnMods ?? [];
-  const named = Object.entries(s.settings.trackingFilter.mods ?? {}).filter(([, v]) => v !== 'allowed').map(([a]) => a);
-  const shown = shownClientMods({ clients, all: s.app.config.otherClientMods === true, named });
-  return {
-    shown: shown.size,
-    mc: shown.has('MC') ? (clients.includes('ritsu') && !clients.includes('mcosu') ? 'Difficulty increase' : 'Fun') : null,
-    note: shown.size < 18 && s.app.config.otherClientModsNote !== false,
-  };
-})()`);
+// Then every mod only another client has: McOsu's MC, neomod's NEO, and Torii's and Ritsu's, whose
+// Miss Challenge shares MC's chip.
 check(
-  "every mod in the game has a chip, and other clients' only where they are wanted",
+  "every mod in the game has a chip, and every other client's",
   await evaluate("document.querySelectorAll('#tf-mods .mod-chip').length"),
-  67 + clientMods.shown,
+  67 + 18,
 );
 check(
-  'a note says where the hidden ones are, until it is dismissed',
-  await evaluate("Boolean(document.getElementById('tf-client-mods-note'))"),
-  clientMods.note,
-);
-check(
-  "McOsu's own mods are one chip, among the Fun mods, when they are shown",
-  await evaluate(`(() => {
-    const chip = document.querySelector('#tf-mods .mod-chip[data-mod=MC]');
-    return chip ? chip.closest('.mod-grid__group').querySelector('.mod-grid__label').textContent.trim() : null;
+  "McOsu's own mods are one chip, under the type it has for the clients found here",
+  await evaluate(`(async () => {
+    const { clientsWithOwnMods: found = [] } = await (await fetch('/api/state')).json();
+    const wanted = found.includes('ritsu') && !found.includes('mcosu') ? 'Difficulty increase' : 'Fun';
+    const chips = document.querySelectorAll('#tf-mods .mod-chip[data-mod=MC]');
+    return chips.length === 1 && chips[0].closest('.mod-grid__group').querySelector('.mod-grid__label').textContent.trim() === wanted;
   })()`),
-  clientMods.mc,
+  true,
 );
 check(
   'the readout starts by saying nothing is excluded',
@@ -1172,13 +1156,22 @@ check('changing it saves the opposite, with no Save', toggle.flipped, true);
 check('and the box follows when the dialog is opened again', toggle.shownAfter, true);
 check('changing it back puts it back', toggle.restored, true);
 
-console.log('\nshare & export, in Settings');
+console.log('\nshare & back up, in Settings');
 await openSettingsAt('share');
 const sharePage = "document.querySelector('#settingsModal [data-page=\"share\"]')";
 check('it is a page of Settings', await evaluate(`!${sharePage}.hidden`), true);
-check('it is called Share & export', await evaluate(`${sharePage}.querySelector('.settings-page__title').textContent`), 'Share & export');
+check('it is called Share & back up', await evaluate(`${sharePage}.querySelector('.settings-page__title').textContent`), 'Share & back up');
 check(
-  'Share & export has Share, Export and Back up, in that order',
+  'the osu! API is on Scores & pp, above the pp calculator',
+  await evaluate(`(() => {
+    const page = document.querySelector('#settingsModal [data-page="scores"]');
+    const api = page.querySelector('.osu-api');
+    return Boolean(api && api.compareDocumentPosition(page.querySelector('#ppCalculator')) & Node.DOCUMENT_POSITION_FOLLOWING);
+  })()`),
+  true,
+);
+check(
+  'Share & back up has Share, Export and Back up, in that order',
   await evaluate(`(() => {
     const groups = [...${sharePage}.querySelectorAll('.settings-group')].map((h) => h.textContent.trim());
     return JSON.stringify(groups) === JSON.stringify(['Share', 'Export', 'Back up']);
@@ -1237,7 +1230,7 @@ await evaluate(
 );
 check('Escape closes Settings from it', await shown('settingsModal'), 'none');
 
-console.log('\nbacking up, in Settings -> Share & export -> Back up');
+console.log('\nbacking up, in Settings -> Share & back up -> Back up');
 await openSettingsAt('share');
 check(
   'backing up and restoring are under Back up',

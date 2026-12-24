@@ -822,7 +822,7 @@ as they were and tries again the next day. `--check-only` decodes a sample block
 package that lost the decoder fails its build.
 
 Country rank comes only from osu! API v2, once the player connects it with an OAuth application of
-their own (**Settings -> Tracking -> osu! API**, `Clients/OsuApi.cs`). The ID and secret are kept in
+their own (**Settings -> Scores & pp -> osu! API**, `Clients/OsuApi.cs`). The ID and secret are kept in
 `data/osu-api.json`, never in a backup and never sent to the page. `Calc/OnlineRanks.cs` finds where
 the profile's pp would place in its country's performance ranking with a binary search over the
 list's pages, in the background, and keeps the answer in `kv` (`onlineRank:<profile>:<mode>`) until

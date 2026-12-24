@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- **Country ranking, from osu! itself.** Connect the osu! API in **Settings → Tracking** with an
+- **Country ranking, from osu! itself.** Connect the osu! API in **Settings → Scores & pp** with an
   OAuth application of your own, and the profile shows where its pp places in your country. The
   global rank can come from there too.
   By [@cooperative3035](https://github.com/cooperative3035).
@@ -35,7 +35,12 @@
   own profile.
 
 - **Several profiles on GitHub Pages.** Tick the profiles to put online in **Settings → Share &
-  export**, and each gets a link of its own. The link you have now keeps working.
+  back up**, and each gets a link of its own. The link you have now keeps working.
+
+- **Share & export is now Share & back up**, as backups are on that page too.
+
+- **The play tracking filter lists every custom client's mods.** McOsu's, neomod's, Torii's and Ritsu's
+  no longer need a setting to show.
 
 - **Search every setting.** The box at the top of Settings filters all of its pages as you type.
 

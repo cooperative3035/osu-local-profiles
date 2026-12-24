@@ -5,7 +5,7 @@ using OsuLocalProfiles.Db;
 
 namespace OsuLocalProfiles.Http;
 
-/// <summary>Settings -> Share & export: the profile on GitHub Pages, and backups to Google Drive.</summary>
+/// <summary>Settings -> Share & back up: the profile on GitHub Pages, and backups to Google Drive.</summary>
 internal static partial class Server
 {
     /// <summary>GitHub's own limit on a file in a repository.</summary>

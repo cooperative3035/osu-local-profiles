@@ -86,9 +86,6 @@ internal sealed class AppConfig
         ["starRatingBadge"] = JsonText.From(false),
         ["judgements"] = JsonText.From(false),
         ["scoreBackgrounds"] = JsonText.From(false),
-        // Mods only other clients have, shown where mods are picked even with none of them found, and the note saying so.
-        ["otherClientMods"] = JsonText.From(false),
-        ["otherClientModsNote"] = JsonText.From(true),
         // osu-web's tier colour on the global rank (issue #30), and where the B, C and D counts show (issue #31).
         // The tier colour, and Ranked Play with Daily Challenge, are off by default in the view osu! shows
         // first, and Country Ranking on; Show more details always shows them all.
@@ -342,8 +339,6 @@ internal sealed class AppConfig
         ["starRatingBadge"] = this["starRatingBadge"] is { ValueKind: JsonValueKind.True },
         ["judgements"] = this["judgements"] is { ValueKind: JsonValueKind.True },
         ["scoreBackgrounds"] = this["scoreBackgrounds"] is { ValueKind: JsonValueKind.True },
-        ["otherClientMods"] = this["otherClientMods"] is { ValueKind: JsonValueKind.True },
-        ["otherClientModsNote"] = this["otherClientModsNote"] is not { ValueKind: JsonValueKind.False },
         // Off unless turned on; a hand-edited value that is not a switch is the default.
         ["rankTiers"] = this["rankTiers"] is { ValueKind: JsonValueKind.True },
         ["showCountryRank"] = this["showCountryRank"] is not { ValueKind: JsonValueKind.False },

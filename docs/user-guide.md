@@ -188,7 +188,7 @@ stretch may have gone.
 
 Global rank is an estimate (see [Known limitations](#known-limitations)). Country rank
 needs the osu! API: create an OAuth application in your osu! account settings and enter its ID and
-secret in **Settings → Tracking → osu! API**. The global rank can come from there too.
+secret in **Settings → Scores & pp → osu! API**. The global rank can come from there too.
 
 The button at the right of the figures, **Show more details**, shows Ranked Play and Daily Challenge
 (from a linked osu! account), Country Ranking, and the global rank coloured by its tier. In the first
@@ -633,7 +633,7 @@ be downloaded as a replay. Any score osu! has gets **View osu! score link** in i
 ## Settings
 
 **Options -> Settings** has a page per topic: **Profile**, **Scores & pp**, **Appearance**,
-**Tracking**, **Share & export** and **System**. The search box at the top looks through all of them
+**Tracking**, **Share & back up** and **System**. The search box at the top looks through all of them
 as you type. A change applies as soon as you make it. A setting marked **This profile** belongs to
 the current profile; the rest are saved to `data/config.json` for every profile.
 
@@ -807,8 +807,8 @@ neomod and McOsu can play.
 
 ## Sharing and backing up
 
-**Options -> Settings -> Share & export** saves the page and exports scores. Backing up and
-restoring are in **Options -> Settings -> System**.
+**Options -> Settings -> Share & back up** saves the page, exports scores, and backs up and restores
+every profile.
 
 - **Save as a web page** saves the page as one `.html` file that works like it: show more, the mode
   tabs, View Details, medals, charts and previews all respond. It opens anywhere with no app. Nothing

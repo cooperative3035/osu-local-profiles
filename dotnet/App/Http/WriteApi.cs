@@ -159,7 +159,7 @@ internal static partial class Server
         });
     }
 
-    private static readonly string[] AppConfigSwitches = ["openBrowser", "sharedFavorites", "originalMetadata", "starRating", "starRatingBadge", "judgements", "scoreBackgrounds", "otherClientMods", "otherClientModsNote", "rankTiers", "autoUpdate", "scoreThumbnails", "fontTorusChecked", "stickySectionTabs", "showCountryRank", "showOnlineStats", "updateRankEstimates", "readStableMemory"];
+    private static readonly string[] AppConfigSwitches = ["openBrowser", "sharedFavorites", "originalMetadata", "starRating", "starRatingBadge", "judgements", "scoreBackgrounds", "rankTiers", "autoUpdate", "scoreThumbnails", "fontTorusChecked", "stickySectionTabs", "showCountryRank", "showOnlineStats", "updateRankEstimates", "readStableMemory"];
 
     /// <summary>
     /// The install's own options. Only these keys, each only to a value of the right type: this
@@ -344,7 +344,7 @@ internal static partial class Server
                 current[key] = value;
                 opts.Config[key] = value;
             }
-            foreach (var key in new[] { "openBrowser", "language", "originalMetadata", "font", "starRating", "starRatingBadge", "judgements", "scoreBackgrounds", "otherClientMods", "otherClientModsNote", "rankTiers", "lowerGrades", "ppDecimals", "scoreBackgroundDim", "scoreBackgroundBlur", "scoreThumbnails", "sharedFavorites", "fontTorusChecked", "stickySectionTabs", "profileBehavior", "ppCalcBehavior", "backfillBehavior", "filterBehavior", "showCountryRank", "globalRankSource", "tweaks", "aboutFont", "showOnlineStats", "updateRankEstimates", "readStableMemory" })
+            foreach (var key in new[] { "openBrowser", "language", "originalMetadata", "font", "starRating", "starRatingBadge", "judgements", "scoreBackgrounds", "rankTiers", "lowerGrades", "ppDecimals", "scoreBackgroundDim", "scoreBackgroundBlur", "scoreThumbnails", "sharedFavorites", "fontTorusChecked", "stickySectionTabs", "profileBehavior", "ppCalcBehavior", "backfillBehavior", "filterBehavior", "showCountryRank", "globalRankSource", "tweaks", "aboutFont", "showOnlineStats", "updateRankEstimates", "readStableMemory" })
             {
                 if (patch.TryGetValue(key, out var value)) Set(key, value);
             }

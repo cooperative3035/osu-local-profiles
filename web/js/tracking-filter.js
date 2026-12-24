@@ -22,7 +22,6 @@ import { MOD_DEFINITIONS } from './mod-definitions.js';
 import { MCOSU_DEFINITIONS } from './mcosu-mods.js';
 import { NEOMOD_DEFINITIONS } from './neomod-mods.js';
 import { TORII_DEFINITIONS } from './torii-mods.js';
-import { OTHER_CLIENT_MODS, shownClientMods } from './client-mods.js';
 import { hint, postJson, toast } from './ui.js';
 import { plural, t, tOwn } from './i18n.js';
 
@@ -133,8 +132,8 @@ const MOD_STATE_WORDS = {
 let draft = null;
 let context = {
   statusKnown: true, hasLazer: true, onSaved: null, found: null,
-  // Other clients' mods: the clients found, Settings' switch, and whether the note saying so is still wanted.
-  clientsWithOwnMods: [], otherClientMods: false, otherClientModsNote: true, onDismissClientModsNote: null,
+  // The clients found here with mods of their own, for which of them MC's chip is.
+  clientsWithOwnMods: [],
 };
 
 /**
@@ -612,32 +611,12 @@ function datesSection(key, title, help, { unknown } = {}) {
 function modsSection() {
   // McOsu's MC and neomod's NEO among the Fun mods: every mod only one of them has, as one chip each.
   // Torii's and Ritsu's beside osu!'s, in their own types; Ritsu's Miss Challenge shares MC's chip.
-  // Only for the clients found here, unless Settings shows them all (client-mods.js).
-  const shown = shownClientMods({
-    clients: context.clientsWithOwnMods,
-    all: context.otherClientMods,
-    named: Object.keys(draft.mods).filter((a) => draft.mods[a] !== 'allowed'),
-  });
   const acronyms = [
     ...Object.keys(MOD_DEFINITIONS),
     ...Object.keys(MCOSU_DEFINITIONS),
     ...Object.keys(NEOMOD_DEFINITIONS),
     ...Object.keys(TORII_DEFINITIONS),
-  ].filter(
-    (a) => !HIDDEN_MODS.has(a) && (!OTHER_CLIENT_MODS.has(a) || shown.has(a)),
-  );
-  const someHidden = [...OTHER_CLIENT_MODS].some((a) => !shown.has(a));
-  const note =
-    someHidden && context.otherClientModsNote
-      ? `<div class="counting-note" id="tf-client-mods-note">
-           <div class="counting-note__text">${escapeHtml(t('filter.otherClientModsNote'))}</div>
-           <div class="counting-note__actions">
-             <button type="button" class="counting-note__dismiss" data-dismiss-client-mods>${escapeHtml(t('common.dontShowAgain'))}</button>
-             <button type="button" class="counting-note__close" data-dismiss-client-mods
-                     aria-label="${escapeHtml(t('common.dontShowThisAgain'))}">&times;</button>
-           </div>
-         </div>`
-      : '';
+  ].filter((a) => !HIDDEN_MODS.has(a));
   const groups = MOD_GROUPS.map(([type, label]) => {
     const heading = label();
     // osu-web's order for every ruleset at once (issue #50); other clients' mods after osu!'s.
@@ -651,7 +630,7 @@ function modsSection() {
 
   return section(
     t('filter.mods'),
-    `${note}<div class="mod-grid__legend">
+    `<div class="mod-grid__legend">
        <span class="mod-grid__key mod-grid__key--allowed">${escapeHtml(t('filter.mayBeUsed'))}</span>
        <span class="mod-grid__key mod-grid__key--required">${escapeHtml(t('filter.mustBeUsed'))}</span>
        <span class="mod-grid__key mod-grid__key--excluded">${escapeHtml(t('filter.mustNotBeUsed'))}</span>
@@ -1078,12 +1057,6 @@ function bindBody() {
       draft.names = null;
       paintNames();
       renderReadouts();
-      return;
-    }
-    if (e.target.closest('[data-dismiss-client-mods]')) {
-      $('tf-client-mods-note')?.remove();
-      context.otherClientModsNote = false;
-      context.onDismissClientModsNote?.();
       return;
     }
     if (e.target.closest('#tf-mods-all')) {

@@ -962,7 +962,7 @@
           <span class="settings-nav__count" id="navDeclinedCount" title="Plays not tracked" data-i18n-attr="title:heading.declinedPlays">0</span>
           <span class="settings-nav__count" id="navRemovedCount" title="Removed scores" data-i18n-attr="title:heading.removedScores">0</span>
         </button>
-        <button type="button" class="settings-nav__item" data-settings-page="share" data-i18n="shareTitle">Share &amp; export</button>
+        <button type="button" class="settings-nav__item" data-settings-page="share" data-i18n="shareTitle">Share &amp; back up</button>
         <button type="button" class="settings-nav__item" data-settings-page="system" data-i18n="settingsPage.system">System</button>
       </nav>
 
@@ -1190,6 +1190,29 @@
           <div class="setting" data-setting="unrankedModPp"></div>
           <div class="setting" data-setting="includeUnrankedMaps"></div>
           <div class="setting" data-setting="showCountingNote"></div>
+
+          <!-- data/osu-api.json (dotnet/App/Clients/OsuApi.cs): the player's own OAuth application. -->
+          <h5 class="settings-group" data-i18n="osuApi.title">osu! API</h5>
+          <div class="setting osu-api">
+            <div class="setting__hint" data-i18n-html="osuApi.hint">Shows your country ranking. Create an OAuth application in your <a href="https://osu.ppy.sh/home/account/edit#oauth" target="_blank" rel="noopener">osu! account settings</a> and enter its details here.</div>
+            <div id="osuApiConnect">
+              <form class="identity-link" id="osuApiForm">
+                <input type="text" id="osuApiId" inputmode="numeric" maxlength="32" autocomplete="off" spellcheck="false" required placeholder="Client ID" aria-label="Client ID" data-i18n-attr="placeholder:osuApi.clientId;aria-label:osuApi.clientId">
+                <input type="password" id="osuApiSecret" maxlength="256" autocomplete="off" required placeholder="Client secret" aria-label="Client secret" data-i18n-attr="placeholder:osuApi.clientSecret;aria-label:osuApi.clientSecret">
+                <button type="submit" id="osuApiSave" data-i18n="osuApi.connect">Connect</button>
+              </form>
+            </div>
+            <div id="osuApiConnected" hidden>
+              <div class="identity-linked"><span id="osuApiState"></span> <button type="button" id="osuApiDisconnect" data-i18n="osuApi.disconnect">Disconnect</button></div>
+              <label class="field">
+                <span data-i18n="installSettings.globalRankSource">Global ranking source</span>
+                <select id="globalRankSourceSetting">
+                  <option value="dumps" data-i18n="installSettings.globalRankDumps">osu! data dumps</option>
+                  <option value="osu-api" data-i18n="osuApi.title">osu! API</option>
+                </select>
+              </label>
+            </div>
+          </div>
 
           <div class="removed-scores pp-calculator" id="ppCalculator">
             <h5 class="settings-group" data-i18n="ppCalculator.ppCalculator">pp calculator</h5>
@@ -1448,7 +1471,6 @@
           <h4 class="settings-page__title" data-i18n="settingsPage.tracking">Tracking</h4>
           <p class="setting__hint" id="trackingInfo"></p>
 
-          <h5 class="settings-group" data-i18n="settingsGroup.plays">Plays</h5>
           <div class="share-option">
             <div class="share-option__detail">
               <b data-i18n="optBackfill">Import scores</b>
@@ -1480,35 +1502,6 @@
             </label>
             <div class="setting__hint" data-i18n="installSettings.readStableMemoryHint">Records ranked status, fails, quits and retries from the game, as overlay tools do.</div>
             <div class="setting__hint" id="stableMemoryState"></div>
-          </div>
-          <div class="setting">
-            <label class="field">
-              <span data-i18n="installSettings.otherClientMods">Show mods from custom clients</span>
-              <input type="checkbox" id="otherClientModsSetting">
-            </label>
-            <div class="setting__hint" data-i18n="installSettings.otherClientModsHint">McOsu, neomod, Torii and Ritsu. A client found on this computer has its mods shown anyway.</div>
-          </div>
-          <!-- data/osu-api.json (dotnet/App/Clients/OsuApi.cs): the player's own OAuth application. -->
-          <h5 class="settings-group" data-i18n="osuApi.title">osu! API</h5>
-          <div class="setting osu-api">
-            <div class="setting__hint" data-i18n-html="osuApi.hint">Shows your country ranking. Create an OAuth application in your <a href="https://osu.ppy.sh/home/account/edit#oauth" target="_blank" rel="noopener">osu! account settings</a> and enter its details here.</div>
-            <div id="osuApiConnect">
-              <form class="identity-link" id="osuApiForm">
-                <input type="text" id="osuApiId" inputmode="numeric" maxlength="32" autocomplete="off" spellcheck="false" required placeholder="Client ID" aria-label="Client ID" data-i18n-attr="placeholder:osuApi.clientId;aria-label:osuApi.clientId">
-                <input type="password" id="osuApiSecret" maxlength="256" autocomplete="off" required placeholder="Client secret" aria-label="Client secret" data-i18n-attr="placeholder:osuApi.clientSecret;aria-label:osuApi.clientSecret">
-                <button type="submit" id="osuApiSave" data-i18n="osuApi.connect">Connect</button>
-              </form>
-            </div>
-            <div id="osuApiConnected" hidden>
-              <div class="identity-linked"><span id="osuApiState"></span> <button type="button" id="osuApiDisconnect" data-i18n="osuApi.disconnect">Disconnect</button></div>
-              <label class="field">
-                <span data-i18n="installSettings.globalRankSource">Global ranking source</span>
-                <select id="globalRankSourceSetting">
-                  <option value="dumps" data-i18n="installSettings.globalRankDumps">osu! data dumps</option>
-                  <option value="osu-api" data-i18n="osuApi.title">osu! API</option>
-                </select>
-              </label>
-            </div>
           </div>
 
           <h5 class="settings-group" data-i18n="foldersTitle">osu! folders</h5>
@@ -1578,7 +1571,7 @@
         </section>
 
         <section class="settings-page" data-page="share" hidden>
-          <h4 class="settings-page__title" data-i18n="shareTitle">Share &amp; export</h4>
+          <h4 class="settings-page__title" data-i18n="shareTitle">Share &amp; back up</h4>
           <h5 class="settings-group" data-i18n="shareModal.share">Share</h5>
 
           <div class="share-option">
@@ -1715,6 +1708,14 @@
             </div>
             <button type="button" id="updateCheckBtn" data-i18n="update.checkNow">Check</button>
           </div>
+          <!-- In config.json: see autoUpdate in dotnet/App/AppConfig.cs (roadmap 5.66). -->
+          <div class="setting">
+            <label class="field">
+              <span data-i18n="installSettings.autoUpdate">Auto-update</span>
+              <input type="checkbox" id="autoUpdateSetting">
+            </label>
+            <div class="setting__hint" data-i18n="installSettings.autoUpdateHint">Download new versions in the background and install them when you quit the app, or when it next starts. Never on a metered connection.</div>
+          </div>
           <!--
             Kept by the system, not config.json: see dotnet/App/StartWithComputer.cs (roadmap 5.77).
             Hidden in a copy with no tray launcher to start, a source checkout.
@@ -1731,14 +1732,6 @@
               <span data-i18n="installSettings.openInBrowserOnStart">Open in browser on start</span>
               <input type="checkbox" id="openBrowserSetting">
             </label>
-          </div>
-          <!-- In config.json: see autoUpdate in dotnet/App/AppConfig.cs (roadmap 5.66). -->
-          <div class="setting">
-            <label class="field">
-              <span data-i18n="installSettings.autoUpdate">Auto-update</span>
-              <input type="checkbox" id="autoUpdateSetting">
-            </label>
-            <div class="setting__hint" data-i18n="installSettings.autoUpdateHint">Download new versions in the background and install them when you quit the app, or when it next starts. Never on a metered connection.</div>
           </div>
           <!-- In config.json: see updateRankEstimates in dotnet/App/Calc/RankRefresh.cs (docs/rank-self-update.md). -->
           <div class="setting">

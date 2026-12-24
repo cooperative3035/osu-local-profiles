@@ -914,7 +914,7 @@ function renderRank(data) {
 }
 
 /** Where the osu! API is connected, by the names on screen. */
-const osuApiPlace = () => `${t('optSettings')} > ${t('settingsPage.tracking')}`;
+const osuApiPlace = () => `${t('optSettings')} > ${t('settingsPage.scores')}`;
 
 /** What the country rank is, or how to get one. A shared copy's reader can't do anything about it. */
 function countryRankTitle(country) {
@@ -2632,10 +2632,10 @@ function applyExportMode() {
 const safeName = () =>
   `${(profile?.name ?? 'profile').replace(/[^\w.-]+/g, '-')}-${new Date().toISOString().slice(0, 10)}`;
 
-/** Settings -> Share & export says how it went in the dialog's status line. */
+/** Settings -> Share & back up says how it went in the dialog's status line. */
 const shareHint = (message, isError) => settingsHint(message, isError);
 
-/** Settings -> Share & export, when it is shown: whether an image can be made here. */
+/** Settings -> Share & back up, when it is shown: whether an image can be made here. */
 function renderSharePage() {
   $('shareScreenshot').disabled = !sharing.canScreenshot;
   $('shareScreenshotNote').textContent = sharing.canScreenshot
@@ -2686,8 +2686,8 @@ $('shareScreenshot').onclick = async () => {
 /* ------------------------------------------------- GitHub Pages and Google Drive */
 
 /*
- * Settings: this page on the player's own GitHub Pages (Share & export), and backups to their own
- * Google Drive (System -> Back up), both in dotnet/App/Cloud/. While a sign-in, a publish or a backup is under way, the state
+ * Settings: this page on the player's own GitHub Pages (Share & back up), and backups to their own
+ * Google Drive (the same page), both in dotnet/App/Cloud/. While a sign-in, a publish or a backup is under way, the state
  * is asked for again every few seconds.
  */
 let cloud = null;
@@ -4748,7 +4748,6 @@ function fillInstallSettings() {
   $('scoreBackgroundsSetting').checked = app.config?.scoreBackgrounds === true;
   $('scoreThumbnailsSetting').checked = app.config?.scoreThumbnails === true;
   fillCoverLook(coverLook(app.config));
-  $('otherClientModsSetting').checked = app.config?.otherClientMods === true;
   $('rankTiersSetting').checked = app.config?.rankTiers === true;
   $('showCountryRankSetting').checked = app.config?.showCountryRank !== false;
   $('globalRankSourceSetting').value = app.config?.globalRankSource ?? 'dumps';
@@ -5027,9 +5026,9 @@ $('starRatingSetting').onchange = () => {
   void saveInstallSetting(patch);
 };
 
-// How score rows and the profile look (issues #30, #31 and #37), and other clients' mods where mods are picked.
+// How score rows and the profile look (issues #30, #31 and #37).
 // And whether the rank curves keep themselves current from data.ppy.sh (docs/rank-self-update.md).
-for (const key of ['judgements', 'scoreBackgrounds', 'scoreThumbnails', 'otherClientMods', 'rankTiers', 'showCountryRank', 'showOnlineStats', 'updateRankEstimates']) {
+for (const key of ['judgements', 'scoreBackgrounds', 'scoreThumbnails', 'rankTiers', 'showCountryRank', 'showOnlineStats', 'updateRankEstimates']) {
   $(`${key}Setting`).onchange = () => void saveInstallSetting({ [key]: $(`${key}Setting`).checked });
 }
 // Reading osu!stable: its status line follows the switch, and the reader's own state a moment later.
@@ -5042,7 +5041,7 @@ $('lowerGradesSetting').onchange = () => void saveInstallSetting({ lowerGrades: 
 $('globalRankSourceSetting').onchange = () => void saveInstallSetting({ globalRankSource: $('globalRankSourceSetting').value });
 
 /*
- * Settings -> Tracking -> osu! API: the player's own OAuth application. The app checks it with osu!
+ * Settings -> Scores & pp -> osu! API: the player's own OAuth application. The app checks it with osu!
  * before keeping it, and never hands the secret back, so the box is empty once it is connected.
  */
 async function loadOsuApi() {
@@ -6240,7 +6239,7 @@ async function createProfile(copyFrom, manager) {
 /* ------------------------------------------------------- export and backup */
 
 /*
- * Both are plain downloads, from Share & export and Settings -> System. Navigating rather than fetching lets the browser handle the
+ * Both are plain downloads, from Settings -> Share & back up. Navigating rather than fetching lets the browser handle the
  * save dialog and the filename from content-disposition, and keeps a 20MB database out
  * of the page's memory.
  */
@@ -7058,16 +7057,6 @@ async function openFilter() {
     found,
     hasLazer: installKinds.includes('lazer'),
     clientsWithOwnMods,
-    otherClientMods: app.config?.otherClientMods === true,
-    otherClientModsNote: app.config?.otherClientModsNote !== false,
-    onDismissClientModsNote: async () => {
-      try {
-        const c = await postJson('/api/app-config', { otherClientModsNote: false }, 'saving that failed');
-        app = { ...app, config: c.config };
-      } catch (err) {
-        toast(err.message);
-      }
-    },
     playsFiltered,
     onSaved: async (saved) => {
       settings = saved;
