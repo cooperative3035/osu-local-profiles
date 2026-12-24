@@ -541,6 +541,8 @@
           <span data-i18n="profilesTitle">Profiles</span><span class="score-list__count" id="scoreListProfilesCount"></span>
         </button>
         <div class="score-list__panel rankings-profile-filter__panel" id="scoreListProfiles" hidden></div>
+        <!-- Every profile's scores in one press, and back to the current profile's. -->
+        <button type="button" class="score-list__button rankings-profile-filter__all" id="scoreListAllProfiles" aria-pressed="false" title="All profiles" aria-label="All profiles" data-i18n-attr="title:rankings.allProfiles;aria-label:rankings.allProfiles" hidden data-i18n="rankings.all">All</button>
       </div>
       <div class="score-list__seg" id="scoreListShow" role="group">
         <button type="button" data-show="best" aria-pressed="true" data-i18n="scoreList.best">Best per beatmap</button>
@@ -1185,12 +1187,12 @@
               never share a total. Filled in by renderPpSource; hidden where the app cannot offer it.
             -->
             <div class="pp-source" id="ppSource" hidden>
-              <p class="setting__hint" data-i18n="ppSource.hint">
+              <p class="setting__hint"><span data-i18n="ppSource.hint">
                 Run osu! from source? Build this app's calculator against your clone of ppy/osu, and
                 every score in every profile is priced by your code - your pp changes and your own mods
                 included. Needs git and the .NET 10 SDK. Switching recalculates every score, and so
                 does switching back.
-              </p>
+              </span> <a href="https://github.com/jonathant09/osu-local-profiles/blob/main/docs/user-guide.md#pp-from-your-own-osu-source" target="_blank" rel="noopener" class="setting__how" data-i18n="settingsHow">(how)</a></p>
               <div class="identity-link">
                 <input type="text" id="ppSourcePath" placeholder="the folder you cloned ppy/osu into" data-i18n-attr="placeholder:ppSourcePath.placeholder">
                 <button type="button" id="ppSourceUse" data-i18n="ppSourceUse">Build and use</button>
@@ -1203,7 +1205,7 @@
               -->
               <div class="pp-rosu" id="ppRosu" hidden>
                 <h5 class="settings-group" data-i18n="ppRosu.title">rosu-pp reworks</h5>
-                <p class="setting__hint" data-i18n="ppRosu.hint">osu!standard pp as each rework from 2014 to 2026 calculated it, from rosu-pp. Built on this computer with Rust. Taiko, catch and mania keep osu!'s pp.</p>
+                <p class="setting__hint"><span data-i18n="ppRosu.hint">osu!standard pp as each rework from 2014 to 2026 calculated it, from rosu-pp. Built on this computer with Rust. Taiko, catch and mania keep osu!'s pp.</span> <a href="https://github.com/jonathant09/osu-local-profiles/blob/main/docs/user-guide.md#rosu-pp-reworks" target="_blank" rel="noopener" class="setting__how" data-i18n="settingsHow">(how)</a></p>
                 <p class="setting__hint pp-source__status" id="ppRosuStatus" hidden></p>
                 <div class="identity-link" id="ppRosuPick" hidden>
                   <select id="ppRosuRework" aria-label="Rework" data-i18n-attr="aria-label:ppRosu.rework"></select>

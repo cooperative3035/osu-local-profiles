@@ -1154,6 +1154,8 @@
   "rankings.leaderboard": "リーダーボード",
   "rankings.empty": "これらのプロフィールにはまだスコアがありません。",
   "rankings.allProfiles": "すべてのプロフィール",
+  "rankings.all": "すべて",
+  "settingsHow": "（方法）",
   "rankings.views": "ランキングの表示",
   "menu.pauseTracking": "記録を一時停止",
   "menu.resumeTracking": "記録を再開",

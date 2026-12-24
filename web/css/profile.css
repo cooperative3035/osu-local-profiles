@@ -4990,6 +4990,7 @@ html.sticky-section-tabs {
   padding-top: 12px;
 }
 
+.setting__how,
 .osu-api .setting__hint a {
   color: hsl(var(--hsl-l2));
 }
@@ -9936,6 +9937,10 @@ s.bbcode-editor__glyph {
  * Profiles: as wide as the longest name, opening to the right from its button so it stays on the
  * page; a name too long for that takes two lines.
  */
+/* Profiles and All read as one control, in two halves. */
+.rankings-profile-filter:has(.rankings-profile-filter__all:not([hidden])) #scoreListProfilesBtn { padding-right: 10px; border-radius: 10000px 0 0 10000px; }
+.rankings-profile-filter .rankings-profile-filter__all { margin-left: 1px; padding-left: 10px; border-radius: 0 10000px 10000px 0; }
+.rankings-profile-filter .rankings-profile-filter__all[aria-pressed="true"] { background-color: hsl(var(--hsl-h2)); color: #fff; }
 .rankings-profile-filter__panel {
   right: auto;
   left: 0;

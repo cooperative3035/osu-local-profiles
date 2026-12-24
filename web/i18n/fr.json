@@ -1115,6 +1115,8 @@
   "rankings.leaderboard": "classement",
   "rankings.empty": "Pas encore de scores dans ces profils.",
   "rankings.allProfiles": "Tous les profils",
+  "rankings.all": "Tous",
+  "settingsHow": "(comment)",
   "rankings.views": "Vues des classements",
   "menu.pauseTracking": "Mettre le suivi en pause",
   "menu.resumeTracking": "Reprendre le suivi",

@@ -1152,6 +1152,8 @@
   "rankings.leaderboard": "tulostaulukko",
   "rankings.empty": "Näissä profiileissa ei ole vielä tuloksia.",
   "rankings.allProfiles": "Kaikki profiilit",
+  "rankings.all": "Kaikki",
+  "settingsHow": "(ohje)",
   "rankings.views": "Tulostaulukkonäkymät",
   "menu.pauseTracking": "Keskeytä seuranta",
   "menu.resumeTracking": "Jatka seurantaa",

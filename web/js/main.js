@@ -104,6 +104,7 @@ import {
 } from './pp-calculator.js';
 import { closeManual, openManual, setManualMods } from './manual-entry.js';
 import { syncPlayers } from './audio-player.js';
+import { holdScroll, setHtml } from './steady.js';
 import {
   activityList,
   applyCoverLook,
@@ -1184,6 +1185,7 @@ async function loadProfile() {
   const data = await (await fetch(`/api/profile?${query}`)).json();
   // A switch of profile or mode since this was asked: the later answer is the one to show.
   if (mine !== profileLoads) return;
+  const restoreScroll = holdScroll();
 
   // A profile that has never been paged has no totals; fall back to what arrived, so the
   // page still renders against an older server.
@@ -1298,12 +1300,12 @@ async function loadProfile() {
   renderFavoritesClear();
   const mapped = Array.isArray(data.mapped) ? data.mapped : [];
   setPopupCards([...(data.favorites ?? []), ...mapped.flatMap((m) => m.items ?? [])]);
-  $('favoriteBeatmaps').innerHTML =
+  setHtml($('favoriteBeatmaps'),
     favoriteList(data.favorites) +
-    showMore('favorites', (data.favorites ?? []).length, shown.favorites, favoritesTotal, settings.showMoreAll);
+    showMore('favorites', (data.favorites ?? []).length, shown.favorites, favoritesTotal, settings.showMoreAll));
   renderFavoritesNote(favoritesTotal);
   // The linked account's own beatmapsets (#64): each list that has any, under its count.
-  $('mappedBeatmaps').innerHTML = mapped
+  setHtml($('mappedBeatmaps'), mapped
     .filter((m) => MAPPED_KINDS.includes(m.kind))
     .map((m) => {
       const section = `mapped_${m.kind}`;
@@ -1311,7 +1313,7 @@ async function loadProfile() {
         favoriteList(m.items, favoriteSetIds) +
         showMore(section, (m.items ?? []).length, shown[section], m.count, settings.showMoreAll);
     })
-    .join('');
+    .join(''));
   // The redraw replaced the playing card with one showing play; give it back its state. If
   // the card is gone the clip plays on, as osu!'s does, with the bar still in charge of it.
   syncPlayers();
@@ -1320,6 +1322,7 @@ async function loadProfile() {
   // hover listener was attached to. Re-arming here rather than per chart keeps it to one
   // call that cannot be forgotten when a chart moves.
   bindCharts(document);
+  restoreScroll();
 }
 
 /** osu-web's title for each of a mapper's lists. Literal keys, which the i18n check can see. */
@@ -3012,7 +3015,7 @@ function aboutActions() {
 
 function renderAbout() {
   const html = bbcodeHtml(settings.aboutMe ?? '');
-  $('aboutView').innerHTML = html ? `<div class="bbcode">${html}</div>` : aboutEmpty();
+  setHtml($('aboutView'), html ? `<div class="bbcode">${html}</div>` : aboutEmpty());
   $('aboutView').classList.toggle('about--empty', !html);
   // In a shared copy an empty me! is left out, tab and all: "click to write" is for its owner.
   document.documentElement.classList.toggle('static-copy--no-me', isStatic && !html);

@@ -371,6 +371,9 @@ function renderProfileFilter() {
   $('scoreListProfiles').innerHTML = `<label><input type="checkbox" data-profile-all ${every ? 'checked' : ''}><span class="rankings-profile-filter__name">${escapeHtml(t('rankings.allProfiles'))}</span></label>`
     + profiles.map((p) => `<label><input type="checkbox" data-profile-id="${p.id}" ${selected.includes(p.id) ? 'checked' : ''}><span class="rankings-profile-filter__name" title="${escapeHtml(p.name)}">${escapeHtml(p.name)}</span></label>`).join('');
   $('scoreListProfilesCount').textContent = selected.length > 1 ? String(selected.length) : '';
+  const all = $('scoreListAllProfiles');
+  all.hidden = profiles.length < 2;
+  all.setAttribute('aria-pressed', String(every));
 }
 
 /**
@@ -915,6 +918,15 @@ export function bindScoreList(context) {
       const id = Number(input.dataset.profileId);
       next = input.checked ? [...selectedIds(), id] : selectedIds().filter((value) => value !== id);
     } else return;
+    listProfiles(next);
+  };
+  $('scoreListAllProfiles').onclick = () => {
+    const allIds = (ctx.getProfiles?.() ?? []).map((p) => p.id);
+    listProfiles(allIds.every((id) => selectedIds().includes(id)) ? [activeId()] : allIds);
+  };
+  const listProfiles = (wanted) => {
+    const allIds = (ctx.getProfiles?.() ?? []).map((p) => p.id);
+    let next = wanted;
     // At least one is always listed.
     if (next.length > 0) {
       // In the profiles' own order, and the current one alone as it is by default.

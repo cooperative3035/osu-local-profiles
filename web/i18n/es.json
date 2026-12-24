@@ -1141,6 +1141,8 @@
   "rankings.leaderboard": "clasificación",
   "rankings.empty": "Aún no hay puntuaciones en estos perfiles.",
   "rankings.allProfiles": "Todos los perfiles",
+  "rankings.all": "Todos",
+  "settingsHow": "(cómo)",
   "rankings.views": "Vistas de clasificaciones",
   "menu.pauseTracking": "Pausar el seguimiento",
   "menu.resumeTracking": "Reanudar el seguimiento",

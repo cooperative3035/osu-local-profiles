@@ -1110,6 +1110,8 @@
   "rankings.leaderboard": "Rangliste",
   "rankings.empty": "Noch keine Scores in diesen Profilen.",
   "rankings.allProfiles": "Alle Profile",
+  "rankings.all": "Alle",
+  "settingsHow": "(Anleitung)",
   "rankings.views": "Ranglistenansichten",
   "menu.pauseTracking": "Verfolgung pausieren",
   "menu.resumeTracking": "Verfolgung fortsetzen",

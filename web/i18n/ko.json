@@ -1150,6 +1150,8 @@
   "rankings.leaderboard": "리더보드",
   "rankings.empty": "이 프로필들에는 아직 점수가 없습니다.",
   "rankings.allProfiles": "모든 프로필",
+  "rankings.all": "전체",
+  "settingsHow": "(방법)",
   "rankings.views": "랭킹 보기",
   "menu.pauseTracking": "기록 일시 중지",
   "menu.resumeTracking": "기록 다시 시작",

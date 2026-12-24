@@ -312,6 +312,8 @@ It starts as Best Performance without the cap: your best score on each beatmap, 
 count toward pp, by pp. From there:
 
 - **Best per beatmap** or **Every play**.
+- **Profiles** picks whose scores are listed, and **All** beside it switches between every profile's
+  and the current one's.
 - **Sort** by pp, score, accuracy, combo, stars, misses, playcount, date played or beatmap, from the
   menu or by clicking a column's name. The arrow beside it turns the order round.
 - **Search** finds every word you type in the artist, title, difficulty, tags or mapper. Mapper is
@@ -750,18 +752,24 @@ needs git and the .NET 10 SDK.
 - Each score says what priced it, for example **osu! source 325c8f5**, with `+` and a short code when
   your clone had uncommitted changes. After you change your source, **Rebuild** appears.
 - **Use the release calculator again** switches back and recalculates everything.
-- **rosu-pp reworks**: osu!standard pp as each pp rework from 2014 to 2026 calculated it, from
-  rosu-pp. It needs Rust: **Get Rust** opens its installer's page when it isn't installed. **Build
-  rosu-pp** builds it on this computer, downloading rosu-pp the first time, which takes a few minutes;
-  then pick a rework and press **Use**. Every score is recalculated, as with your own source. Taiko,
-  catch and mania keep osu!'s own pp, and the rank estimate means little while a rework is in use.
-  The reworks from 2024 on also price a rate osu! has no pp for, above 2x or below 0.5x, as neki,
-  neomod and McOsu can play.
 - Every build is kept, under **Built before**: **Use** switches back to one without building it
   again, and the red minus deletes it. A build made by an earlier version of the app can't be used,
   only built again or deleted.
 - It's all or nothing: a profile never mixes pp from two formulas. If your source won't build or
   start, nothing changes. If it won't start at a launch, no pp is stored until it does.
+
+#### rosu-pp reworks
+
+osu!standard pp as each pp rework from 2014 to 2026 calculated it, from rosu-pp.
+
+1. Press **Get Rust** if it shows, run its installer, and restart the app.
+2. Press **Build rosu-pp**. It builds on this computer, downloading rosu-pp the first time, which
+   takes a few minutes.
+3. Pick a rework and press **Use**. Every score is recalculated, as with your own source.
+
+Taiko, catch and mania keep osu!'s own pp, and the rank estimate means little while a rework is in
+use. The reworks from 2024 on also price a rate osu! has no pp for, above 2x or below 0.5x, as neki,
+neomod and McOsu can play.
 
 ## The config file
 
