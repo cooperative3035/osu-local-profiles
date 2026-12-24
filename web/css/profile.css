@@ -4828,6 +4828,10 @@ a.profile-row__name {
   border-top: 1px solid hsl(var(--hsl-b3));
 }
 
+.settings-page > .profile-section:first-child .watch-manager .identity-heading {
+  margin-top: 12px;
+}
+
 /* The strip over a watched osu! profile (?watch=<user id>). */
 .watch-bar {
   background-color: hsl(var(--hsl-b3));
