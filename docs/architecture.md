@@ -756,11 +756,33 @@ profile-page payload. Don't hand-edit it.
   `StarRatingMedalAwarder`, each is its own band (`n <= stars < n+1`), never the ones below; it
   needs a play that `countsSql`, never on Qualified or Loved, with no Difficulty Reduction or
   Automation mod (`modTypes.reduction`), no key mods or DS in mania, and taiko beatmap 19990 exempt.
-- **Mod Introduction** is the only other group (the user chose it): the mod alone at its defaults,
+- **Mod Introduction** uses the mod alone at its defaults,
   system mods and CL ignored, SO in standard only, NC and DC aren't DT and HT, passes only, and
   Conversion and Fun are lazer-only mod types.
+- **Beatmap Packs, Beatmap Spotlights and Beatmap Challenge Packs** use the embedded
+  `extra-medals.json` catalogue. Refresh it manually with
+  `node scripts/build-extra-medals.mjs --refresh`. Omit `--refresh` to reuse cached downloads.
+  It reads public achievement metadata, pack pages
+  and the osu! wiki's requirements. Seasonal IDs missing from the wiki come from the community
+  reference or osu!'s pack awarder. Challenge packs use the hardest osu! difficulty of each set.
+  Spotlights and Project Loved packs can be completed in one of their listed modes.
+- **Hush-Hush** and **Hush-Hush (Expert)** use local score history and, where needed, the
+  installed .osu file. The rules draw on osu-echo and [Osekai's medal research](https://inex.osekai.net/medals/).
+  Expert medals exclude difficulty reduction mods. `SecretHistory` handles sequences, map lists,
+  linked identity, mod settings and earlier medals. Map lists are a snapshot of Osekai's linked
+  beatmaps. Some solutions are community findings and may change.
+- Retry medals need scored failures in the visible history. Incomplete attempts without scores
+  cannot satisfy a score threshold. Unwilted uses the recorded top play and a 365-day interval.
+  Festive Fever uses December 19 through January 6 UTC as the local estimate of the festive
+  season. Hospitality needs cached beatmapset details to identify the host and guest mapper.
+  Creator's Gambit needs a linked account and the mapper name, cached host ID or imported mapped
+  sets. Missing evidence leaves the medal locked.
+- Quick Draw needs the global first score. Deciduous Arborist needs Daily Challenge participation
+  history, Infectious Enthusiasm needs a multiplayer or random award result, and Hotshot needs
+  the other lobby scores. Hamster Wheel and Courier Catapult need client menu interactions.
+  These medals can still be imported from osu! and are marked unavailable for local calculation.
 
-The page shows icons only, grouped Mod Introduction then Skill & Dedication. The hover card is one
+The page shows icons grouped by medal category. The hover card is one
 shared `#medalTooltip` positioned in window coordinates. The header's medal figure is account-wide
 (`earnedMedalCount`). An earned medal is a Recent event (`medalEvents`), except rank medals
 (`dated: false`).

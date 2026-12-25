@@ -1,4 +1,10 @@
 {
+  "medals.unavailableLocally": "Kan niet uit lokale scores worden berekend.",
+  "medals.hushHush": "Geheime medailles",
+  "medals.hushHushExpert": "Geheime medailles (Expert)",
+  "medals.beatmapPacks": "Beatmap-pakketten",
+  "medals.beatmapSpotlights": "Beatmap-spotlights",
+  "medals.beatmapChallengePacks": "Beatmap-uitdagingspakketten",
   "aboutCancel": "Annuleren",
   "aboutNew.description": "<strong>me!</strong> is een persoonlijk, aanpasbaar gedeelte van je profielpagina.",
   "aboutNew.edit": "me! bewerken",

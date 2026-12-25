@@ -1,4 +1,5 @@
 {
+  "medals.unavailableLocally": "Não é possível calcular com pontuações locais.",
   "aboutCancel": "Cancelar",
   "aboutNew.description": "<strong>me!</strong> é uma área pessoal e personalizável da sua página de perfil.",
   "aboutNew.edit": "Editar me!",
@@ -553,6 +554,11 @@
   "medals.fcUnknownOne": "{n} jogada foi acompanhada antes de este aplicativo registrar o combo máximo de cada beatmap, então nela um combo completo não pode ser distinguido de um quase-erro. As configurações podem recalculá-la a partir do arquivo de replay.",
   "medals.fromEstimatedRank": "Conquistada, a partir do ranking estimado",
   "medals.locked": "Bloqueada",
+  "medals.hushHush": "Secretas",
+  "medals.hushHushExpert": "Secretas (Especialista)",
+  "medals.beatmapPacks": "Pacotes de beatmaps",
+  "medals.beatmapSpotlights": "Destaques de beatmaps",
+  "medals.beatmapChallengePacks": "Pacotes de desafio",
   "medals.modIntroduction": "Introdução aos mods",
   "medals.noneForMode": "Nenhuma medalha se aplica a este modo ainda.",
   "medals.skillDedication": "Habilidade e dedicação",

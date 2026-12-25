@@ -21,6 +21,7 @@
          scripts/build-rank-table.mjs). -->
     <EmbeddedResource Include="Db\schema.sql" LogicalName="schema.sql" />
     <EmbeddedResource Include="Calc\medal-definitions.json" LogicalName="medal-definitions.json" />
+    <EmbeddedResource Include="Calc\extra-medals.json" LogicalName="extra-medals.json" />
     <EmbeddedResource Include="Calc\rank-tables\*.json" LogicalName="rank-tables/%(Filename)%(Extension)" />
   </ItemGroup>
   <ItemGroup>

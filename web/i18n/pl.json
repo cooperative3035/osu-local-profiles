@@ -1,4 +1,10 @@
 {
+  "medals.unavailableLocally": "Nie można obliczyć z lokalnych wyników.",
+  "medals.hushHush": "Tajne",
+  "medals.hushHushExpert": "Tajne (Ekspert)",
+  "medals.beatmapPacks": "Paczki beatmap",
+  "medals.beatmapSpotlights": "Spotlighty beatmap",
+  "medals.beatmapChallengePacks": "Paczki wyzwań",
   "aboutCancel": "Anuluj",
   "aboutNew.description": "<strong>me!</strong> to osobista, konfigurowalna część twojej strony profilu.",
   "aboutNew.edit": "Edytuj me!",

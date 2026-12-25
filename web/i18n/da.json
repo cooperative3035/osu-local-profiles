@@ -1,4 +1,10 @@
 {
+  "medals.unavailableLocally": "Kan ikke beregnes ud fra lokale scores.",
+  "medals.hushHush": "Hemmeligheder",
+  "medals.hushHushExpert": "Hemmeligheder (Ekspert)",
+  "medals.beatmapPacks": "Beatmap-pakker",
+  "medals.beatmapSpotlights": "Beatmap-spotlights",
+  "medals.beatmapChallengePacks": "Beatmap-udfordringspakker",
   "aboutCancel": "Annuller",
   "aboutNew.description": "<strong>me!</strong> er et personligt område på din profilside, som du selv kan tilpasse.",
   "aboutNew.edit": "Rediger me!",

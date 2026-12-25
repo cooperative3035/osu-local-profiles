@@ -1,4 +1,10 @@
 {
+  "medals.unavailableLocally": "로컬 점수로 계산할 수 없습니다.",
+  "medals.hushHush": "비밀 메달",
+  "medals.hushHushExpert": "비밀 메달 (전문가)",
+  "medals.beatmapPacks": "비트맵 팩",
+  "medals.beatmapSpotlights": "비트맵 스포트라이트",
+  "medals.beatmapChallengePacks": "비트맵 챌린지 팩",
   "aboutCancel": "취소",
   "aboutNew.description": "<strong>me!</strong>는 프로필 페이지에서 자유롭게 꾸밀 수 있는 개인 공간입니다.",
   "aboutNew.edit": "me! 편집",

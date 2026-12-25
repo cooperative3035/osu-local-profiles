@@ -1,4 +1,5 @@
 {
+  "medals.unavailableLocally": "Cannot be calculated from local scores.",
   "aboutCancel": "Cancel",
   "aboutNew.description": "<strong>me!</strong> is a personal customisable area in your profile page.",
   "aboutNew.edit": "Edit me!",
@@ -636,6 +637,11 @@
   "medals.fromEstimatedRank": "Achieved, from the estimated rank",
   "medals.fromOsu": "Imported from osu!",
   "medals.locked": "Locked",
+  "medals.hushHush": "Hush-Hush",
+  "medals.hushHushExpert": "Hush-Hush (Expert)",
+  "medals.beatmapPacks": "Beatmap Packs",
+  "medals.beatmapSpotlights": "Beatmap Spotlights",
+  "medals.beatmapChallengePacks": "Beatmap Challenge Packs",
   "medals.modIntroduction": "Mod Introduction",
   "medals.noneForMode": "No medals apply to this mode yet.",
   "medals.skillDedication": "Skill & Dedication",

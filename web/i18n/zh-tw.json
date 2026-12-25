@@ -1,4 +1,10 @@
 {
+  "medals.unavailableLocally": "無法從本機成績計算。",
+  "medals.hushHush": "秘密獎牌",
+  "medals.hushHushExpert": "秘密獎牌（專家）",
+  "medals.beatmapPacks": "譜面包",
+  "medals.beatmapSpotlights": "譜面聚光燈",
+  "medals.beatmapChallengePacks": "譜面挑戰包",
   "aboutCancel": "取消",
   "aboutNew.description": "<strong>me!</strong> 是個人資料頁面中可自訂的個人區域。",
   "aboutNew.edit": "編輯 me!",

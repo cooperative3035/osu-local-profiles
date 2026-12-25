@@ -1,4 +1,10 @@
 {
+  "medals.unavailableLocally": "ローカルスコアからは計算できません。",
+  "medals.hushHush": "隠しメダル",
+  "medals.hushHushExpert": "隠しメダル（エキスパート）",
+  "medals.beatmapPacks": "ビートマップパック",
+  "medals.beatmapSpotlights": "ビートマップスポットライト",
+  "medals.beatmapChallengePacks": "ビートマップチャレンジパック",
   "aboutCancel": "キャンセル",
   "aboutNew.description": "<strong>me!</strong> はプロフィールページにある、自由にカスタマイズできる個人スペースです。",
   "aboutNew.edit": "me! を編集",

@@ -1,4 +1,10 @@
 {
+  "medals.unavailableLocally": "无法从本地成绩计算。",
+  "medals.hushHush": "秘密勋章",
+  "medals.hushHushExpert": "秘密勋章（专家）",
+  "medals.beatmapPacks": "谱面包",
+  "medals.beatmapSpotlights": "谱面聚光灯",
+  "medals.beatmapChallengePacks": "谱面挑战包",
   "aboutCancel": "取消",
   "aboutNew.description": "<strong>me!</strong> 是个人资料页面中可自定义的个人区域。",
   "aboutNew.edit": "编辑 me!",

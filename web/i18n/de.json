@@ -1,4 +1,5 @@
 {
+  "medals.unavailableLocally": "Kann aus lokalen Scores nicht berechnet werden.",
   "aboutCancel": "Abbrechen",
   "aboutNew.description": "<strong>me!</strong> ist ein persönlicher, anpassbarer Bereich auf deiner Profilseite.",
   "aboutNew.edit": "me! bearbeiten",
@@ -546,6 +547,11 @@
   "medals.fcUnknownOne": "{n} Spiel wurde verfolgt, bevor diese App die maximale Kombo jeder Beatmap festgehalten hat, daher lässt sich eine volle Kombo dabei nicht von einem Beinahe-Miss unterscheiden. Die Einstellungen können es aus seiner Replay-Datei neu berechnen.",
   "medals.fromEstimatedRank": "Erreicht, aus dem geschätzten Rang",
   "medals.locked": "Gesperrt",
+  "medals.hushHush": "Geheime Medaillen",
+  "medals.hushHushExpert": "Geheime Medaillen (Experte)",
+  "medals.beatmapPacks": "Beatmap-Pakete",
+  "medals.beatmapSpotlights": "Beatmap-Spotlights",
+  "medals.beatmapChallengePacks": "Beatmap-Herausforderungspakete",
   "medals.modIntroduction": "Mod-Einführung",
   "medals.noneForMode": "Für diesen Modus gelten noch keine Medaillen.",
   "medals.skillDedication": "Können & Hingabe",

@@ -1,4 +1,10 @@
 {
+  "medals.unavailableLocally": "Ei voida laskea paikallisista tuloksista.",
+  "medals.hushHush": "Salaiset",
+  "medals.hushHushExpert": "Salaiset (Asiantuntija)",
+  "medals.beatmapPacks": "Beatmap-paketit",
+  "medals.beatmapSpotlights": "Beatmap-valokeilat",
+  "medals.beatmapChallengePacks": "Beatmap-haastepaketit",
   "aboutCancel": "Peruuta",
   "aboutNew.description": "<strong>me!</strong> on henkilökohtainen, muokattava alue profiilisivullasi.",
   "aboutNew.edit": "Muokkaa me!-osiota",

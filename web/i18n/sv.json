@@ -1,4 +1,10 @@
 {
+  "medals.unavailableLocally": "Kan inte beräknas från lokala resultat.",
+  "medals.hushHush": "Hemliga",
+  "medals.hushHushExpert": "Hemliga (Expert)",
+  "medals.beatmapPacks": "Beatmap-paket",
+  "medals.beatmapSpotlights": "Beatmap-spotlights",
+  "medals.beatmapChallengePacks": "Beatmap-utmaningspaket",
   "aboutCancel": "Avbryt",
   "aboutNew.description": "<strong>me!</strong> är ett personligt område på din profilsida som du kan anpassa.",
   "aboutNew.edit": "Redigera me!",

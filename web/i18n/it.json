@@ -1,4 +1,5 @@
 {
+  "medals.unavailableLocally": "Non calcolabile dai punteggi locali.",
   "aboutCancel": "Annulla",
   "aboutNew.description": "<strong>me!</strong> è uno spazio personale e personalizzabile della tua pagina profilo.",
   "aboutNew.edit": "Modifica me!",
@@ -554,6 +555,11 @@
   "medals.fcUnknownOne": "{n} partita è stata seguita prima che questa applicazione registrasse la combo massima di ogni beatmap, quindi in essa una combo completa non può essere distinta da un quasi-miss. Le impostazioni possono ricalcolarla dal suo file di replay.",
   "medals.fromEstimatedRank": "Ottenuta, dalla classifica stimata",
   "medals.locked": "Bloccata",
+  "medals.hushHush": "Segrete",
+  "medals.hushHushExpert": "Segrete (Esperto)",
+  "medals.beatmapPacks": "Pacchetti di beatmap",
+  "medals.beatmapSpotlights": "Spotlight delle beatmap",
+  "medals.beatmapChallengePacks": "Pacchetti sfida",
   "medals.modIntroduction": "Introduzione alle mod",
   "medals.noneForMode": "Nessuna medaglia si applica ancora a questa modalità.",
   "medals.skillDedication": "Abilità e dedizione",

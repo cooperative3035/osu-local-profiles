@@ -42,8 +42,8 @@ public class MedalsTests
         using var h = new Harness();
         var summary = h.Medals();
         Assert.Equal(0, summary.Earned);
-        // osu!standard: 13 Mod Introduction, then 4 combo + 4 plays + 10 pass + 10 fc + 4 rank.
-        Assert.Equal(45, summary.Total);
+        // The extra groups include global medals and medals restricted to this mode.
+        Assert.Equal(45 + ExtraMedals.Table.Count(d => d.Mode is null or 0), summary.Total);
     }
 
     [Fact]
@@ -63,7 +63,8 @@ public class MedalsTests
     {
         using var h = new Harness();
         h.Add(combo: 250);
-        Assert.Equal(["intro", "combo", "plays", "rank", "pass", "fc"], h.Medals().Medals.Select(m => m.Family).Distinct());
+        Assert.Equal(["intro", "combo", "plays", "rank", "pass", "fc"],
+            h.Medals().Medals.Where(m => m.Grouping is "Mod Introduction" or "Skill & Dedication").Select(m => m.Family).Distinct());
     }
 
     [Fact]
@@ -196,5 +197,210 @@ public class MedalsTests
         Assert.Equal(7000L, borrowed.AchievedAt);
         Assert.True(borrowed.FromOsu);
         Assert.Null(borrowed.EarnedOn);
+    }
+
+    [Fact]
+    public void Pack_completion_uses_distinct_sets_visible_passes_and_the_correct_mode()
+    {
+        using var h = new Harness();
+        var definition = ExtraMedals.Table.First(d => d.Grouping == "Beatmap Packs" && d.Packs.Any(p => p.Mode == 0));
+        var pack = definition.Packs.First(p => p.Mode == 0);
+        for (var i = 0; i < pack.Sets.Length; i++)
+        {
+            var md5 = $"pack-{i}";
+            h.H.Db.Run("INSERT INTO beatmaps (md5, beatmapset_id, cached_at) VALUES (?, ?, 1)", md5, pack.Sets[i]);
+            h.Add(md5: md5, mode: 0, at: 1000 + i);
+        }
+        Medal Medal() => h.Medals().Medals.Single(m => m.Slug == definition.Slug);
+        Assert.Equal(1000L + pack.Sets.Length - 1, Medal().AchievedAt);
+        h.H.Db.Run("UPDATE scores SET hidden_at = 1 WHERE beatmap_md5 = ?", $"pack-{pack.Sets.Length - 1}");
+        Assert.Null(Medal().AchievedAt);
+        h.Add(md5: $"pack-{pack.Sets.Length - 1}", mode: 1);
+        Assert.Null(Medal().AchievedAt);
+    }
+
+    [Fact]
+    public void Challenge_packs_require_the_selected_difficulty_and_no_reduction_mods()
+    {
+        using var h = new Harness();
+        var definition = ExtraMedals.Table.First(d => d.Grouping == "Beatmap Challenge Packs");
+        var pack = definition.Packs.Single();
+        foreach (var set in pack.Sets)
+        {
+            var id = pack.Difficulties[set.ToString(System.Globalization.CultureInfo.InvariantCulture)];
+            h.Add(beatmapId: id, mods: """[{"acronym":"EZ"}]""");
+        }
+        Assert.Null(h.Medals().Medals.Single(m => m.Slug == definition.Slug).AchievedAt);
+        foreach (var set in pack.Sets)
+            h.Add(beatmapId: pack.Difficulties[set.ToString(System.Globalization.CultureInfo.InvariantCulture)]);
+        Assert.NotNull(h.Medals().Medals.Single(m => m.Slug == definition.Slug).AchievedAt);
+    }
+
+    [Fact]
+    public void Spotlights_cannot_be_completed_by_combining_modes()
+    {
+        using var h = new Harness();
+        var definition = ExtraMedals.Table.First(d => d.Grouping == "Beatmap Spotlights");
+        var pack = definition.Packs.First(p => p.Mode == 1);
+        for (var i = 0; i < pack.Sets.Length; i++)
+        {
+            var md5 = $"spotlight-{i}";
+            h.H.Db.Run("INSERT INTO beatmaps (md5, beatmapset_id, cached_at) VALUES (?, ?, 1)", md5, pack.Sets[i]);
+            h.Add(md5: md5, mode: i == 0 ? 1 : 2);
+        }
+        Medal Medal() => h.Medals().Medals.Single(m => m.Slug == definition.Slug);
+        Assert.Null(Medal().AchievedAt);
+        for (var i = 1; i < pack.Sets.Length; i++) h.Add(md5: $"spotlight-{i}", mode: 1);
+        Assert.NotNull(Medal().AchievedAt);
+    }
+
+    [Fact]
+    public void Secret_medals_check_mods_status_and_expert_restrictions()
+    {
+        using var h = new Harness();
+        const string mods = """[{"acronym":"HD"},{"acronym":"FL"},{"acronym":"EZ"}]""";
+        h.Add(stars: 4.5, combo: 500, beatmapMaxCombo: 500, mods: mods, status: Status.Graveyard);
+        h.Add(stars: 4.5, combo: 500, beatmapMaxCombo: 500, mods: mods);
+        var medals = h.Medals().Medals;
+        Assert.NotNull(medals.Single(m => m.Slug == "osu-secret-eclipse").AchievedAt);
+        Assert.Null(medals.Single(m => m.Slug == "all-secret-youcanthide").AchievedAt);
+        h.Add(stars: 4.5, combo: 500, beatmapMaxCombo: 500, mods: """[{"acronym":"HD"},{"acronym":"FL"}]""");
+        Assert.NotNull(h.Medals().Medals.Single(m => m.Slug == "all-secret-youcanthide").AchievedAt);
+    }
+
+    private static Medal Secret(Harness h, int id, int mode = 0) =>
+        h.Medals(mode).Medals.Single(m => m.Slug == ExtraMedals.Table.Single(d => d.Id == id).Slug);
+
+    private static void Map(Harness h, string md5, long map, long set, string artist = "", string title = "", string creator = "")
+    {
+        h.H.Db.Run("""
+            INSERT INTO beatmaps (md5, beatmap_id, beatmapset_id, artist, title, creator, cached_at)
+            VALUES (?, ?, ?, ?, ?, ?, 1)
+            """, md5, map, set, artist, title, creator);
+    }
+
+    [Fact]
+    public void Retry_medals_require_scored_failures_and_a_later_pass()
+    {
+        using var h = new Harness();
+        for (int i = 0; i < 100; i++) h.Add(beatmapId: 123, passed: false, at: 1000 + i);
+        Assert.Null(Secret(h, 43).AchievedAt);
+        h.Add(beatmapId: 123, at: 1200);
+        Assert.Equal(1200L, Secret(h, 43).AchievedAt);
+        h.H.Db.Run("UPDATE scores SET hidden_at = 1 WHERE beatmap_id = 123 AND played_at = 1000");
+        Assert.Null(Secret(h, 43).AchievedAt);
+
+        Map(h, "persist", 456, 789, "Thaehan", "Never Give Up");
+        for (int i = 0; i < 5; i++) h.Add(md5: "persist", passed: false, at: 2000 + i);
+        h.Add(md5: "persist", at: 2010);
+        Assert.Equal(2010L, Secret(h, 270).AchievedAt);
+        h.H.Db.Run("UPDATE scores SET total_score = 9999 WHERE beatmap_md5 = 'persist' AND passed = 0");
+        Assert.Null(Secret(h, 270).AchievedAt);
+    }
+
+    [Fact]
+    public void Internment_requires_the_three_combos_in_order_without_intervening_plays()
+    {
+        using var h = new Harness();
+        h.Add(beatmapId: 3022086, combo: 255, passed: false, at: 1000);
+        h.Add(beatmapId: 3022086, combo: 104, passed: false, at: 2000);
+        h.Add(beatmapId: 3022086, combo: 108, passed: false, at: 3000);
+        Assert.Null(Secret(h, 323).AchievedAt);
+        h.Add(beatmapId: 4052455, combo: 243, passed: false, at: 4000);
+        h.Add(beatmapId: 4052455, combo: 76, passed: false, at: 5000);
+        h.Add(beatmapId: 4052455, combo: 133, at: 6000);
+        Assert.Equal(6000L, Secret(h, 323).AchievedAt);
+    }
+
+    [Fact]
+    public void Map_list_medals_use_distinct_sets_or_difficulties_in_standard()
+    {
+        using var h = new Harness();
+        foreach (var set in new long[] { 744593, 959688, 935098, 1016769 })
+        {
+            var md5 = $"aha-{set}";
+            Map(h, md5, set + 1, set);
+            h.Add(md5: md5, mode: 1);
+        }
+        Assert.Null(Secret(h, 224).AchievedAt);
+        foreach (var set in new long[] { 744593, 959688, 935098, 1016769 }) h.Add(md5: $"aha-{set}");
+        Assert.NotNull(Secret(h, 224).AchievedAt);
+        foreach (var id in new long[] { 2719462, 3333745, 3890723 }) h.Add(beatmapId: id);
+        Assert.NotNull(Secret(h, 307).AchievedAt);
+    }
+
+    [Fact]
+    public void Identity_and_accuracy_challenge_use_the_actual_settings()
+    {
+        using var h = new Harness();
+        h.Add(combo: 123);
+        Assert.Null(Secret(h, 328).AchievedAt);
+        h.H.Db.Run("INSERT INTO profile_settings (profile_id, key, value) VALUES (?, 'linkedUserId', '123')", h.H.ProfileId);
+        Assert.NotNull(Secret(h, 328).AchievedAt);
+        h.Add(mods: """[{"acronym":"AC","settings":{"minimum_accuracy":0.98}}]""");
+        Assert.Null(Secret(h, 346).AchievedAt);
+        h.Add(mods: """[{"acronym":"AC","settings":{"minimum_accuracy":0.99}}]""");
+        Assert.NotNull(Secret(h, 346).AchievedAt);
+    }
+
+    [Fact]
+    public void Reflection_medals_depend_on_the_other_medals_date_and_mod()
+    {
+        using var h = new Harness();
+        Map(h, "wake", 1, 2, "Sad Keyboard Guy & Gardens", "Waking Shadows feat. eili");
+        Map(h, "lies", 3, 4, "Imy feat. Natsume Itsuki", "Lies playing Truth");
+        h.Add(md5: "wake", mods: """[{"acronym":"HR"}]""", at: 1000);
+        Assert.Null(Secret(h, 357).AchievedAt);
+        h.Add(md5: "lies", at: 2000);
+        h.Add(md5: "wake", at: 3000);
+        Assert.Null(Secret(h, 357).AchievedAt);
+        h.Add(md5: "wake", mods: """[{"acronym":"HR"}]""", at: 4000);
+        Assert.Equal(2000L, Secret(h, 358).AchievedAt);
+        Assert.Equal(4000L, Secret(h, 357).AchievedAt);
+    }
+
+    [Fact]
+    public void Hospitality_needs_a_known_guest_and_a_different_map_by_that_mapper()
+    {
+        using var h = new Harness();
+        Map(h, "guest", 1, 10, creator: "Mapper");
+        Map(h, "host", 2, 20, creator: "Mapper");
+        h.H.Db.Run("INSERT INTO beatmapset_details (beatmapset_id, data, fetched_at) VALUES (10, ?, 1)",
+            """{"creator":"Host","userId":50}""");
+        h.Add(md5: "guest", mods: """[{"acronym":"NF"}]""", at: 1000);
+        h.Add(md5: "host", at: 2000);
+        Assert.Null(Secret(h, 303).AchievedAt);
+        h.Add(md5: "guest", at: 3000);
+        h.Add(md5: "host", at: 4000);
+        Assert.Equal(4000L, Secret(h, 303).AchievedAt);
+    }
+
+    [Fact]
+    public void Unwilted_requires_a_previous_perfect_full_combo_and_a_year_without_a_better_play()
+    {
+        using var h = new Harness();
+        h.Add(beatmapId: 55, combo: 100, beatmapMaxCombo: 100, at: 1000);
+        h.H.Db.Run("UPDATE scores SET accuracy = 1");
+        h.Add(beatmapId: 55, combo: 100, beatmapMaxCombo: 100, at: 1000 + 365L * 86400000);
+        h.H.Db.Run("UPDATE scores SET accuracy = 1");
+        Assert.NotNull(Secret(h, 334).AchievedAt);
+        h.Add(beatmapId: 55, passed: false, at: 1000 + 365L * 86400000 - 1000);
+        Assert.Null(Secret(h, 334).AchievedAt);
+    }
+
+    [Fact]
+    public void Pioneer_requires_consecutive_passes_with_the_specified_accuracy_digits()
+    {
+        using var h = new Harness();
+        Map(h, "earth", 1, 10, "II-L feat. amelie xoxo", "THE EARTH");
+        Map(h, "space", 2, 20, "Camellia", "Exit This Earth's Atomosphere");
+        Map(h, "angel", 3, 30, "False Noise", "Space Angel");
+        h.Add(md5: "earth", at: 1000);
+        h.Add(md5: "space", at: 2000);
+        h.Add(md5: "angel", at: 3000);
+        h.H.Db.Run("UPDATE scores SET accuracy = CASE beatmap_md5 WHEN 'earth' THEN .9912 WHEN 'space' THEN .9904 ELSE .9961 END");
+        Assert.Equal(3000L, Secret(h, 342).AchievedAt);
+        h.H.Db.Run("UPDATE scores SET passed = 0 WHERE beatmap_md5 = 'space'");
+        Assert.Null(Secret(h, 342).AchievedAt);
     }
 }
