@@ -3826,6 +3826,28 @@ html.sticky-section-tabs {
   clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
+.star-breakdown-trigger {
+  display: inline-flex;
+}
+
+.star-breakdown {
+  min-width: 145px;
+  padding: 6px 2px;
+  text-align: left;
+  line-height: 1.4;
+}
+
+.star-breakdown > strong {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.star-breakdown > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
 .medal-tooltip::after {
   content: "";
   position: absolute;

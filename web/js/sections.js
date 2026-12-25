@@ -6,6 +6,7 @@ import { assetUrl } from './static-mode.js';
 import { beatmapArtist, beatmapName, beatmapTitle, original } from './metadata.js';
 import { difficultyBadge } from './beatmapsets.js';
 import { statisticsFor } from './statistics.js';
+import { scoreStarBadge } from './score-star-badge.js';
 
 function titleOf(item) {
   return beatmapName(item) || t('beatmap.unknown', {
@@ -323,7 +324,7 @@ export function playRow(play, {
   // after the difficulty's name, or as osu!'s badge before it.
   const shown = starRating && play.stars != null;
   const stars = shown && !starBadge ? ` &middot; ${fmt(play.stars, 2)}&#9733;` : '';
-  const badge = shown && starBadge ? difficultyBadge(play.stars) : '';
+  const badge = shown && starBadge ? scoreStarBadge(play.stars, play) : '';
 
   // Settings -> Show beatmap backgrounds on scores: the set's cover behind the row.
   const cover = background && onlineId(play.beatmapsetId) ? coverUrl(play.beatmapsetId, 'cover') : null;

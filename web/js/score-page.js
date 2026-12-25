@@ -8,6 +8,7 @@
  */
 // Leaves the player's own stylesheet out when the page is opened with ?safe, as the profile does.
 import { safeMode } from './custom-css.js';
+import './tooltip.js';
 import { scoreCard } from './score-card.js';
 import {
   cardOwner,

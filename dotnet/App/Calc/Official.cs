@@ -282,7 +282,8 @@ internal sealed class OfficialCalculator : IDisposable
                 .ToList()
             : [];
         return new DifficultyInfo(stars, NumberOrNull(response, "maxCombo") ?? 0, NumberOrNull(response, "lengthMs") ?? 0,
-            NumberOrNull(response, "bpm") ?? 0, settings, NumberOrNull(response, "circles") ?? 0, NumberOrNull(response, "sliders") ?? 0);
+            NumberOrNull(response, "bpm") ?? 0, settings, NumberOrNull(response, "circles") ?? 0, NumberOrNull(response, "sliders") ?? 0,
+            NumberOrNull(response, "aim"), NumberOrNull(response, "speed"));
     }
 }
 
@@ -292,7 +293,7 @@ internal sealed class OfficialCalculator : IDisposable
 /// and the ruleset's own settings.
 /// </summary>
 internal sealed record DifficultyInfo(double Stars, double MaxCombo, double LengthMs, double Bpm, List<DisplaySetting> Settings,
-    double Circles, double Sliders);
+    double Circles, double Sliders, double? Aim = null, double? Speed = null);
 
 /// <summary>One of a ruleset's settings as song select shows it (<c>CS</c>, <c>AR</c>, <c>OD</c>, <c>HP</c>, mania's <c>KC</c>...).</summary>
 internal sealed record DisplaySetting(string Acronym, double Original, double Adjusted, double Max);

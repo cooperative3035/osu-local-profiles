@@ -388,6 +388,8 @@ public static class Program
         {
             ok = true,
             stars,
+            aim = (attributes as osu.Game.Rulesets.Osu.Difficulty.OsuDifficultyAttributes)?.AimDifficulty,
+            speed = (attributes as osu.Game.Rulesets.Osu.Difficulty.OsuDifficultyAttributes)?.SpeedDifficulty,
             maxCombo = attributes.MaxCombo,
             // As osu-web's beatmapset page has it: from the start of the song to the end of its last object.
             lengthMs = BeatmapExtensions.CalculatePlayableBounds(playable.HitObjects).end / rate,
