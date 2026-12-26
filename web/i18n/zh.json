@@ -1275,5 +1275,6 @@
   "tweaks.separateSections": "分开各板块",
   "tweaks.tallStats": "更高的排名图表和统计",
   "tweaks.selectAll": "全选",
-  "tweaks.deselectAll": "取消全选"
+  "tweaks.deselectAll": "取消全选",
+  "medals.latest": "Latest"
 }

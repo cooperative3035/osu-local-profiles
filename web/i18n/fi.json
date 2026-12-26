@@ -1269,5 +1269,6 @@
   "tweaks.separateSections": "Erilliset osiot",
   "tweaks.tallStats": "Korkeampi sijoituskaavio ja tilastot",
   "tweaks.selectAll": "Valitse kaikki",
-  "tweaks.deselectAll": "Poista valinnat"
+  "tweaks.deselectAll": "Poista valinnat",
+  "medals.latest": "Latest"
 }

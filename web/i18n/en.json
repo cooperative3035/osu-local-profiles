@@ -1329,5 +1329,6 @@
   "tweaks.separateSections": "Separate sections",
   "tweaks.tallStats": "Taller rank graph and stats",
   "tweaks.selectAll": "Select all",
-  "tweaks.deselectAll": "Deselect all"
+  "tweaks.deselectAll": "Deselect all",
+  "medals.latest": "Latest"
 }

@@ -1267,5 +1267,6 @@
   "tweaks.separateSections": "섹션 나누기",
   "tweaks.tallStats": "더 높은 순위 그래프와 통계",
   "tweaks.selectAll": "모두 선택",
-  "tweaks.deselectAll": "모두 해제"
+  "tweaks.deselectAll": "모두 해제",
+  "medals.latest": "Latest"
 }

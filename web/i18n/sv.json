@@ -1243,5 +1243,6 @@
   "tweaks.separateSections": "Separata sektioner",
   "tweaks.tallStats": "Högre rankgraf och statistik",
   "tweaks.selectAll": "Markera alla",
-  "tweaks.deselectAll": "Avmarkera alla"
+  "tweaks.deselectAll": "Avmarkera alla",
+  "medals.latest": "Latest"
 }

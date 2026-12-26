@@ -1283,5 +1283,6 @@
   "tweaks.separateSections": "Отдельные разделы",
   "tweaks.tallStats": "График ранга и статистика выше",
   "tweaks.selectAll": "Выбрать все",
-  "tweaks.deselectAll": "Снять все"
+  "tweaks.deselectAll": "Снять все",
+  "medals.latest": "Latest"
 }

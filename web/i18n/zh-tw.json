@@ -1273,5 +1273,6 @@
   "tweaks.separateSections": "分開各區塊",
   "tweaks.tallStats": "更高的排名圖表和統計",
   "tweaks.selectAll": "全選",
-  "tweaks.deselectAll": "取消全選"
+  "tweaks.deselectAll": "取消全選",
+  "medals.latest": "Latest"
 }

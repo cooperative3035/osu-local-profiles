@@ -1272,5 +1272,6 @@
   "tweaks.separateSections": "セクションを分ける",
   "tweaks.tallStats": "ランクグラフと統計を高くする",
   "tweaks.selectAll": "すべて選択",
-  "tweaks.deselectAll": "すべて解除"
+  "tweaks.deselectAll": "すべて解除",
+  "medals.latest": "Latest"
 }

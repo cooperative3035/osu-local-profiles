@@ -1231,5 +1231,6 @@
   "tweaks.separateSections": "Adskilte sektioner",
   "tweaks.tallStats": "Højere ranggraf og statistik",
   "tweaks.selectAll": "Vælg alle",
-  "tweaks.deselectAll": "Fravælg alle"
+  "tweaks.deselectAll": "Fravælg alle",
+  "medals.latest": "Latest"
 }

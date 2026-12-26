@@ -1258,5 +1258,6 @@
   "tweaks.separateSections": "Secciones separadas",
   "tweaks.tallStats": "Gráfico de rango y estadísticas más altos",
   "tweaks.selectAll": "Seleccionar todo",
-  "tweaks.deselectAll": "Deseleccionar todo"
+  "tweaks.deselectAll": "Deseleccionar todo",
+  "medals.latest": "Latest"
 }

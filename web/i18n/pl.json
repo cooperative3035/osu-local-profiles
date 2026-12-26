@@ -1282,5 +1282,6 @@
   "tweaks.separateSections": "Oddzielne sekcje",
   "tweaks.tallStats": "Wyższy wykres rankingu i statystyki",
   "tweaks.selectAll": "Zaznacz wszystko",
-  "tweaks.deselectAll": "Odznacz wszystko"
+  "tweaks.deselectAll": "Odznacz wszystko",
+  "medals.latest": "Latest"
 }

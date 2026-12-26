@@ -1214,5 +1214,6 @@
   "tweaks.separateSections": "Losse secties",
   "tweaks.tallStats": "Hogere ranggrafiek en statistieken",
   "tweaks.selectAll": "Alles selecteren",
-  "tweaks.deselectAll": "Alles deselecteren"
+  "tweaks.deselectAll": "Alles deselecteren",
+  "medals.latest": "Latest"
 }

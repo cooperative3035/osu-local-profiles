@@ -25,13 +25,13 @@ const $ = (id) => document.getElementById(id);
  * Skill & Dedication's families are combo 0, plays 1, rank 2, hits 3, pass 4, fc 5.
  */
 const MEDAL_GROUPS = [
-  ['Mod Introduction', ['intro']],
-  ['Skill & Dedication', ['combo', 'plays', 'rank', 'hits', 'pass', 'fc']],
-  ['Hush-Hush', ['secret']],
-  ['Hush-Hush (Expert)', ['secret']],
+  ['Beatmap Challenge Packs', ['pack']],
   ['Beatmap Packs', ['pack']],
   ['Beatmap Spotlights', ['pack']],
-  ['Beatmap Challenge Packs', ['pack']],
+  ['Hush-Hush', ['secret']],
+  ['Hush-Hush (Expert)', ['secret']],
+  ['Mod Introduction', ['intro']],
+  ['Skill & Dedication', ['combo', 'plays', 'rank', 'hits', 'pass', 'fc']],
 ];
 
 /**
@@ -150,8 +150,17 @@ export function renderMedals(summary, mode, { showNote = true, profileId = null 
       : '';
   }).join('');
 
+  const latest = summary.medals
+    .filter((medal) => medal.achievedAt !== null && medal.dated !== false)
+    .sort((a, b) => Number(b.achievedAt) - Number(a.achievedAt))
+    .slice(0, 8);
+  const latestHtml = latest.length
+    ? `<section class="medals-latest"><h3 class="medals-latest__title">${escapeHtml(t('medals.latest'))}</h3>
+        <div class="medals-latest__medals">${latest.map((medal) => medalBadge(medal, 'latest')).join('')}</div>
+      </section>`
+    : '';
   $('medalGroups').innerHTML = groups
-    ? `<div class="medals-group">${groups}</div>`
+    ? `${latestHtml}<div class="medals-group">${groups}</div>`
     : `<div class="u-empty">${escapeHtml(t('medals.noneForMode'))}</div>`;
 }
 

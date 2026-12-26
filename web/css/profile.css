@@ -3670,6 +3670,27 @@ html.sticky-section-tabs {
   gap: 10px;
 }
 
+.medals-latest {
+  display: grid;
+  gap: 10px;
+  padding: 14px calc(var(--inner-gutter) + 10px) 20px;
+  margin: 0 calc(-1 * var(--inner-gutter)) 20px;
+  background: hsl(var(--hsl-b3));
+}
+
+.medals-latest__title {
+  margin: 0;
+  color: #fff;
+  font-size: var(--fs-title-small);
+  font-weight: 700;
+}
+
+.medals-latest__medals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+
 .medals-group__medals {
   display: flex;
   flex-wrap: wrap;
@@ -3717,6 +3738,10 @@ html.sticky-section-tabs {
   width: var(--medal-w);
   height: calc(var(--medal-w) * 118 / 110);
   border-radius: 6px;
+}
+
+.badge-achievement.badge-achievement--latest {
+  --medal-w: 84px;
 }
 
 .badge-achievement--listing,
