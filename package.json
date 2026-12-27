@@ -19,6 +19,7 @@
     "build:icons": "node scripts/build-icons.mjs",
     "ui": "node scripts/ui-check.mjs",
     "rank:refresh": "node scripts/build-rank-table.mjs all --latest",
+    "rank:history": "node scripts/build-osutrack-rank-tables.mjs",
     "build:flags": "node scripts/build-flags.mjs",
     "build:mods": "node scripts/build-mod-table.mjs",
     "build:osu-web": "node scripts/build-osu-web-art.mjs",

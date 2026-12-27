@@ -286,7 +286,8 @@ internal static class Tables
     }
 
     /// <summary>The figures at the top of the profile page, one row per mode this profile has played.</summary>
-    public static Table Summary(Database db, long profileId, string profileName, Eligibility e, Translator t)
+    public static Table Summary(Database db, long profileId, string profileName, Eligibility e, Translator t,
+        string rankYear = "current", string rankMonth = "12")
     {
         var medals = Medals.EarnedCount(db, profileId, e);
         var rows = Stats.ModesWithPlays(db, profileId, e).Select(modeValue =>
@@ -296,7 +297,7 @@ internal static class Tables
             return new object?[]
             {
                 profileName, ModeName(modeValue), Round(s.TotalPp, 3), Round(s.BonusPp, 3),
-                Ranks.Estimate(s.TotalPp, mode) is { } rank ? (double)rank.Rank : null,
+                Ranks.Estimate(s.TotalPp, mode, rankYear, rankMonth) is { } rank ? (double)rank.Rank : null,
                 Round(s.Accuracy * 100, 2), s.Playcount, Round(s.PlayTime / 3600, 1), s.RankedScore, s.TotalScore,
                 s.TotalHits, s.HitsPerPlay, s.MaxCombo, Round(s.Level.Current + s.Level.Progress, 2),
                 (double)s.Grades["XH"], (double)s.Grades["X"], (double)s.Grades["SH"], (double)s.Grades["S"], (double)s.Grades["A"],
@@ -417,7 +418,8 @@ internal static class Tables
     }
 
     /// <summary>The whole workbook: every score, each mode's alone when there is more than one, then the rest.</summary>
-    public static List<Table> Workbook(Database db, long profileId, string profileName, Eligibility e, FavoriteScope favorites, Translator t)
+    public static List<Table> Workbook(Database db, long profileId, string profileName, Eligibility e, FavoriteScope favorites, Translator t,
+        string rankYear = "current", string rankMonth = "12")
     {
         var modes = Stats.ModesWithPlays(db, profileId, e);
         var tables = new List<Table> { Scores(db, profileId, e, null, t) };
@@ -426,7 +428,7 @@ internal static class Tables
             tables.AddRange(modes.Select(m => Scores(db, profileId, e, Convert.ToDouble(m), t,
                 t.T("export.sheetScoresMode", ("mode", ModeName(m) ?? "")))));
         }
-        tables.Add(Summary(db, profileId, profileName, e, t));
+        tables.Add(Summary(db, profileId, profileName, e, t, rankYear, rankMonth));
         tables.Add(MostPlayed(db, profileId, e, t));
         tables.Add(Favorites(db, favorites, t));
         tables.Add(MedalsTable(db, profileId, e, t));

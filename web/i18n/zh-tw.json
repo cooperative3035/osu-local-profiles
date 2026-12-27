@@ -1,4 +1,10 @@
 {
+  "medals.unavailableLocally": "無法從本機成績計算。",
+  "medals.hushHush": "秘密獎牌",
+  "medals.hushHushExpert": "秘密獎牌（專家）",
+  "medals.beatmapPacks": "譜面包",
+  "medals.beatmapSpotlights": "譜面聚光燈",
+  "medals.beatmapChallengePacks": "譜面挑戰包",
   "aboutCancel": "取消",
   "aboutNew.description": "<strong>me!</strong> 是個人資料頁面中可自訂的個人區域。",
   "aboutNew.edit": "編輯 me!",
@@ -1276,5 +1282,20 @@
   "tweaks.separateSections": "分開各區塊",
   "tweaks.tallStats": "更高的排名圖表和統計",
   "tweaks.selectAll": "全選",
-  "tweaks.deselectAll": "取消全選"
+  "tweaks.deselectAll": "取消全選",
+  "medals.latest": "Latest",
+  "installSettings.rankEstimateYear": "年份",
+  "installSettings.rankEstimateYearHint": "有資料時使用所選的 osu!track 月份。",
+  "installSettings.rankEstimateMonth": "月份",
+  "rank.periodUnavailable": "沒有 {period} 的全球排名估算資料。",
+  "installSettings.globalRankOsuTrack": "osu!track",
+  "optRankCalculator": "排名計算器",
+  "rankCalculator.title": "排名計算器",
+  "rankCalculator.pp": "pp",
+  "rankCalculator.calculate": "計算",
+  "rankCalculator.chooseCountry": "選擇國家",
+  "rankCalculator.countryHint": "國家排名使用目前的 osu! API 資料。",
+  "rankCalculator.unavailable": "無法估算排名。",
+  "rankCalculator.connect": "請在設定 → Scores & pp 連接 osu! API 以使用線上排名。",
+  "rankCalculator.beyond": "超出可用的前 10,000 名。"
 }

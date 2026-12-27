@@ -1,0 +1,5543 @@
+{
+  "source": "osu! public achievement and pack pages; ppy/osu-wiki medal requirements",
+  "medals": [
+    {
+      "id": 265,
+      "slug": "all-packs-mappersguild-07",
+      "name": "Mappers' Guild Pack VII",
+      "description": "A new set of vibrant challenges to overcome.",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-mappersguild-07.png",
+      "grouping": "Beatmap Challenge Packs",
+      "mode": null,
+      "packs": [
+        {
+          "code": "2034",
+          "mode": 0,
+          "sets": [
+            871914,
+            948165,
+            962562,
+            983900,
+            1031435,
+            1051167,
+            1066507,
+            1098207,
+            1124489,
+            1169877
+          ],
+          "difficulties": {
+            "871914": 1822068,
+            "948165": 1980295,
+            "962562": 2015472,
+            "983900": 2258980,
+            "1031435": 2156842,
+            "1051167": 2196830,
+            "1066507": 2233132,
+            "1098207": 2294575,
+            "1124489": 2501766,
+            "1169877": 2440485
+          }
+        }
+      ]
+    },
+    {
+      "id": 266,
+      "slug": "all-packs-mappersguild-08",
+      "name": "Mappers' Guild Pack VIII",
+      "description": "Succeed with a chorus of voices.",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-mappersguild-08.png",
+      "grouping": "Beatmap Challenge Packs",
+      "mode": null,
+      "packs": [
+        {
+          "code": "2035",
+          "mode": 0,
+          "sets": [
+            871104,
+            910031,
+            986213,
+            1022069,
+            1052797,
+            1062098,
+            1069919,
+            1076872,
+            1085105,
+            1101011,
+            1106860,
+            1118444,
+            1227249
+          ],
+          "difficulties": {
+            "871104": 1820170,
+            "910031": 1905993,
+            "986213": 2314855,
+            "1022069": 2143044,
+            "1052797": 2326935,
+            "1062098": 2223964,
+            "1069919": 2239619,
+            "1076872": 2253413,
+            "1085105": 2269161,
+            "1101011": 2300212,
+            "1106860": 2313419,
+            "1118444": 2336104,
+            "1227249": 2552046
+          }
+        }
+      ]
+    },
+    {
+      "id": 284,
+      "slug": "all-packs-muzz",
+      "name": "MUZZ Pack",
+      "description": "Break away from the endgame.",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-muzz.png",
+      "grouping": "Beatmap Challenge Packs",
+      "mode": null,
+      "packs": [
+        {
+          "code": "A76",
+          "mode": 0,
+          "sets": [
+            397905,
+            419291,
+            600276,
+            621102,
+            789823
+          ],
+          "difficulties": {
+            "397905": 865344,
+            "419291": 907388,
+            "600276": 1268477,
+            "621102": 1309612,
+            "789823": 1657536
+          }
+        }
+      ]
+    },
+    {
+      "id": 267,
+      "slug": "all-packs-mappersguild-09",
+      "name": "Mappers' Guild Pack IX",
+      "description": "This is no subtle change.",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-mappersguild-09.png",
+      "grouping": "Beatmap Challenge Packs",
+      "mode": null,
+      "packs": [
+        {
+          "code": "2036",
+          "mode": 0,
+          "sets": [
+            964134,
+            980459,
+            1008679,
+            1068163,
+            1093385,
+            1112424
+          ],
+          "difficulties": {
+            "964134": 2018512,
+            "980459": 2051817,
+            "1008679": 2111505,
+            "1068163": 2236260,
+            "1093385": 2285281,
+            "1112424": 2324126
+          }
+        }
+      ]
+    },
+    {
+      "id": 294,
+      "slug": "all-packs-ariableyes",
+      "name": "Ariabl'eyeS Pack",
+      "description": "Command the mercurial skies.",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-ariableyes.png",
+      "grouping": "Beatmap Challenge Packs",
+      "mode": null,
+      "packs": [
+        {
+          "code": "A81",
+          "mode": 0,
+          "sets": [
+            448818,
+            744482,
+            1118444,
+            1229837,
+            1407447
+          ],
+          "difficulties": {
+            "448818": 1003565,
+            "744482": 1569704,
+            "1118444": 2336104,
+            "1229837": 2648427,
+            "1407447": 2902005
+          }
+        }
+      ]
+    },
+    {
+      "id": 247,
+      "slug": "all-packs-camellia-2",
+      "name": "Camellia II",
+      "description": "Exit the atmosphere.",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-camellia-2.png",
+      "grouping": "Beatmap Challenge Packs",
+      "mode": null,
+      "packs": [
+        {
+          "code": "2053",
+          "mode": 0,
+          "sets": [
+            286414,
+            320058,
+            346853,
+            347556,
+            376075,
+            384263,
+            514601,
+            517474,
+            584991,
+            623927,
+            636839,
+            715913,
+            885923
+          ],
+          "difficulties": {
+            "286414": 646609,
+            "320058": 712278,
+            "346853": 765525,
+            "347556": 766891,
+            "376075": 823455,
+            "384263": 839711,
+            "514601": 1093078,
+            "517474": 1114721,
+            "584991": 1238045,
+            "623927": 1314987,
+            "636839": 1351114,
+            "715913": 1512691,
+            "885923": 1851537
+          }
+        }
+      ]
+    },
+    {
+      "id": 308,
+      "slug": "all-packs-usao",
+      "name": "USAO Pack",
+      "description": "Now THAT is a showdown.",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-usao.png",
+      "grouping": "Beatmap Challenge Packs",
+      "mode": null,
+      "packs": [
+        {
+          "code": "F1",
+          "mode": 0,
+          "sets": [
+            446658,
+            554084,
+            579451,
+            804339,
+            1267298
+          ],
+          "difficulties": {
+            "446658": 959194,
+            "554084": 1173113,
+            "579451": 1226973,
+            "804339": 1688458,
+            "1267298": 2633754
+          }
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "slug": "all-packs-gamer-1",
+      "name": "Video Game Pack vol.1",
+      "description": "A whole pack of video game goodness, done and dusted. Go you!",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-gamer-1.png",
+      "grouping": "Beatmap Packs",
+      "mode": 0,
+      "packs": [
+        {
+          "code": "40",
+          "mode": 0,
+          "sets": [
+            13022,
+            16520,
+            23073,
+            27936,
+            32162,
+            40233,
+            42158,
+            42956,
+            59370,
+            71476,
+            72137,
+            102913,
+            169848,
+            211704
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "slug": "all-packs-rhythm-1",
+      "name": "Rhythm Game Pack vol.1",
+      "description": "Many beats were clicked, but the rhythm isn't over yet.",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-rhythm-1.png",
+      "grouping": "Beatmap Packs",
+      "mode": 0,
+      "packs": [
+        {
+          "code": "41",
+          "mode": 0,
+          "sets": [
+            26489,
+            30229,
+            35068,
+            36849,
+            40826,
+            79271,
+            114488,
+            165202,
+            202036,
+            290339,
+            298245,
+            322481,
+            350295,
+            371569
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "slug": "all-packs-internet-1",
+      "name": "Internet! Pack vol.1",
+      "description": "Did somebody say something about IRC and ICQ?",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-internet-1.png",
+      "grouping": "Beatmap Packs",
+      "mode": 0,
+      "packs": [
+        {
+          "code": "42",
+          "mode": 0,
+          "sets": [
+            13177,
+            17217,
+            17724,
+            18568,
+            23754,
+            31419,
+            31811,
+            45341,
+            102615,
+            116487,
+            148979,
+            239262,
+            332436,
+            435578
+          ]
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "slug": "all-packs-anime-1",
+      "name": "Anime Pack vol.1",
+      "description": "I-it's not like I'm proud of you or anything..",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-anime-1.png",
+      "grouping": "Beatmap Packs",
+      "mode": 0,
+      "packs": [
+        {
+          "code": "43",
+          "mode": 0,
+          "sets": [
+            24610,
+            28565,
+            46456,
+            50763,
+            50988,
+            51999,
+            89379,
+            103887,
+            104801,
+            168380,
+            206887,
+            240919,
+            332623,
+            378596
+          ]
+        }
+      ]
+    },
+    {
+      "id": 179,
+      "slug": "all-packs-motoloid",
+      "name": "MOtOLOiD",
+      "description": "Legends made manifest, by the mappers of the Guild.",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-motoloid.png",
+      "grouping": "Beatmap Packs",
+      "mode": null,
+      "packs": [
+        {
+          "code": "1284",
+          "mode": 0,
+          "sets": [
+            682286,
+            682287,
+            682289,
+            682290,
+            682416,
+            682595
+          ]
+        }
+      ]
+    },
+    {
+      "id": 185,
+      "slug": "all-packs-mappersguild-01",
+      "name": "Mappers' Guild Pack I",
+      "description": "The first among many to come.",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-mappersguild-01.png",
+      "grouping": "Beatmap Packs",
+      "mode": null,
+      "packs": [
+        {
+          "code": "1365",
+          "mode": 0,
+          "sets": [
+            716211,
+            716213,
+            716215,
+            716219,
+            716249,
+            716390,
+            716441,
+            716630
+          ]
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "slug": "all-packs-gamer-2",
+      "name": "Video Game Pack vol.2",
+      "description": "The sequel was no match for your skills, obviously.",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-gamer-2.png",
+      "grouping": "Beatmap Packs",
+      "mode": 0,
+      "packs": [
+        {
+          "code": "48",
+          "mode": 0,
+          "sets": [
+            12952,
+            15972,
+            19350,
+            25339,
+            26196,
+            39348,
+            42457,
+            48461,
+            54599,
+            60060,
+            64808,
+            105081,
+            220675,
+            375668
+          ]
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "slug": "all-packs-anime-2",
+      "name": "Anime Pack vol.2",
+      "description": "Truly dedicated to 2D.",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-anime-2.png",
+      "grouping": "Beatmap Packs",
+      "mode": 0,
+      "packs": [
+        {
+          "code": "49",
+          "mode": 0,
+          "sets": [
+            21472,
+            24581,
+            27540,
+            37914,
+            38459,
+            44550,
+            59569,
+            69158,
+            88895,
+            91688,
+            95638,
+            104169,
+            127920,
+            409649
+          ]
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "slug": "all-packs-internet-2",
+      "name": "Internet! Pack vol.2",
+      "description": "Straight from an albino black sheep. Wait, what?",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-internet-2.png",
+      "grouping": "Beatmap Packs",
+      "mode": 0,
+      "packs": [
+        {
+          "code": "93",
+          "mode": 0,
+          "sets": [
+            24152,
+            25198,
+            31471,
+            36920,
+            53810,
+            54631,
+            63500,
+            74110,
+            106500,
+            119980,
+            130725,
+            196930,
+            232505,
+            299643
+          ]
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "slug": "all-packs-rhythm-2",
+      "name": "Rhythm Game Pack vol.2",
+      "description": "You just can't stop the beat.",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-rhythm-2.png",
+      "grouping": "Beatmap Packs",
+      "mode": 0,
+      "packs": [
+        {
+          "code": "94",
+          "mode": 0,
+          "sets": [
+            22690,
+            25342,
+            39017,
+            40996,
+            43510,
+            51152,
+            54511,
+            67226,
+            146947,
+            178817,
+            249703,
+            256467,
+            272555,
+            372850
+          ]
+        }
+      ]
+    },
+    {
+      "id": 189,
+      "slug": "all-packs-cranky",
+      "name": "Cranky",
+      "description": "The grandfather of rhythm gaming music, brought to life by the mappers of the Guild and guests alike.",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-cranky.png",
+      "grouping": "Beatmap Packs",
+      "mode": null,
+      "packs": [
+        {
+          "code": "1437",
+          "mode": 0,
+          "sets": [
+            11219,
+            18339,
+            31367,
+            150649,
+            751771,
+            751772,
+            751773,
+            751785,
+            751896,
+            751932,
+            751972,
+            752022
+          ]
+        }
+      ]
+    },
+    {
+      "id": 190,
+      "slug": "all-packs-mappersguild-02",
+      "name": "Mappers' Guild Pack II",
+      "description": "A variable dream of the future.",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-mappersguild-02.png",
+      "grouping": "Beatmap Packs",
+      "mode": null,
+      "packs": [
+        {
+          "code": "1450",
+          "mode": 0,
+          "sets": [
+            751774,
+            751779,
+            751782,
+            751846,
+            751866,
+            751894
+          ]
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "slug": "all-packs-gamer-3",
+      "name": "Video Game Pack vol.3",
+      "description": "True dedication to the gaming art.",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-gamer-3.png",
+      "grouping": "Beatmap Packs",
+      "mode": 0,
+      "packs": [
+        {
+          "code": "70",
+          "mode": 0,
+          "sets": [
+            19847,
+            26811,
+            28708,
+            40047,
+            41529,
+            54032,
+            54965,
+            62720,
+            66350,
+            107427,
+            118227,
+            119277,
+            147714,
+            180286
+          ]
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "slug": "all-packs-anime-3",
+      "name": "Anime Pack vol.3",
+      "description": "You did it for the waifus.",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-anime-3.png",
+      "grouping": "Beatmap Packs",
+      "mode": 0,
+      "packs": [
+        {
+          "code": "207",
+          "mode": 0,
+          "sets": [
+            28690,
+            67202,
+            98117,
+            107038,
+            109373,
+            117857,
+            154847,
+            164827,
+            169410,
+            173234,
+            184786,
+            190961,
+            335145,
+            398176
+          ]
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "slug": "all-packs-rhythm-3",
+      "name": "Rhythm Game Pack vol.3",
+      "description": "Everyone knows the classics play better on osu! anyway.",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-rhythm-3.png",
+      "grouping": "Beatmap Packs",
+      "mode": 0,
+      "packs": [
+        {
+          "code": "208",
+          "mode": 0,
+          "sets": [
+            24320,
+            40740,
+            47664,
+            50017,
+            58422,
+            62537,
+            68926,
+            79838,
+            119447,
+            149648,
+            189825,
+            287554,
+            327825,
+            372200
+          ]
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "slug": "all-packs-internet-3",
+      "name": "Internet! Pack vol.3",
+      "description": "You didn't stumble upon this one, I'm guessing.",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-internet-3.png",
+      "grouping": "Beatmap Packs",
+      "mode": 0,
+      "packs": [
+        {
+          "code": "209",
+          "mode": 0,
+          "sets": [
+            15849,
+            28222,
+            28799,
+            36225,
+            47517,
+            53363,
+            53569,
+            70259,
+            105186,
+            192763,
+            221414,
+            336207,
+            347433,
+            386151
+          ]
+        }
+      ]
+    },
+    {
+      "id": 208,
+      "slug": "all-packs-hyun",
+      "name": "HyuN",
+      "description": "Digital punk goes into overdrive!",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-hyun.png",
+      "grouping": "Beatmap Packs",
+      "mode": null,
+      "packs": [
+        {
+          "code": "1581",
+          "mode": 0,
+          "sets": [
+            891333,
+            891334,
+            891335,
+            891337,
+            891338,
+            891339,
+            891345,
+            891348,
+            891356,
+            891366,
+            891417,
+            891441,
+            891632
+          ]
+        }
+      ]
+    },
+    {
+      "id": 226,
+      "slug": "all-packs-mappersguild-03",
+      "name": "Mappers' Guild Pack III",
+      "description": "Sunrise was the end of a very magical night for one very special girl.",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-mappersguild-03.png",
+      "grouping": "Beatmap Packs",
+      "mode": null,
+      "packs": [
+        {
+          "code": "1689",
+          "mode": 0,
+          "sets": [
+            747331,
+            786498,
+            818360,
+            945476,
+            946771,
+            954456,
+            955671,
+            955866,
+            966324
+          ]
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "slug": "all-packs-anime-4",
+      "name": "Anime Pack vol.4",
+      "description": "Has your ship not sailed?",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-anime-4.png",
+      "grouping": "Beatmap Packs",
+      "mode": 0,
+      "packs": [
+        {
+          "code": "363",
+          "mode": 0,
+          "sets": [
+            20206,
+            22121,
+            24565,
+            29522,
+            39249,
+            39997,
+            40060,
+            43839,
+            46862,
+            50567,
+            56259,
+            87921,
+            120328,
+            142545
+          ]
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "slug": "all-packs-rhythm-4",
+      "name": "Rhythm Game Pack vol.4",
+      "description": "A click away? More like, right here.",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-rhythm-4.png",
+      "grouping": "Beatmap Packs",
+      "mode": 0,
+      "packs": [
+        {
+          "code": "365",
+          "mode": 0,
+          "sets": [
+            12177,
+            14016,
+            37090,
+            41860,
+            50772,
+            134656,
+            139525,
+            156235,
+            183003,
+            190754,
+            199535,
+            239387,
+            240733,
+            310401
+          ]
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "slug": "all-packs-internet-4",
+      "name": "Internet! Pack vol.4",
+      "description": "Must... have... more... memes...",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-internet-4.png",
+      "grouping": "Beatmap Packs",
+      "mode": 0,
+      "packs": [
+        {
+          "code": "366",
+          "mode": 0,
+          "sets": [
+            13885,
+            14672,
+            21581,
+            22252,
+            23058,
+            24084,
+            25154,
+            37563,
+            45698,
+            47078,
+            155910,
+            176702,
+            213629,
+            247243
+          ]
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "slug": "all-packs-gamer-4",
+      "name": "Video Game Pack vol.4",
+      "description": "You are Player 1.",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-gamer-4.png",
+      "grouping": "Beatmap Packs",
+      "mode": 0,
+      "packs": [
+        {
+          "code": "364",
+          "mode": 0,
+          "sets": [
+            4033,
+            19880,
+            19928,
+            31934,
+            41545,
+            53699,
+            56592,
+            72743,
+            73671,
+            95568,
+            165273,
+            249587,
+            310056,
+            366835
+          ]
+        }
+      ]
+    },
+    {
+      "id": 191,
+      "slug": "all-packs-highteamusic",
+      "name": "High Tea Music",
+      "description": "Silently journeying to invade the skies.",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-highteamusic.png",
+      "grouping": "Beatmap Packs",
+      "mode": null,
+      "packs": [
+        {
+          "code": "1480",
+          "mode": 0,
+          "sets": [
+            789374,
+            789528,
+            789529,
+            789544,
+            789905,
+            795432
+          ]
+        }
+      ]
+    },
+    {
+      "id": 227,
+      "slug": "all-packs-mappersguild-04",
+      "name": "Mappers' Guild Pack IV",
+      "description": "This freeway is a sensation and boy, does it love you!",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-mappersguild-04.png",
+      "grouping": "Beatmap Packs",
+      "mode": null,
+      "packs": [
+        {
+          "code": "1757",
+          "mode": 0,
+          "sets": [
+            959688,
+            996628,
+            996898,
+            1000338,
+            1003554,
+            1009637,
+            1021450,
+            1025382,
+            1038319
+          ]
+        }
+      ]
+    },
+    {
+      "id": 206,
+      "slug": "all-packs-culprate",
+      "name": "Culprate",
+      "description": "A dream of whispers, light, and things to come.",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-culprate.png",
+      "grouping": "Beatmap Packs",
+      "mode": null,
+      "packs": [
+        {
+          "code": "1535",
+          "mode": 0,
+          "sets": [
+            847776,
+            847996,
+            848003,
+            848259,
+            848837,
+            851543
+          ]
+        }
+      ]
+    },
+    {
+      "id": 214,
+      "slug": "all-packs-tieff",
+      "name": "tieff",
+      "description": "Flow.",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-tieff.png",
+      "grouping": "Beatmap Packs",
+      "mode": null,
+      "packs": [
+        {
+          "code": "1649",
+          "mode": 0,
+          "sets": [
+            929284,
+            938370,
+            940597,
+            941085,
+            949297,
+            958299
+          ]
+        }
+      ]
+    },
+    {
+      "id": 213,
+      "slug": "all-packs-icdd",
+      "name": "Imperial Circus Dead Decadence",
+      "description": "A little kite once sang me a song...",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-icdd.png",
+      "grouping": "Beatmap Packs",
+      "mode": null,
+      "packs": [
+        {
+          "code": "1688",
+          "mode": 0,
+          "sets": [
+            482382,
+            742961,
+            961431,
+            962562,
+            964134,
+            964680,
+            967766
+          ]
+        }
+      ]
+    },
+    {
+      "id": 263,
+      "slug": "all-packs-mappersguild-05",
+      "name": "Mappers' Guild Pack V",
+      "description": "Invisible birdwatching.",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-mappersguild-05.png",
+      "grouping": "Beatmap Packs",
+      "mode": null,
+      "packs": [
+        {
+          "code": "2032",
+          "mode": 0,
+          "sets": [
+            746625,
+            894415,
+            1051408,
+            1061153,
+            1092482,
+            1095785,
+            1130581,
+            1166415
+          ]
+        }
+      ]
+    },
+    {
+      "id": 229,
+      "slug": "all-packs-afterparty",
+      "name": "Afterparty",
+      "description": "Encore to the core.",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-afterparty.png",
+      "grouping": "Beatmap Packs",
+      "mode": null,
+      "packs": [
+        {
+          "code": "1542",
+          "mode": 0,
+          "sets": [
+            359173,
+            416444,
+            580802,
+            595796,
+            605726,
+            700384,
+            700977,
+            722634,
+            731490,
+            733283,
+            746625,
+            755188,
+            800526,
+            805762,
+            848068
+          ]
+        }
+      ]
+    },
+    {
+      "id": 264,
+      "slug": "all-packs-mappersguild-06",
+      "name": "Mappers' Guild Pack VI",
+      "description": "Turn your superpower to hyperdrive!",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-mappersguild-06.png",
+      "grouping": "Beatmap Packs",
+      "mode": null,
+      "packs": [
+        {
+          "code": "2033",
+          "mode": 0,
+          "sets": [
+            779173,
+            875916,
+            883505,
+            1049855,
+            1086289,
+            1116742,
+            1132727,
+            1233230,
+            1259096
+          ]
+        }
+      ]
+    },
+    {
+      "id": 230,
+      "slug": "all-packs-benbriggs",
+      "name": "Ben Briggs",
+      "description": "Chiptunes, Pokemon, oh my!",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-benbriggs.png",
+      "grouping": "Beatmap Packs",
+      "mode": null,
+      "packs": [
+        {
+          "code": "1687",
+          "mode": 0,
+          "sets": [
+            933940,
+            934415,
+            934627,
+            934666,
+            948165,
+            948868,
+            952380
+          ]
+        }
+      ]
+    },
+    {
+      "id": 231,
+      "slug": "all-packs-carpooltunnel",
+      "name": "Carpool Tunnel",
+      "description": "Not to be confused with an injury common to top-end players and people who watch anime.",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-carpooltunnel.png",
+      "grouping": "Beatmap Packs",
+      "mode": null,
+      "packs": [
+        {
+          "code": "1805",
+          "mode": 0,
+          "sets": [
+            1001546,
+            1033405,
+            1036382,
+            1036890,
+            1050185,
+            1050477,
+            1052846,
+            1058934
+          ]
+        },
+        {
+          "code": "1805",
+          "mode": 2,
+          "sets": [
+            1001546,
+            1033405,
+            1036382,
+            1036890,
+            1050185,
+            1050477,
+            1052846,
+            1058934
+          ]
+        }
+      ]
+    },
+    {
+      "id": 232,
+      "slug": "all-packs-creo",
+      "name": "Creo",
+      "description": "Dashing geometrically to a beatmap near you.",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-creo.png",
+      "grouping": "Beatmap Packs",
+      "mode": null,
+      "packs": [
+        {
+          "code": "1807",
+          "mode": 0,
+          "sets": [
+            965319,
+            965558,
+            966240,
+            1012878,
+            1015289,
+            1020213,
+            1051126
+          ]
+        },
+        {
+          "code": "1807",
+          "mode": 2,
+          "sets": [
+            965319,
+            965558,
+            966240,
+            1012878,
+            1015289,
+            1020213,
+            1051126
+          ]
+        }
+      ]
+    },
+    {
+      "id": 233,
+      "slug": "all-packs-cysmix",
+      "name": "cYsmix",
+      "description": "Dead funky. For real.",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-cysmix.png",
+      "grouping": "Beatmap Packs",
+      "mode": null,
+      "packs": [
+        {
+          "code": "1808",
+          "mode": 0,
+          "sets": [
+            360680,
+            360950,
+            361214,
+            489524,
+            601840,
+            791667,
+            791798,
+            791845,
+            792241,
+            792396,
+            880487,
+            948523
+          ]
+        }
+      ]
+    },
+    {
+      "id": 234,
+      "slug": "all-packs-fractaldreamers",
+      "name": "Fractal Dreamers",
+      "description": "Shattered dreams and muted skies never sounded so good.",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-fractaldreamers.png",
+      "grouping": "Beatmap Packs",
+      "mode": null,
+      "packs": [
+        {
+          "code": "1809",
+          "mode": 0,
+          "sets": [
+            847755,
+            956716,
+            957328,
+            965651,
+            982375,
+            986376
+          ]
+        }
+      ]
+    },
+    {
+      "id": 235,
+      "slug": "all-packs-lukhash",
+      "name": "LukHash",
+      "description": "There's a ghost in this here machine.",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-lukhash.png",
+      "grouping": "Beatmap Packs",
+      "mode": null,
+      "packs": [
+        {
+          "code": "1758",
+          "mode": 2,
+          "sets": [
+            1008600,
+            1031580,
+            1031588,
+            1031668,
+            1032103,
+            1040733,
+            1042550,
+            1045131
+          ]
+        }
+      ]
+    },
+    {
+      "id": 236,
+      "slug": "all-packs-namirin",
+      "name": "*namirin",
+      "description": "Five colors to make your world sing!",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-namirin.png",
+      "grouping": "Beatmap Packs",
+      "mode": null,
+      "packs": [
+        {
+          "code": "1704",
+          "mode": 0,
+          "sets": [
+            609569,
+            670579,
+            901091,
+            902745,
+            906565,
+            916990,
+            954272,
+            971432,
+            981616
+          ]
+        }
+      ]
+    },
+    {
+      "id": 237,
+      "slug": "all-packs-onumi",
+      "name": "onumi",
+      "description": "There's a lot going on here.",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-onumi.png",
+      "grouping": "Beatmap Packs",
+      "mode": null,
+      "packs": [
+        {
+          "code": "1804",
+          "mode": 0,
+          "sets": [
+            933700,
+            933984,
+            934785,
+            936545,
+            940377,
+            952393,
+            1037665,
+            1043754
+          ]
+        },
+        {
+          "code": "1804",
+          "mode": 2,
+          "sets": [
+            933700,
+            933984,
+            934785,
+            936545,
+            940377,
+            952393,
+            1037665,
+            1043754
+          ]
+        }
+      ]
+    },
+    {
+      "id": 238,
+      "slug": "all-packs-theflashbulb",
+      "name": "The Flashbulb",
+      "description": "Not merely incandescent.",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-theflashbulb.png",
+      "grouping": "Beatmap Packs",
+      "mode": null,
+      "packs": [
+        {
+          "code": "1762",
+          "mode": 0,
+          "sets": [
+            964553,
+            965178,
+            965730,
+            966078,
+            966087,
+            966225,
+            966277,
+            966451,
+            973171,
+            977276,
+            984361
+          ]
+        },
+        {
+          "code": "1762",
+          "mode": 1,
+          "sets": [
+            964553,
+            965178,
+            965730,
+            966078,
+            966087,
+            966225,
+            966277,
+            966451,
+            973171,
+            977276,
+            984361
+          ]
+        },
+        {
+          "code": "1762",
+          "mode": 2,
+          "sets": [
+            964553,
+            965178,
+            965730,
+            966078,
+            966087,
+            966225,
+            966277,
+            966451,
+            973171,
+            977276,
+            984361
+          ]
+        }
+      ]
+    },
+    {
+      "id": 239,
+      "slug": "all-packs-undeadcorporation",
+      "name": "Undead Corporation",
+      "description": "Diversifying underground assets. Literally.",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-undeadcorporation.png",
+      "grouping": "Beatmap Packs",
+      "mode": null,
+      "packs": [
+        {
+          "code": "1810",
+          "mode": 0,
+          "sets": [
+            58951,
+            624607,
+            1019827,
+            1020146,
+            1020613,
+            1021829,
+            1023469,
+            1058763,
+            1066545
+          ]
+        }
+      ]
+    },
+    {
+      "id": 240,
+      "slug": "all-packs-wispx",
+      "name": "Wisp X",
+      "description": "Sunset and the moon.",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-wispx.png",
+      "grouping": "Beatmap Packs",
+      "mode": null,
+      "packs": [
+        {
+          "code": "1806",
+          "mode": 0,
+          "sets": [
+            755188,
+            871914,
+            883088,
+            935984,
+            970646,
+            1032163,
+            1033247,
+            1040161
+          ]
+        }
+      ]
+    },
+    {
+      "id": 246,
+      "slug": "all-packs-camellia-1",
+      "name": "Camellia I",
+      "description": "This is the entrance to the jungle.",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-camellia-1.png",
+      "grouping": "Beatmap Packs",
+      "mode": null,
+      "packs": [
+        {
+          "code": "2051",
+          "mode": 0,
+          "sets": [
+            331025,
+            347765,
+            383147,
+            399151,
+            632972,
+            700968,
+            720294,
+            888513,
+            945476,
+            1081920,
+            1083336
+          ]
+        }
+      ]
+    },
+    {
+      "id": 248,
+      "slug": "all-packs-celldweller",
+      "name": "Celldweller",
+      "description": "The end of an empire is no obstacle to you.",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-celldweller.png",
+      "grouping": "Beatmap Packs",
+      "mode": null,
+      "packs": [
+        {
+          "code": "2040",
+          "mode": 0,
+          "sets": [
+            29290,
+            170148,
+            272785,
+            353368,
+            404844,
+            1069112,
+            1079727
+          ]
+        }
+      ]
+    },
+    {
+      "id": 249,
+      "slug": "all-packs-cranky2",
+      "name": "Cranky II",
+      "description": "Even crankier than before!",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-cranky2.png",
+      "grouping": "Beatmap Packs",
+      "mode": null,
+      "packs": [
+        {
+          "code": "2049",
+          "mode": 0,
+          "sets": [
+            8923,
+            757813,
+            847764,
+            847812,
+            847900,
+            936126,
+            978694,
+            1194122
+          ]
+        }
+      ]
+    },
+    {
+      "id": 250,
+      "slug": "all-packs-CuteAnimeGirls",
+      "name": "Cute Anime Girls",
+      "description": "Not to be confused with cute flambé grills.",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-CuteAnimeGirls.png",
+      "grouping": "Beatmap Packs",
+      "mode": null,
+      "packs": [
+        {
+          "code": "2031",
+          "mode": 0,
+          "sets": [
+            592259,
+            796338,
+            848090,
+            1110461,
+            1120862,
+            1175287,
+            1182288,
+            1227702
+          ]
+        }
+      ]
+    },
+    {
+      "id": 251,
+      "slug": "all-packs-ELFENSJoN",
+      "name": "ELFENSJoN",
+      "description": "A world all of your own.",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-ELFENSJoN.png",
+      "grouping": "Beatmap Packs",
+      "mode": null,
+      "packs": [
+        {
+          "code": "2047",
+          "mode": 0,
+          "sets": [
+            1083468,
+            1100484,
+            1112035,
+            1112439,
+            1112621,
+            1113775,
+            1115791,
+            1122898,
+            1131083,
+            1169877,
+            1179300
+          ]
+        }
+      ]
+    },
+    {
+      "id": 252,
+      "slug": "all-packs-HyperPotions",
+      "name": "Hyper Potions",
+      "description": "Gain 200 HP.",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-HyperPotions.png",
+      "grouping": "Beatmap Packs",
+      "mode": null,
+      "packs": [
+        {
+          "code": "2037",
+          "mode": 0,
+          "sets": [
+            1171007,
+            1175718,
+            1191546,
+            1191714,
+            1191951
+          ]
+        }
+      ]
+    },
+    {
+      "id": 253,
+      "slug": "all-packs-KolaKid",
+      "name": "Kola Kid",
+      "description": "Remember, the Earth is counting on you.",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-KolaKid.png",
+      "grouping": "Beatmap Packs",
+      "mode": null,
+      "packs": [
+        {
+          "code": "2044",
+          "mode": 0,
+          "sets": [
+            673494,
+            1089084,
+            1099325,
+            1107725,
+            1160961,
+            1259096
+          ]
+        }
+      ]
+    },
+    {
+      "id": 254,
+      "slug": "all-packs-leaf",
+      "name": "LeaF",
+      "description": "Calamity was not in your fortune.",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-leaf.png",
+      "grouping": "Beatmap Packs",
+      "mode": null,
+      "packs": [
+        {
+          "code": "2039",
+          "mode": 0,
+          "sets": [
+            96103,
+            99244,
+            106212,
+            336099,
+            440997,
+            782989,
+            1097600,
+            1130436,
+            1136149,
+            1156514
+          ]
+        }
+      ]
+    },
+    {
+      "id": 255,
+      "slug": "all-packs-PandaEyes",
+      "name": "Panda Eyes",
+      "description": "Embrace the immortal flame.",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-PandaEyes.png",
+      "grouping": "Beatmap Packs",
+      "mode": null,
+      "packs": [
+        {
+          "code": "2043",
+          "mode": 0,
+          "sets": [
+            504958,
+            653534,
+            703957,
+            747818,
+            1066507,
+            1090677
+          ]
+        }
+      ]
+    },
+    {
+      "id": 256,
+      "slug": "all-packs-PUP",
+      "name": "PUP",
+      "description": "Finally, some closure.",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-PUP.png",
+      "grouping": "Beatmap Packs",
+      "mode": null,
+      "packs": [
+        {
+          "code": "2048",
+          "mode": 0,
+          "sets": [
+            756815,
+            762836,
+            1133317,
+            1141879,
+            1171055,
+            1171188,
+            1173552,
+            1175467,
+            1177043
+          ]
+        }
+      ]
+    },
+    {
+      "id": 257,
+      "slug": "all-packs-RickyMontgomery",
+      "name": "Ricky Montgomery",
+      "description": "All hook and sinker.",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-RickyMontgomery.png",
+      "grouping": "Beatmap Packs",
+      "mode": null,
+      "packs": [
+        {
+          "code": "2046",
+          "mode": 0,
+          "sets": [
+            1062211,
+            1062477,
+            1065610,
+            1081806,
+            1085943,
+            1173192
+          ]
+        }
+      ]
+    },
+    {
+      "id": 258,
+      "slug": "all-packs-Rin",
+      "name": "Rin",
+      "description": "Two minds, and a house full of ghosts.",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-Rin.png",
+      "grouping": "Beatmap Packs",
+      "mode": null,
+      "packs": [
+        {
+          "code": "1759",
+          "mode": 0,
+          "sets": [
+            974872,
+            985478,
+            985780,
+            991960,
+            993507,
+            996256,
+            1001360,
+            1006601,
+            1013620,
+            1014593,
+            1019506,
+            1022069,
+            1022358
+          ]
+        }
+      ]
+    },
+    {
+      "id": 259,
+      "slug": "all-packs-S3RL",
+      "name": "S3RL",
+      "description": "You'll never get any of these out of your head.",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-S3RL.png",
+      "grouping": "Beatmap Packs",
+      "mode": null,
+      "packs": [
+        {
+          "code": "2045",
+          "mode": 0,
+          "sets": [
+            28145,
+            40440,
+            67105,
+            235093,
+            345450,
+            375648,
+            481451,
+            651692,
+            716630,
+            785572,
+            785731,
+            829956
+          ]
+        }
+      ]
+    },
+    {
+      "id": 260,
+      "slug": "all-packs-SoundSouler",
+      "name": "Sound Souler",
+      "description": "Return color to your life.",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-SoundSouler.png",
+      "grouping": "Beatmap Packs",
+      "mode": null,
+      "packs": [
+        {
+          "code": "2038",
+          "mode": 0,
+          "sets": [
+            980331,
+            1085144,
+            1093465,
+            1139959,
+            1152177,
+            1153032
+          ]
+        }
+      ]
+    },
+    {
+      "id": 261,
+      "slug": "all-packs-Teminite",
+      "name": "Teminite",
+      "description": "It's all about the state of mind.",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-Teminite.png",
+      "grouping": "Beatmap Packs",
+      "mode": null,
+      "packs": [
+        {
+          "code": "2042",
+          "mode": 0,
+          "sets": [
+            332532,
+            526626,
+            813742,
+            1089017,
+            1094838,
+            1095934,
+            1122012
+          ]
+        }
+      ]
+    },
+    {
+      "id": 262,
+      "slug": "all-packs-VINXIS",
+      "name": "VINXIS",
+      "description": "Staying on track.",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-VINXIS.png",
+      "grouping": "Beatmap Packs",
+      "mode": null,
+      "packs": [
+        {
+          "code": "2041",
+          "mode": 0,
+          "sets": [
+            288974,
+            501719,
+            771159,
+            780372,
+            780932,
+            1001625
+          ]
+        }
+      ]
+    },
+    {
+      "id": 282,
+      "slug": "all-packs-touhou",
+      "name": "Touhou Pack",
+      "description": "The bamboo isn't the only thing dancing!",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-touhou.png",
+      "grouping": "Beatmap Packs",
+      "mode": null,
+      "packs": [
+        {
+          "code": "T106",
+          "mode": 0,
+          "sets": [
+            39056,
+            1089149,
+            1113120,
+            1163990,
+            1185325,
+            1189616,
+            1232084,
+            1267252
+          ]
+        }
+      ]
+    },
+    {
+      "id": 283,
+      "slug": "all-packs-ginkiha",
+      "name": "ginkiha Pack",
+      "description": "The night stars shine the brightest of all.",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-ginkiha.png",
+      "grouping": "Beatmap Packs",
+      "mode": null,
+      "packs": [
+        {
+          "code": "A75",
+          "mode": 0,
+          "sets": [
+            151720,
+            182271,
+            183512,
+            458456,
+            1110461,
+            1110961,
+            1134493
+          ]
+        }
+      ]
+    },
+    {
+      "id": 288,
+      "slug": "all-packs-vocaloid",
+      "name": "Vocaloid Pack",
+      "description": "What's life without a song?",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-vocaloid.png",
+      "grouping": "Beatmap Packs",
+      "mode": null,
+      "packs": [
+        {
+          "code": "T107",
+          "mode": 0,
+          "sets": [
+            76396,
+            944938,
+            1001653,
+            1075635,
+            1110400,
+            1155614,
+            1176418,
+            1287115,
+            1342680,
+            1373644,
+            1406043
+          ]
+        }
+      ]
+    },
+    {
+      "id": 289,
+      "slug": "all-packs-maduk",
+      "name": "Maduk Pack",
+      "description": "You took control.",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-maduk.png",
+      "grouping": "Beatmap Packs",
+      "mode": null,
+      "packs": [
+        {
+          "code": "A77",
+          "mode": 0,
+          "sets": [
+            198820,
+            708908,
+            1024635,
+            1667478,
+            1675558,
+            1746310
+          ]
+        }
+      ]
+    },
+    {
+      "id": 290,
+      "slug": "all-packs-aitsuki",
+      "name": "Aitsuki Nakuru Pack",
+      "description": "Took part in the Joker's Parade.",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-aitsuki.png",
+      "grouping": "Beatmap Packs",
+      "mode": null,
+      "packs": [
+        {
+          "code": "A78",
+          "mode": 0,
+          "sets": [
+            760473,
+            770300,
+            902425,
+            1146723,
+            1344501,
+            1456196
+          ]
+        }
+      ]
+    },
+    {
+      "id": 295,
+      "slug": "all-packs-omoi",
+      "name": "Omoi Pack",
+      "description": "A whole new meaning to chill.",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-omoi.png",
+      "grouping": "Beatmap Packs",
+      "mode": null,
+      "packs": [
+        {
+          "code": "A82",
+          "mode": 0,
+          "sets": [
+            164155,
+            342030,
+            478405,
+            721804,
+            1278333,
+            1296357,
+            1409184
+          ]
+        }
+      ]
+    },
+    {
+      "id": 296,
+      "slug": "all-packs-chill",
+      "name": "Chill Pack",
+      "description": "Just vibin'.",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-chill.png",
+      "grouping": "Beatmap Packs",
+      "mode": null,
+      "packs": [
+        {
+          "code": "T108",
+          "mode": 0,
+          "sets": [
+            94205,
+            193722,
+            323787,
+            380568,
+            1037352,
+            1455209,
+            1509856,
+            1704371,
+            1729796
+          ]
+        }
+      ]
+    },
+    {
+      "id": 309,
+      "slug": "all-packs-rohi",
+      "name": "Rohi Pack",
+      "description": "An artifact of true skill.",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-rohi.png",
+      "grouping": "Beatmap Packs",
+      "mode": null,
+      "packs": [
+        {
+          "code": "F2",
+          "mode": 0,
+          "sets": [
+            58737,
+            76396,
+            93555,
+            95148,
+            1177073,
+            1177744,
+            1231655
+          ]
+        }
+      ]
+    },
+    {
+      "id": 310,
+      "slug": "all-packs-drum_and_bass",
+      "name": "Drum & Bass Pack",
+      "description": "727? More like 174, baby!",
+      "icon": "https://assets.ppy.sh/medals/web/all-packs-drum_and_bass.png",
+      "grouping": "Beatmap Packs",
+      "mode": null,
+      "packs": [
+        {
+          "code": "T113",
+          "mode": 0,
+          "sets": [
+            300330,
+            527082,
+            533298,
+            725387,
+            821050,
+            850972,
+            1129229,
+            1221214,
+            1221743,
+            1272355,
+            1314891,
+            1496811,
+            1568040,
+            1572918
+          ]
+        }
+      ]
+    },
+    {
+      "id": 335,
+      "slug": "catch-packs-ghostlove",
+      "name": "in love with a ghost",
+      "description": "A quasi-Valentine's story about coffee, cuteness, lonely mornings and laughs.",
+      "icon": "https://assets.ppy.sh/medals/web/catch-packs-ghostlove.png",
+      "grouping": "Beatmap Packs",
+      "mode": 2,
+      "packs": [
+        {
+          "code": "F3",
+          "mode": 0,
+          "sets": [
+            1744475,
+            1747838,
+            1747889,
+            1748257,
+            1750191,
+            1757755,
+            1768697,
+            1772648,
+            1772651,
+            1776379
+          ]
+        }
+      ]
+    },
+    {
+      "id": 360,
+      "slug": "taiko-packs-chroma",
+      "name": "Chroma Pack",
+      "description": "@_@",
+      "icon": "https://assets.ppy.sh/medals/web/taiko-packs-chroma.png",
+      "grouping": "Beatmap Packs",
+      "mode": 1,
+      "packs": [
+        {
+          "code": "A101",
+          "mode": 1,
+          "sets": [
+            1048153,
+            1630622,
+            1631743,
+            1632265,
+            1632360,
+            1656103,
+            1745081,
+            1817514
+          ]
+        }
+      ]
+    },
+    {
+      "id": 361,
+      "slug": "catch-packs-mili",
+      "name": "Mili Pack",
+      "description": "With so much sacrifice, I don't even bother to survive.",
+      "icon": "https://assets.ppy.sh/medals/web/catch-packs-mili.png",
+      "grouping": "Beatmap Packs",
+      "mode": 2,
+      "packs": [
+        {
+          "code": "A102",
+          "mode": 2,
+          "sets": [
+            1716502,
+            1924231,
+            1924322,
+            1943617,
+            1971788,
+            1992659,
+            2010903
+          ]
+        }
+      ]
+    },
+    {
+      "id": 362,
+      "slug": "mania-packs-4k-globe",
+      "name": "4K Globetrotter",
+      "description": "Around the world, a-round the world.",
+      "icon": "https://assets.ppy.sh/medals/web/mania-packs-4k-globe.png",
+      "grouping": "Beatmap Packs",
+      "mode": 3,
+      "packs": [
+        {
+          "code": "T134",
+          "mode": 3,
+          "sets": [
+            1538859,
+            1606431,
+            1708332,
+            1787141,
+            1895713,
+            2032982,
+            2081438,
+            2134266
+          ]
+        }
+      ]
+    },
+    {
+      "id": 363,
+      "slug": "mania-packs-7k-world-cup",
+      "name": "7K World Cup Anthology",
+      "description": "A spread worthy of a world stage.",
+      "icon": "https://assets.ppy.sh/medals/web/mania-packs-7k-world-cup.png",
+      "grouping": "Beatmap Packs",
+      "mode": 3,
+      "packs": [
+        {
+          "code": "T135",
+          "mode": 3,
+          "sets": [
+            2102464,
+            2130665,
+            2134119,
+            2146184,
+            2163279,
+            2203489,
+            2318030,
+            2338039
+          ]
+        }
+      ]
+    },
+    {
+      "id": 311,
+      "slug": "loved-seasonal-2021-winter",
+      "name": "Project Loved: Winter 2021",
+      "description": "You're very welcome for the music.",
+      "icon": "https://assets.ppy.sh/medals/web/loved-seasonal-2021-winter.png",
+      "grouping": "Beatmap Packs",
+      "mode": null,
+      "packs": [
+        {
+          "code": "L1",
+          "mode": 0,
+          "sets": [
+            42637,
+            125511,
+            283595,
+            686649,
+            724859,
+            1219078,
+            1417973,
+            1439700,
+            1503327
+          ]
+        },
+        {
+          "code": "L2",
+          "mode": 1,
+          "sets": [
+            701907,
+            835717,
+            995928,
+            1039654,
+            1066293,
+            1074374,
+            1158443
+          ]
+        },
+        {
+          "code": "L3",
+          "mode": 2,
+          "sets": [
+            283595,
+            734838,
+            1006480,
+            1175068,
+            1493162
+          ]
+        },
+        {
+          "code": "L4",
+          "mode": 3,
+          "sets": [
+            314435,
+            427272,
+            557366,
+            615707,
+            727196,
+            855239,
+            868433,
+            973750,
+            1157124,
+            1157663
+          ]
+        }
+      ]
+    },
+    {
+      "id": 312,
+      "slug": "loved-seasonal-2022-spring",
+      "name": "Project Loved: Spring 2022",
+      "description": "You promised that foolish heroes would be good for me...",
+      "icon": "https://assets.ppy.sh/medals/web/loved-seasonal-2022-spring.png",
+      "grouping": "Beatmap Packs",
+      "mode": null,
+      "packs": [
+        {
+          "code": "L5",
+          "mode": 0,
+          "sets": [
+            74115,
+            539007,
+            825417,
+            952233,
+            1042704,
+            1256867,
+            1392496,
+            1738985
+          ]
+        },
+        {
+          "code": "L6",
+          "mode": 1,
+          "sets": [
+            529279,
+            777877,
+            1315188,
+            1351301,
+            1383882,
+            1600485,
+            1610503
+          ]
+        },
+        {
+          "code": "L7",
+          "mode": 2,
+          "sets": [
+            527069,
+            754402,
+            945848,
+            1107782,
+            1493146
+          ]
+        },
+        {
+          "code": "L8",
+          "mode": 3,
+          "sets": [
+            116413,
+            454942,
+            516224,
+            683086,
+            711991,
+            962448,
+            1035686,
+            1184745,
+            1347388,
+            1381649,
+            1533448
+          ]
+        }
+      ]
+    },
+    {
+      "id": 313,
+      "slug": "loved-seasonal-2022-summer",
+      "name": "Project Loved: Summer 2022",
+      "description": "Alright, fine. You don't sound like dragonforce.",
+      "icon": "https://assets.ppy.sh/medals/web/loved-seasonal-2022-summer.png",
+      "grouping": "Beatmap Packs",
+      "mode": null,
+      "packs": [
+        {
+          "code": "L9",
+          "mode": 0,
+          "sets": [
+            796307,
+            845333,
+            957390,
+            1062653,
+            1173967,
+            1197740,
+            1240394,
+            1502535
+          ]
+        },
+        {
+          "code": "L10",
+          "mode": 1,
+          "sets": [
+            68333,
+            699727,
+            1189259,
+            1245950,
+            1273664,
+            1440395,
+            1586184
+          ]
+        },
+        {
+          "code": "L11",
+          "mode": 2,
+          "sets": [
+            394927,
+            662173,
+            733396,
+            819927,
+            1490540
+          ]
+        },
+        {
+          "code": "L12",
+          "mode": 3,
+          "sets": [
+            514681,
+            740558,
+            856084,
+            867748,
+            925550,
+            1120795,
+            1158628,
+            1332351,
+            1346430,
+            1388481,
+            1817883
+          ]
+        }
+      ]
+    },
+    {
+      "id": 314,
+      "slug": "loved-seasonal-2022-autumn",
+      "name": "Project Loved: Autumn 2022",
+      "description": "There's a god-ish bee in my damned salad.",
+      "icon": "https://assets.ppy.sh/medals/web/loved-seasonal-2022-autumn.png",
+      "grouping": "Beatmap Packs",
+      "mode": null,
+      "packs": [
+        {
+          "code": "L13",
+          "mode": 0,
+          "sets": [
+            33888,
+            607089,
+            669191,
+            775541,
+            986116,
+            1036855,
+            1471137,
+            1670363,
+            1746664
+          ]
+        },
+        {
+          "code": "L14",
+          "mode": 1,
+          "sets": [
+            450599,
+            848100,
+            878810,
+            1587090,
+            1588958,
+            1749123
+          ]
+        },
+        {
+          "code": "L15",
+          "mode": 2,
+          "sets": [
+            184710,
+            555143,
+            973421,
+            1010992,
+            1546722
+          ]
+        },
+        {
+          "code": "L16",
+          "mode": 3,
+          "sets": [
+            585451,
+            623741,
+            671592,
+            771447,
+            945295,
+            1098932,
+            1114344,
+            1190299,
+            1203619,
+            1558484
+          ]
+        }
+      ]
+    },
+    {
+      "id": 315,
+      "slug": "loved-seasonal-2022-winter",
+      "name": "Project Loved: Winter 2022",
+      "description": "Chasing nightmares in square, alien and propane forms.",
+      "icon": "https://assets.ppy.sh/medals/web/loved-seasonal-2022-winter.png",
+      "grouping": "Beatmap Packs",
+      "mode": null,
+      "packs": [
+        {
+          "code": "L17",
+          "mode": 0,
+          "sets": [
+            16831,
+            112651,
+            448197,
+            671722,
+            755844,
+            1192060,
+            1238827,
+            1306568
+          ]
+        },
+        {
+          "code": "L18",
+          "mode": 1,
+          "sets": [
+            801653,
+            821722,
+            844655,
+            916319,
+            1286476,
+            1587095,
+            1723105
+          ]
+        },
+        {
+          "code": "L19",
+          "mode": 2,
+          "sets": [
+            188879,
+            802243,
+            979140,
+            1063708,
+            1540329
+          ]
+        },
+        {
+          "code": "L20",
+          "mode": 3,
+          "sets": [
+            947426,
+            963806,
+            1160847,
+            1182680,
+            1271718,
+            1335647,
+            1347618,
+            1419080,
+            1687220,
+            1838778,
+            1916150
+          ]
+        }
+      ]
+    },
+    {
+      "id": 316,
+      "slug": "loved-seasonal-2023-spring",
+      "name": "Project Loved: Spring 2023",
+      "description": "Phase one: turn all humans and their fickle souls into orange cordial.",
+      "icon": "https://assets.ppy.sh/medals/web/loved-seasonal-2023-spring.png",
+      "grouping": "Beatmap Packs",
+      "mode": null,
+      "packs": [
+        {
+          "code": "L21",
+          "mode": 0,
+          "sets": [
+            5918,
+            526397,
+            643448,
+            666342,
+            768281,
+            989582,
+            1051092,
+            1219178,
+            1341303,
+            1749133
+          ]
+        },
+        {
+          "code": "L22",
+          "mode": 1,
+          "sets": [
+            721297,
+            878749,
+            1061089,
+            1594935,
+            1608096,
+            1848894
+          ]
+        },
+        {
+          "code": "L23",
+          "mode": 2,
+          "sets": [
+            395861,
+            415726,
+            592397,
+            1015686,
+            1530841
+          ]
+        },
+        {
+          "code": "L24",
+          "mode": 3,
+          "sets": [
+            413901,
+            607365,
+            861281,
+            1139542,
+            1239671,
+            1370687,
+            1403266,
+            1412428,
+            1463567,
+            1928983
+          ]
+        }
+      ]
+    },
+    {
+      "id": 325,
+      "slug": "loved-seasonal-2023-summer",
+      "name": "Project Loved: Summer 2023",
+      "description": "Keep those psychopathic bugs away from my flowers!",
+      "icon": "https://assets.ppy.sh/medals/web/loved-seasonal-2023-summer.png",
+      "grouping": "Beatmap Packs",
+      "mode": null,
+      "packs": [
+        {
+          "code": "L25",
+          "mode": 0,
+          "sets": [
+            21863,
+            140945,
+            197212,
+            326461,
+            499869,
+            1263883,
+            1390700,
+            1550895,
+            1622665,
+            1813876
+          ]
+        },
+        {
+          "code": "L26",
+          "mode": 1,
+          "sets": [
+            858060,
+            990672,
+            1402196,
+            1550719,
+            1644188,
+            1780890
+          ]
+        },
+        {
+          "code": "L27",
+          "mode": 2,
+          "sets": [
+            113705,
+            288571,
+            777127,
+            1153119,
+            1173438,
+            1196484,
+            1315359,
+            1789455,
+            2000395
+          ]
+        },
+        {
+          "code": "L28",
+          "mode": 3,
+          "sets": [
+            239964,
+            813270,
+            836808,
+            863309,
+            1083786,
+            1245864,
+            1380255,
+            1450701,
+            1596941
+          ]
+        }
+      ]
+    },
+    {
+      "id": 350,
+      "slug": "loved-seasonal-2024",
+      "name": "Project Loved: Best of 2024",
+      "description": "In the freezing midwinter, I can still barely hear your voice...",
+      "icon": "https://assets.ppy.sh/medals/web/loved-seasonal-2024.png",
+      "grouping": "Beatmap Packs",
+      "mode": null,
+      "packs": [
+        {
+          "code": "L32",
+          "mode": 0,
+          "sets": [
+            67243,
+            460515,
+            659614,
+            968222,
+            1231048,
+            1245259,
+            1495814,
+            1498309,
+            1627456,
+            1936770,
+            2053038,
+            2091742
+          ]
+        },
+        {
+          "code": "L31",
+          "mode": 1,
+          "sets": [
+            1107880,
+            1137439,
+            1173057,
+            1201925,
+            1318035,
+            1521630,
+            1529875,
+            1681892,
+            1955325,
+            1955326,
+            1980743,
+            2036532
+          ]
+        },
+        {
+          "code": "L30",
+          "mode": 2,
+          "sets": [
+            667827,
+            970344,
+            1365773,
+            1443872,
+            1794162,
+            1794200,
+            1870950,
+            1938191,
+            2004108,
+            2011527,
+            2011573,
+            2091345
+          ]
+        },
+        {
+          "code": "L29",
+          "mode": 3,
+          "sets": [
+            552855,
+            980182,
+            1005234,
+            1051631,
+            1349241,
+            1592995,
+            1715584,
+            1897904,
+            1900403,
+            1926113,
+            2004631,
+            2085716
+          ]
+        }
+      ]
+    },
+    {
+      "id": 359,
+      "slug": "loved-seasonal-2025",
+      "name": "Project Loved: Best of 2025",
+      "description": "Isn't it about time for a good morning?",
+      "icon": "https://assets.ppy.sh/medals/web/loved-seasonal-2025.png",
+      "grouping": "Beatmap Packs",
+      "mode": null,
+      "packs": [
+        {
+          "code": "L36",
+          "mode": 0,
+          "sets": [
+            137320,
+            184686,
+            442034,
+            1054070,
+            1080259,
+            1257407,
+            1426930,
+            1440688,
+            1660405,
+            1880627,
+            2091790,
+            2226198
+          ]
+        },
+        {
+          "code": "L35",
+          "mode": 1,
+          "sets": [
+            815190,
+            911589,
+            929332,
+            1321343,
+            1380482,
+            1450193,
+            1720005,
+            1832070,
+            1847343,
+            1981370,
+            2192583,
+            2207301
+          ]
+        },
+        {
+          "code": "L34",
+          "mode": 2,
+          "sets": [
+            34729,
+            407530,
+            572752,
+            627517,
+            806903,
+            951270,
+            1419344,
+            1622010,
+            1660702,
+            2077292,
+            2107470,
+            2198796
+          ]
+        },
+        {
+          "code": "L33",
+          "mode": 3,
+          "sets": [
+            1187083,
+            1266971,
+            1304568,
+            1438983,
+            1666553,
+            1709535,
+            1788538,
+            1846256,
+            1941136,
+            2048067,
+            2161360,
+            2375142
+          ]
+        }
+      ]
+    },
+    {
+      "id": 162,
+      "slug": "spotlight-2017-01",
+      "name": "January/February 2017 Spotlight",
+      "description": "Two for the price of one.",
+      "icon": "https://assets.ppy.sh/medals/web/spotlight-2017-01.png",
+      "grouping": "Beatmap Spotlights",
+      "mode": null,
+      "packs": [
+        {
+          "code": "1186",
+          "mode": 0,
+          "sets": [
+            192896,
+            401085,
+            432215,
+            486535,
+            496930,
+            499488,
+            509341,
+            527661,
+            532827,
+            534280,
+            565219
+          ]
+        },
+        {
+          "code": "1187",
+          "mode": 1,
+          "sets": [
+            319845,
+            425994,
+            474003,
+            507007,
+            526265,
+            532100,
+            538110,
+            539245,
+            540913,
+            553741
+          ]
+        },
+        {
+          "code": "1188",
+          "mode": 2,
+          "sets": [
+            150054,
+            308633,
+            382400,
+            460422,
+            485700,
+            499488,
+            506237,
+            516494,
+            526626,
+            536049
+          ]
+        },
+        {
+          "code": "1189",
+          "mode": 3,
+          "sets": [
+            236697,
+            430938,
+            432015,
+            468353,
+            474288,
+            490717,
+            505048,
+            518266,
+            524596,
+            531090,
+            535272
+          ]
+        }
+      ]
+    },
+    {
+      "id": 163,
+      "slug": "spotlight-2017-03",
+      "name": "March 2017 Spotlight",
+      "description": "March ever onwards.",
+      "icon": "https://assets.ppy.sh/medals/web/spotlight-2017-03.png",
+      "grouping": "Beatmap Spotlights",
+      "mode": null,
+      "packs": [
+        {
+          "code": "1201",
+          "mode": 0,
+          "sets": [
+            162800,
+            325432,
+            352083,
+            408558,
+            551831,
+            561131,
+            572897
+          ]
+        },
+        {
+          "code": "1202",
+          "mode": 1,
+          "sets": [
+            246705,
+            381103,
+            420395,
+            491791,
+            559371
+          ]
+        },
+        {
+          "code": "1203",
+          "mode": 2,
+          "sets": [
+            349949,
+            516118,
+            544468
+          ]
+        },
+        {
+          "code": "1204",
+          "mode": 3,
+          "sets": [
+            407237,
+            494819,
+            529155,
+            539611,
+            571189
+          ]
+        }
+      ]
+    },
+    {
+      "id": 164,
+      "slug": "spotlight-2017-04",
+      "name": "April 2017 Spotlight",
+      "description": "Pitch.. WHAT?",
+      "icon": "https://assets.ppy.sh/medals/web/spotlight-2017-04.png",
+      "grouping": "Beatmap Spotlights",
+      "mode": null,
+      "packs": [
+        {
+          "code": "1219",
+          "mode": 0,
+          "sets": [
+            479108,
+            559928,
+            561693,
+            574929,
+            593883
+          ]
+        },
+        {
+          "code": "1220",
+          "mode": 1,
+          "sets": [
+            458597,
+            527082,
+            551271,
+            556731
+          ]
+        },
+        {
+          "code": "1221",
+          "mode": 2,
+          "sets": [
+            476944,
+            512281
+          ]
+        },
+        {
+          "code": "1222",
+          "mode": 3,
+          "sets": [
+            540175
+          ]
+        }
+      ]
+    },
+    {
+      "id": 165,
+      "slug": "spotlight-2017-05",
+      "name": "May 2017 Spotlight",
+      "description": "May your accuracy forever be swift and true.",
+      "icon": "https://assets.ppy.sh/medals/web/spotlight-2017-05.png",
+      "grouping": "Beatmap Spotlights",
+      "mode": null,
+      "packs": [
+        {
+          "code": "1228",
+          "mode": 0,
+          "sets": [
+            437097,
+            504315,
+            554084,
+            565432,
+            567325,
+            578332,
+            585681
+          ]
+        },
+        {
+          "code": "1229",
+          "mode": 1,
+          "sets": [
+            316779,
+            373254,
+            427864,
+            559260,
+            568544,
+            603069
+          ]
+        },
+        {
+          "code": "1230",
+          "mode": 2,
+          "sets": [
+            429184,
+            536749,
+            594326
+          ]
+        },
+        {
+          "code": "1232",
+          "mode": 3,
+          "sets": [
+            407153,
+            456289,
+            555076,
+            565779,
+            588066
+          ]
+        }
+      ]
+    },
+    {
+      "id": 166,
+      "slug": "spotlight-2017-06",
+      "name": "June 2017 Spotlight",
+      "description": "Innocence destroyed.",
+      "icon": "https://assets.ppy.sh/medals/web/spotlight-2017-06.png",
+      "grouping": "Beatmap Spotlights",
+      "mode": null,
+      "packs": [
+        {
+          "code": "1244",
+          "mode": 0,
+          "sets": [
+            458983,
+            554297,
+            557231,
+            580215,
+            596079
+          ]
+        },
+        {
+          "code": "1245",
+          "mode": 1,
+          "sets": [
+            536955,
+            547301,
+            615774,
+            619832
+          ]
+        },
+        {
+          "code": "1246",
+          "mode": 2,
+          "sets": [
+            275991,
+            458983,
+            514144,
+            536001
+          ]
+        },
+        {
+          "code": "1247",
+          "mode": 3,
+          "sets": [
+            529574,
+            569903,
+            575053
+          ]
+        }
+      ]
+    },
+    {
+      "id": 167,
+      "slug": "spotlight-2017-07",
+      "name": "July 2017 Spotlight",
+      "description": "Where it all begins.",
+      "icon": "https://assets.ppy.sh/medals/web/spotlight-2017-07.png",
+      "grouping": "Beatmap Spotlights",
+      "mode": null,
+      "packs": [
+        {
+          "code": "1253",
+          "mode": 0,
+          "sets": [
+            516995,
+            554892,
+            559843,
+            564354,
+            603694
+          ]
+        },
+        {
+          "code": "1254",
+          "mode": 1,
+          "sets": [
+            500752,
+            567504,
+            606364,
+            609391,
+            625493,
+            627934
+          ]
+        },
+        {
+          "code": "1255",
+          "mode": 2,
+          "sets": [
+            380329,
+            559525,
+            602506
+          ]
+        },
+        {
+          "code": "1256",
+          "mode": 3,
+          "sets": [
+            207525,
+            426638,
+            459950
+          ]
+        }
+      ]
+    },
+    {
+      "id": 169,
+      "slug": "spotlight-2017-08",
+      "name": "August 2017 Spotlight",
+      "description": "Ah, yes. Something just like this.",
+      "icon": "https://assets.ppy.sh/medals/web/spotlight-2017-08.png",
+      "grouping": "Beatmap Spotlights",
+      "mode": null,
+      "packs": [
+        {
+          "code": "1264",
+          "mode": 0,
+          "sets": [
+            361306,
+            501677,
+            518426,
+            534800,
+            611301
+          ]
+        },
+        {
+          "code": "1265",
+          "mode": 1,
+          "sets": [
+            605096,
+            606833,
+            609906,
+            615067,
+            630650,
+            643269,
+            643803
+          ]
+        },
+        {
+          "code": "1267",
+          "mode": 2,
+          "sets": [
+            392304,
+            519023,
+            569985,
+            648071
+          ]
+        },
+        {
+          "code": "1268",
+          "mode": 3,
+          "sets": [
+            300685,
+            453386,
+            613792
+          ]
+        }
+      ]
+    },
+    {
+      "id": 180,
+      "slug": "spotlight-2017-09",
+      "name": "September 2017 Spotlight",
+      "description": "New beginnings, time travelers, and airborne robots. Oh my!",
+      "icon": "https://assets.ppy.sh/medals/web/spotlight-2017-09.png",
+      "grouping": "Beatmap Spotlights",
+      "mode": null,
+      "packs": [
+        {
+          "code": "1280",
+          "mode": 0,
+          "sets": [
+            380143,
+            419600,
+            605745,
+            646603,
+            653835
+          ]
+        },
+        {
+          "code": "1281",
+          "mode": 1,
+          "sets": [
+            400761,
+            511420,
+            534568,
+            622136,
+            642762
+          ]
+        },
+        {
+          "code": "1282",
+          "mode": 2,
+          "sets": [
+            415827,
+            552854
+          ]
+        },
+        {
+          "code": "1283",
+          "mode": 3,
+          "sets": [
+            473736,
+            591786
+          ]
+        }
+      ]
+    },
+    {
+      "id": 181,
+      "slug": "spotlight-2017-10",
+      "name": "October 2017 Spotlight",
+      "description": "First, one must distract a punk rock girl. Then, they must put on the radio.",
+      "icon": "https://assets.ppy.sh/medals/web/spotlight-2017-10.png",
+      "grouping": "Beatmap Spotlights",
+      "mode": null,
+      "packs": [
+        {
+          "code": "1292",
+          "mode": 0,
+          "sets": [
+            326608,
+            577394,
+            622780,
+            666566
+          ]
+        },
+        {
+          "code": "1293",
+          "mode": 1,
+          "sets": [
+            458476,
+            556098,
+            641315,
+            665911,
+            672802
+          ]
+        },
+        {
+          "code": "1294",
+          "mode": 2,
+          "sets": [
+            522132,
+            609679,
+            665562
+          ]
+        },
+        {
+          "code": "1295",
+          "mode": 3,
+          "sets": [
+            512408,
+            579781,
+            643857
+          ]
+        }
+      ]
+    },
+    {
+      "id": 182,
+      "slug": "spotlight-2017-11",
+      "name": "November 2017 Spotlight",
+      "description": "The end of an era, and the start of something new!",
+      "icon": "https://assets.ppy.sh/medals/web/spotlight-2017-11.png",
+      "grouping": "Beatmap Spotlights",
+      "mode": null,
+      "packs": [
+        {
+          "code": "1302",
+          "mode": 0,
+          "sets": [
+            471440,
+            489039,
+            617188,
+            621584,
+            628765
+          ]
+        },
+        {
+          "code": "1303",
+          "mode": 1,
+          "sets": [
+            611095,
+            646548,
+            691352
+          ]
+        },
+        {
+          "code": "1304",
+          "mode": 2,
+          "sets": [
+            472434,
+            541101,
+            629384
+          ]
+        },
+        {
+          "code": "1305",
+          "mode": 3,
+          "sets": [
+            555681,
+            580273
+          ]
+        }
+      ]
+    },
+    {
+      "id": 183,
+      "slug": "spotlight-2017-12",
+      "name": "December 2017 Spotlight",
+      "description": "Impulse to end the year!",
+      "icon": "https://assets.ppy.sh/medals/web/spotlight-2017-12.png",
+      "grouping": "Beatmap Spotlights",
+      "mode": null,
+      "packs": [
+        {
+          "code": "1331",
+          "mode": 0,
+          "sets": [
+            543243,
+            545737,
+            616696,
+            648127,
+            667097,
+            684393,
+            688183,
+            705788
+          ]
+        },
+        {
+          "code": "1332",
+          "mode": 1,
+          "sets": [
+            627038,
+            692383,
+            693222
+          ]
+        },
+        {
+          "code": "1333",
+          "mode": 2,
+          "sets": [
+            574216,
+            596305,
+            629289,
+            692367
+          ]
+        },
+        {
+          "code": "1334",
+          "mode": 3,
+          "sets": [
+            409440,
+            632221,
+            644654,
+            683691
+          ]
+        }
+      ]
+    },
+    {
+      "id": 184,
+      "slug": "spotlight-2018-01",
+      "name": "January 2018 Spotlight",
+      "description": "Reality distorts.",
+      "icon": "https://assets.ppy.sh/medals/web/spotlight-2018-01.png",
+      "grouping": "Beatmap Spotlights",
+      "mode": null,
+      "packs": [
+        {
+          "code": "1354",
+          "mode": 0,
+          "sets": [
+            564329,
+            582089,
+            627671,
+            650738,
+            658008,
+            688877
+          ]
+        },
+        {
+          "code": "1355",
+          "mode": 1,
+          "sets": [
+            417377,
+            522366,
+            572690,
+            671986,
+            686782
+          ]
+        },
+        {
+          "code": "1356",
+          "mode": 2,
+          "sets": [
+            457332,
+            468281,
+            573479,
+            605710
+          ]
+        },
+        {
+          "code": "1357",
+          "mode": 3,
+          "sets": [
+            569392,
+            622946,
+            666119
+          ]
+        }
+      ]
+    },
+    {
+      "id": 186,
+      "slug": "spotlight-2018-02",
+      "name": "February 2018 Spotlight",
+      "description": "Let's jump for dreams of future candy!",
+      "icon": "https://assets.ppy.sh/medals/web/spotlight-2018-02.png",
+      "grouping": "Beatmap Spotlights",
+      "mode": null,
+      "packs": [
+        {
+          "code": "1379",
+          "mode": 0,
+          "sets": [
+            546820,
+            587541,
+            604273,
+            660630,
+            706545
+          ]
+        },
+        {
+          "code": "1380",
+          "mode": 1,
+          "sets": [
+            351126,
+            567140,
+            679686,
+            688928,
+            715185,
+            723229
+          ]
+        },
+        {
+          "code": "1381",
+          "mode": 2,
+          "sets": [
+            452107,
+            597325,
+            633255,
+            695431
+          ]
+        },
+        {
+          "code": "1382",
+          "mode": 3,
+          "sets": [
+            416020,
+            619531
+          ]
+        }
+      ]
+    },
+    {
+      "id": 187,
+      "slug": "spotlight-2018-03",
+      "name": "March 2018 Spotlight",
+      "description": "Transport me to Nirvana on the backs of angels!",
+      "icon": "https://assets.ppy.sh/medals/web/spotlight-2018-03.png",
+      "grouping": "Beatmap Spotlights",
+      "mode": null,
+      "packs": [
+        {
+          "code": "1405",
+          "mode": 0,
+          "sets": [
+            127772,
+            508947,
+            692433,
+            696222,
+            707720,
+            716193
+          ]
+        },
+        {
+          "code": "1407",
+          "mode": 1,
+          "sets": [
+            358799,
+            680739,
+            717359,
+            742538
+          ]
+        },
+        {
+          "code": "1408",
+          "mode": 2,
+          "sets": [
+            485733,
+            694025
+          ]
+        }
+      ]
+    },
+    {
+      "id": 188,
+      "slug": "spotlight-2018-04",
+      "name": "April 2018 Spotlight",
+      "description": "A lesson from a DJ: drop kick captivatingly.",
+      "icon": "https://assets.ppy.sh/medals/web/spotlight-2018-04.png",
+      "grouping": "Beatmap Spotlights",
+      "mode": null,
+      "packs": [
+        {
+          "code": "1430",
+          "mode": 0,
+          "sets": [
+            572809,
+            602367,
+            714329,
+            730808,
+            744587
+          ]
+        },
+        {
+          "code": "1431",
+          "mode": 1,
+          "sets": [
+            713086,
+            714685,
+            721551,
+            729113,
+            734616
+          ]
+        },
+        {
+          "code": "1432",
+          "mode": 2,
+          "sets": [
+            572809,
+            581787,
+            610994,
+            685428
+          ]
+        },
+        {
+          "code": "1433",
+          "mode": 3,
+          "sets": [
+            661022,
+            663098,
+            704987,
+            725078
+          ]
+        }
+      ]
+    },
+    {
+      "id": 205,
+      "slug": "spotlight-2018-summer",
+      "name": "Summer 2018 Beatmap Spotlights",
+      "description": "The hottest beatmaps from Summer 2018!",
+      "icon": "https://assets.ppy.sh/medals/web/spotlight-2018-summer.png",
+      "grouping": "Beatmap Spotlights",
+      "mode": null,
+      "packs": [
+        {
+          "code": "1508",
+          "mode": 0,
+          "sets": [
+            585154,
+            671268,
+            745020,
+            767446,
+            776247,
+            777322,
+            782784,
+            785774,
+            790979,
+            793027,
+            793438,
+            800070,
+            813036
+          ]
+        },
+        {
+          "code": "1509",
+          "mode": 1,
+          "sets": [
+            345990,
+            438839,
+            445365,
+            646093,
+            666764,
+            708312,
+            712825,
+            733461,
+            736594,
+            738600,
+            739116,
+            739136,
+            767708,
+            792231
+          ]
+        },
+        {
+          "code": "1510",
+          "mode": 2,
+          "sets": [
+            501962,
+            520301,
+            596327,
+            639409,
+            729321,
+            762958
+          ]
+        },
+        {
+          "code": "1511",
+          "mode": 3,
+          "sets": [
+            540432,
+            624059,
+            650415,
+            678723,
+            701369,
+            702559,
+            765056,
+            776845,
+            788120,
+            788366,
+            791316
+          ]
+        }
+      ]
+    },
+    {
+      "id": 207,
+      "slug": "spotlight-2018-autumn",
+      "name": "Fall 2018 Beatmap Spotlights",
+      "description": "The most fabulous beatmaps from Fall 2018!",
+      "icon": "https://assets.ppy.sh/medals/web/spotlight-2018-autumn.png",
+      "grouping": "Beatmap Spotlights",
+      "mode": null,
+      "packs": [
+        {
+          "code": "1548",
+          "mode": 0,
+          "sets": [
+            397764,
+            580596,
+            670449,
+            679935,
+            759524,
+            761140,
+            765801,
+            777597,
+            800638,
+            816542,
+            817505,
+            832836,
+            838383,
+            839256,
+            841634,
+            847126,
+            862156,
+            876259
+          ]
+        },
+        {
+          "code": "1549",
+          "mode": 1,
+          "sets": [
+            587426,
+            732190,
+            762660,
+            765430,
+            776165,
+            779916,
+            821745,
+            832971,
+            835011
+          ]
+        },
+        {
+          "code": "1550",
+          "mode": 2,
+          "sets": [
+            539769,
+            576786,
+            699439,
+            715066,
+            797236,
+            812855,
+            840189,
+            842871
+          ]
+        },
+        {
+          "code": "1551",
+          "mode": 3,
+          "sets": [
+            696380,
+            779906,
+            800663,
+            810911,
+            819153
+          ]
+        }
+      ]
+    },
+    {
+      "id": 209,
+      "slug": "spotlight-2019-winter",
+      "name": "Winter 2019 Beatmap Spotlights",
+      "description": "The chillest beatmaps from Winter 2019!",
+      "icon": "https://assets.ppy.sh/medals/web/spotlight-2019-winter.png",
+      "grouping": "Beatmap Spotlights",
+      "mode": null,
+      "packs": [
+        {
+          "code": "1623",
+          "mode": 0,
+          "sets": [
+            317439,
+            703956,
+            740351,
+            753501,
+            764481,
+            766441,
+            775846,
+            842312,
+            858075,
+            861466,
+            873829,
+            879051,
+            883505,
+            888513,
+            902948,
+            907848,
+            908451,
+            912844,
+            916059
+          ]
+        },
+        {
+          "code": "1624",
+          "mode": 1,
+          "sets": [
+            432303,
+            618352,
+            751401,
+            754062,
+            823347,
+            846799,
+            847253,
+            853163,
+            861177,
+            871329
+          ]
+        },
+        {
+          "code": "1625",
+          "mode": 2,
+          "sets": [
+            717720,
+            734296,
+            810279,
+            815390
+          ]
+        },
+        {
+          "code": "1626",
+          "mode": 3,
+          "sets": [
+            812008,
+            812418,
+            823631,
+            843723,
+            854717,
+            861400,
+            878429,
+            881771
+          ]
+        }
+      ]
+    },
+    {
+      "id": 210,
+      "slug": "spotlight-2019-spring",
+      "name": "Spring 2019 Beatmap Spotlights",
+      "description": "A bloomin' good time from Spring 2019!",
+      "icon": "https://assets.ppy.sh/medals/web/spotlight-2019-spring.png",
+      "grouping": "Beatmap Spotlights",
+      "mode": null,
+      "packs": [
+        {
+          "code": "1670",
+          "mode": 0,
+          "sets": [
+            731108,
+            899381,
+            910454,
+            925329,
+            927682,
+            948199
+          ]
+        },
+        {
+          "code": "1671",
+          "mode": 1,
+          "sets": [
+            578489,
+            588177,
+            609609,
+            768440,
+            852429,
+            894891,
+            897948,
+            907150,
+            938075,
+            942334,
+            950459,
+            951899
+          ]
+        },
+        {
+          "code": "1672",
+          "mode": 2,
+          "sets": [
+            706939,
+            841569,
+            874437,
+            887380
+          ]
+        },
+        {
+          "code": "1673",
+          "mode": 3,
+          "sets": [
+            454793,
+            545484,
+            649306,
+            808867,
+            829383,
+            882805,
+            945496
+          ]
+        }
+      ]
+    },
+    {
+      "id": 215,
+      "slug": "spotlight-2019-summer",
+      "name": "Summer 2019 Beatmap Spotlights",
+      "description": "Blaze a trail through the best of Summer 2019!",
+      "icon": "https://assets.ppy.sh/medals/web/spotlight-2019-summer.png",
+      "grouping": "Beatmap Spotlights",
+      "mode": null,
+      "packs": [
+        {
+          "code": "1722",
+          "mode": 0,
+          "sets": [
+            713506,
+            852544,
+            898881,
+            904067,
+            913536,
+            924551,
+            937736,
+            940111,
+            951890,
+            956802,
+            965524,
+            967719,
+            972932,
+            985066,
+            987998,
+            992322,
+            1004248,
+            1010927
+          ]
+        },
+        {
+          "code": "1723",
+          "mode": 1,
+          "sets": [
+            606771,
+            809965,
+            834254,
+            897127,
+            963997,
+            966235,
+            975435
+          ]
+        },
+        {
+          "code": "1724",
+          "mode": 2,
+          "sets": [
+            910194,
+            972887,
+            979438,
+            983342
+          ]
+        },
+        {
+          "code": "1725",
+          "mode": 3,
+          "sets": [
+            717251,
+            851107,
+            860089,
+            913114,
+            928491,
+            933455,
+            961186,
+            989858
+          ]
+        }
+      ]
+    },
+    {
+      "id": 228,
+      "slug": "spotlight-2019-autumn",
+      "name": "Autumn 2019 Beatmap Spotlights",
+      "description": "Fall straight into the best maps of Autumn 2019!",
+      "icon": "https://assets.ppy.sh/medals/web/spotlight-2019-autumn.png",
+      "grouping": "Beatmap Spotlights",
+      "mode": null,
+      "packs": [
+        {
+          "code": "1798",
+          "mode": 0,
+          "sets": [
+            607948,
+            819752,
+            914754,
+            922249,
+            935839,
+            940377,
+            1001507,
+            1006502,
+            1015203,
+            1020276,
+            1020878,
+            1054045
+          ]
+        },
+        {
+          "code": "1799",
+          "mode": 1,
+          "sets": [
+            978134,
+            984900,
+            999187,
+            999585,
+            1022545,
+            1026679
+          ]
+        },
+        {
+          "code": "1800",
+          "mode": 2,
+          "sets": [
+            649285,
+            930513,
+            946446,
+            981762,
+            994994,
+            1005623,
+            1009824,
+            1032859
+          ]
+        },
+        {
+          "code": "1801",
+          "mode": 3,
+          "sets": [
+            682615,
+            809495,
+            867026,
+            887787,
+            890013,
+            962550,
+            983953,
+            1023425
+          ]
+        }
+      ]
+    },
+    {
+      "id": 241,
+      "slug": "spotlight-2020-winter",
+      "name": "Winter 2020 Beatmap Spotlights",
+      "description": "The best of Winter 2020 in beatmap form!",
+      "icon": "https://assets.ppy.sh/medals/web/spotlight-2020-winter.png",
+      "grouping": "Beatmap Spotlights",
+      "mode": null,
+      "packs": [
+        {
+          "code": "1896",
+          "mode": 0,
+          "sets": [
+            576232,
+            874732,
+            998836,
+            999260,
+            1056144,
+            1067056,
+            1070444,
+            1086289
+          ]
+        },
+        {
+          "code": "1897",
+          "mode": 1,
+          "sets": [
+            1006568,
+            1013884,
+            1032172,
+            1056653
+          ]
+        },
+        {
+          "code": "1898",
+          "mode": 2,
+          "sets": [
+            738169,
+            1044462,
+            1061800,
+            1080025
+          ]
+        },
+        {
+          "code": "1899",
+          "mode": 3,
+          "sets": [
+            539179,
+            877895,
+            905599,
+            914341,
+            1069426
+          ]
+        }
+      ]
+    },
+    {
+      "id": 364,
+      "slug": "spotlight-2026-autumn",
+      "name": "Autumn 2026 Beatmap Spotlights",
+      "description": "Fall through the highlights of the Ranked section of 2026 so far!",
+      "icon": "https://assets.ppy.sh/medals/web/spotlight-2026-autumn.png",
+      "grouping": "Beatmap Spotlights",
+      "mode": null,
+      "packs": [
+        {
+          "code": "R346",
+          "mode": 0,
+          "sets": [
+            985878,
+            1665526,
+            2142931,
+            2424914,
+            2435345,
+            2467518,
+            2478473,
+            2492045,
+            2560052
+          ]
+        },
+        {
+          "code": "R345",
+          "mode": 1,
+          "sets": [
+            2099918,
+            2444948,
+            2465214,
+            2480749,
+            2517468,
+            2534384,
+            2537890,
+            2538002,
+            2557456,
+            2575040
+          ]
+        },
+        {
+          "code": "R344",
+          "mode": 2,
+          "sets": [
+            2195061,
+            2349066,
+            2354094,
+            2391836,
+            2488805,
+            2492266,
+            2528654,
+            2569989,
+            2596676
+          ]
+        },
+        {
+          "code": "R343",
+          "mode": 3,
+          "sets": [
+            2235466,
+            2253784,
+            2329176,
+            2419237,
+            2447781,
+            2458692,
+            2465370,
+            2473390,
+            2556183
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "slug": "all-secret-bunny",
+      "name": "Don't let the bunny distract you!",
+      "description": "The order was indeed, not a rabbit.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-bunny.png",
+      "grouping": "Hush-Hush",
+      "mode": 0,
+      "packs": []
+    },
+    {
+      "id": 15,
+      "slug": "all-secret-rank-s",
+      "name": "S-Ranker",
+      "description": "Accuracy is really underrated.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-rank-s.png",
+      "grouping": "Hush-Hush",
+      "mode": 0,
+      "packs": []
+    },
+    {
+      "id": 16,
+      "slug": "all-secret-improved",
+      "name": "Most Improved",
+      "description": "Now THAT is improvement.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-improved.png",
+      "grouping": "Hush-Hush",
+      "mode": 0,
+      "packs": []
+    },
+    {
+      "id": 17,
+      "slug": "all-secret-dancer",
+      "name": "Non-stop Dancer",
+      "description": "Can you still feel your feet after that?",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-dancer.png",
+      "grouping": "Hush-Hush",
+      "mode": 0,
+      "packs": []
+    },
+    {
+      "id": 38,
+      "slug": "all-secret-consolation_prize",
+      "name": "Consolation Prize",
+      "description": "Well, it could be worse.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-consolation_prize.png",
+      "grouping": "Hush-Hush",
+      "mode": 0,
+      "packs": []
+    },
+    {
+      "id": 39,
+      "slug": "all-secret-challenge_accepted",
+      "name": "Challenge Accepted",
+      "description": "Oh, you're ON.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-challenge_accepted.png",
+      "grouping": "Hush-Hush",
+      "mode": 0,
+      "packs": []
+    },
+    {
+      "id": 40,
+      "slug": "all-secret-stumbler",
+      "name": "Stumbler",
+      "description": "No regrets.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-stumbler.png",
+      "grouping": "Hush-Hush",
+      "mode": 0,
+      "packs": []
+    },
+    {
+      "id": 41,
+      "slug": "all-secret-jackpot",
+      "name": "Jackpot",
+      "description": "Lucky sevens is a mild understatement.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-jackpot.png",
+      "grouping": "Hush-Hush",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 42,
+      "slug": "all-secret-quick_draw",
+      "name": "Quick Draw",
+      "description": "It's high noon.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-quick_draw.png",
+      "grouping": "Hush-Hush",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 43,
+      "slug": "all-secret-obsessed",
+      "name": "Obsessed",
+      "description": "COMPLETION AT ALL COSTS.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-obsessed.png",
+      "grouping": "Hush-Hush",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 44,
+      "slug": "all-secret-nonstop",
+      "name": "Nonstop",
+      "description": "Breaks? What are those?",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-nonstop.png",
+      "grouping": "Hush-Hush",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 45,
+      "slug": "all-secret-jack",
+      "name": "Jack of All Trades",
+      "description": "Good at everything.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-jack.png",
+      "grouping": "Hush-Hush",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 54,
+      "slug": "mania-secret-meganekko",
+      "name": "Twin Perspectives",
+      "description": "You met Mani and Mari, our twin osu!mania mascots.",
+      "icon": "https://assets.ppy.sh/medals/web/mania-secret-meganekko.png",
+      "grouping": "Hush-Hush",
+      "mode": 3,
+      "packs": []
+    },
+    {
+      "id": 134,
+      "slug": "all-secret-tidi",
+      "name": "Time Dilation",
+      "description": "Longer is shorter when all is said and done.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-tidi.png",
+      "grouping": "Hush-Hush",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 136,
+      "slug": "osu-secret-afterimage",
+      "name": "Afterimage",
+      "description": "But a glimpse of its true self.",
+      "icon": "https://assets.ppy.sh/medals/web/osu-secret-afterimage.png",
+      "grouping": "Hush-Hush",
+      "mode": 0,
+      "packs": []
+    },
+    {
+      "id": 137,
+      "slug": "all-secret-tothecore",
+      "name": "To The Core",
+      "description": "In for a penny, in for a pound. Pounding bass, that is.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-tothecore.png",
+      "grouping": "Hush-Hush",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 138,
+      "slug": "all-secret-prepared",
+      "name": "Prepared",
+      "description": "Do it for real next time.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-prepared.png",
+      "grouping": "Hush-Hush",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 139,
+      "slug": "osu-secret-eclipse",
+      "name": "Eclipse",
+      "description": "Something new born from absence.",
+      "icon": "https://assets.ppy.sh/medals/web/osu-secret-eclipse.png",
+      "grouping": "Hush-Hush",
+      "mode": 0,
+      "packs": []
+    },
+    {
+      "id": 140,
+      "slug": "all-secret-reckless",
+      "name": "Reckless Abandon",
+      "description": "Throw it all to the wind.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-reckless.png",
+      "grouping": "Hush-Hush",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 141,
+      "slug": "osu-secret-tunnelvision",
+      "name": "Tunnel Vision",
+      "description": "But it was right there..",
+      "icon": "https://assets.ppy.sh/medals/web/osu-secret-tunnelvision.png",
+      "grouping": "Hush-Hush",
+      "mode": 0,
+      "packs": []
+    },
+    {
+      "id": 142,
+      "slug": "osu-secret-deception",
+      "name": "Behold No Deception",
+      "description": "That wasn't easy at all!",
+      "icon": "https://assets.ppy.sh/medals/web/osu-secret-deception.png",
+      "grouping": "Hush-Hush",
+      "mode": 0,
+      "packs": []
+    },
+    {
+      "id": 144,
+      "slug": "all-secret-lightsout",
+      "name": "Lights Out",
+      "description": "The party's just getting started.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-lightsout.png",
+      "grouping": "Hush-Hush",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 199,
+      "slug": "all-secret-aeon",
+      "name": "Aeon",
+      "description": "In the mire of thawing time, memory shall be your guide.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-aeon.png",
+      "grouping": "Hush-Hush",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 147,
+      "slug": "all-secret-uguushy",
+      "name": "Camera Shy",
+      "description": "Stop being cute.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-uguushy.png",
+      "grouping": "Hush-Hush",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 148,
+      "slug": "all-secret-nuked",
+      "name": "The Sum Of All Fears",
+      "description": "Unfortunate.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-nuked.png",
+      "grouping": "Hush-Hush",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 149,
+      "slug": "osu-secret-deka",
+      "name": "Dekasight",
+      "description": "So big, yet so hard to see.",
+      "icon": "https://assets.ppy.sh/medals/web/osu-secret-deka.png",
+      "grouping": "Hush-Hush",
+      "mode": 0,
+      "packs": []
+    },
+    {
+      "id": 150,
+      "slug": "all-secret-hourbeforethedawn",
+      "name": "Hour Before The Dawn",
+      "description": "Eleven skies of everlasting sunrise.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-hourbeforethedawn.png",
+      "grouping": "Hush-Hush",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 151,
+      "slug": "all-secret-slowandsteady",
+      "name": "Slow And Steady",
+      "description": "Win the race, or start again.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-slowandsteady.png",
+      "grouping": "Hush-Hush",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 152,
+      "slug": "all-secret-ntts",
+      "name": "No Time To Spare",
+      "description": "Places to be, things to do.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-ntts.png",
+      "grouping": "Hush-Hush",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 153,
+      "slug": "all-secret-sognare",
+      "name": "Sognare",
+      "description": "A dream in stop-motion, soon forever gone.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-sognare.png",
+      "grouping": "Hush-Hush",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 154,
+      "slug": "all-secret-realtor",
+      "name": "Realtor Extraordinaire",
+      "description": "An acre-wide stride.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-realtor.png",
+      "grouping": "Hush-Hush",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 223,
+      "slug": "all-secret-kaleidoscope",
+      "name": "Kaleidoscope",
+      "description": "So many pretty colours. Most of them red.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-kaleidoscope.png",
+      "grouping": "Hush-Hush",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 157,
+      "slug": "osu-secret-meticulous",
+      "name": "Meticulous",
+      "description": "The circle goes here, and then here, and then here..",
+      "icon": "https://assets.ppy.sh/medals/web/osu-secret-meticulous.png",
+      "grouping": "Hush-Hush",
+      "mode": 0,
+      "packs": []
+    },
+    {
+      "id": 158,
+      "slug": "osu-secret-infinitesimal",
+      "name": "Infinitesimal",
+      "description": "Big word for something so very, very small.",
+      "icon": "https://assets.ppy.sh/medals/web/osu-secret-infinitesimal.png",
+      "grouping": "Hush-Hush",
+      "mode": 0,
+      "packs": []
+    },
+    {
+      "id": 159,
+      "slug": "osu-secret-equilibrium",
+      "name": "Equilibrium",
+      "description": "Balance in all things.",
+      "icon": "https://assets.ppy.sh/medals/web/osu-secret-equilibrium.png",
+      "grouping": "Hush-Hush",
+      "mode": 0,
+      "packs": []
+    },
+    {
+      "id": 160,
+      "slug": "all-secret-impeccable",
+      "name": "Impeccable",
+      "description": "Speed matters not to the exemplary.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-impeccable.png",
+      "grouping": "Hush-Hush",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 202,
+      "slug": "all-secret-quickmaffs",
+      "name": "Quick Maths",
+      "description": "Beats per minute over... this isn't quick at all!",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-quickmaffs.png",
+      "grouping": "Hush-Hush",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 225,
+      "slug": "all-secret-valediction",
+      "name": "Valediction",
+      "description": "One last time.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-valediction.png",
+      "grouping": "Hush-Hush",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 268,
+      "slug": "all-secret-tentoone",
+      "name": "Ten To One",
+      "description": "From one extreme to another.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-tentoone.png",
+      "grouping": "Hush-Hush",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 269,
+      "slug": "all-secret-exquisite",
+      "name": "Exquisite",
+      "description": "Indubitably.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-exquisite.png",
+      "grouping": "Hush-Hush",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 270,
+      "slug": "all-secret-persistenceiskey",
+      "name": "Persistence Is Key",
+      "description": "Don't let your dreams be dreams.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-persistenceiskey.png",
+      "grouping": "Hush-Hush",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 271,
+      "slug": "all-secret-madscientist",
+      "name": "Mad Scientist",
+      "description": "The experiment... it's all gone!",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-madscientist.png",
+      "grouping": "Hush-Hush",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 272,
+      "slug": "all-secret-tribulation",
+      "name": "Tribulation",
+      "description": "Success is inevitable... eventually.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-tribulation.png",
+      "grouping": "Hush-Hush",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 273,
+      "slug": "all-secret-rightontime",
+      "name": "Right On Time",
+      "description": "The first minute is always the hardest.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-rightontime.png",
+      "grouping": "Hush-Hush",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 274,
+      "slug": "all-secret-replica",
+      "name": "Replica",
+      "description": "One just like the other.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-replica.png",
+      "grouping": "Hush-Hush",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 275,
+      "slug": "all-secret-allgood",
+      "name": "All Good",
+      "description": "Better now, thanks!",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-allgood.png",
+      "grouping": "Hush-Hush",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 277,
+      "slug": "osu-secret-inmemoriam",
+      "name": "In Memoriam",
+      "description": "In loving memory of your sanity, long forgotten.",
+      "icon": "https://assets.ppy.sh/medals/web/osu-secret-inmemoriam.png",
+      "grouping": "Hush-Hush",
+      "mode": 0,
+      "packs": []
+    },
+    {
+      "id": 278,
+      "slug": "osu-secret-sanguine",
+      "name": "Sanguine",
+      "description": "Timeless thorns still draw blood.",
+      "icon": "https://assets.ppy.sh/medals/web/osu-secret-sanguine.png",
+      "grouping": "Hush-Hush",
+      "mode": 0,
+      "packs": []
+    },
+    {
+      "id": 279,
+      "slug": "all-secret-notagain",
+      "name": "Not Again",
+      "description": "Regret everything.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-notagain.png",
+      "grouping": "Hush-Hush",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 285,
+      "slug": "all-secret-deliberation",
+      "name": "Deliberation",
+      "description": "The challenge remains.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-deliberation.png",
+      "grouping": "Hush-Hush",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 287,
+      "slug": "all-secret-when-you-see-it",
+      "name": "When You See It",
+      "description": "Three numbers which will haunt you forevermore.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-when-you-see-it.png",
+      "grouping": "Hush-Hush",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 300,
+      "slug": "all-secret-time-sink",
+      "name": "Time Sink",
+      "description": "Rise from the depths into a new age.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-time-sink.png",
+      "grouping": "Hush-Hush",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 302,
+      "slug": "all-secret-youre-here-forever",
+      "name": "You're Here Forever",
+      "description": "We knew you'd be back.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-youre-here-forever.png",
+      "grouping": "Hush-Hush",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 303,
+      "slug": "all-secret-hospitality",
+      "name": "Hospitality",
+      "description": "Welcome.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-hospitality.png",
+      "grouping": "Hush-Hush",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 304,
+      "slug": "all-secret-true-north",
+      "name": "True North",
+      "description": "Where they tread, you go.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-true-north.png",
+      "grouping": "Hush-Hush",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 306,
+      "slug": "all-secret-superfan",
+      "name": "Superfan",
+      "description": "THIS IS MY JAM.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-superfan.png",
+      "grouping": "Hush-Hush",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 317,
+      "slug": "all-secret-resurgence",
+      "name": "Resurgence",
+      "description": "A flame rekindled.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-resurgence.png",
+      "grouping": "Hush-Hush",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 318,
+      "slug": "all-secret-clarity",
+      "name": "Clarity",
+      "description": "And yet in our memories, you remain crystal clear.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-clarity.png",
+      "grouping": "Hush-Hush",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 319,
+      "slug": "all-secret-autocreation",
+      "name": "Autocreation",
+      "description": "Absolute rule.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-autocreation.png",
+      "grouping": "Hush-Hush",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 326,
+      "slug": "osu-secret-festive",
+      "name": "Festive Fever",
+      "description": "And the jingle bells never stop.",
+      "icon": "https://assets.ppy.sh/medals/web/osu-secret-festive.png",
+      "grouping": "Hush-Hush",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 328,
+      "slug": "all-secret-identity",
+      "name": "Value Your Identity",
+      "description": "As perfect as you are.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-identity.png",
+      "grouping": "Hush-Hush",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 331,
+      "slug": "mania-secret-dexterity",
+      "name": "Dexterity",
+      "description": "True savants are flexible.",
+      "icon": "https://assets.ppy.sh/medals/web/mania-secret-dexterity.png",
+      "grouping": "Hush-Hush",
+      "mode": 3,
+      "packs": []
+    },
+    {
+      "id": 341,
+      "slug": "all-secret-deciduousarborist",
+      "name": "Deciduous Arborist",
+      "description": "But life moves on.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-deciduousarborist.png",
+      "grouping": "Hush-Hush",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 346,
+      "slug": "all-secret-skinoftheteeth",
+      "name": "By The Skin Of The Teeth",
+      "description": "You're that accurate.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-skinoftheteeth.png",
+      "grouping": "Hush-Hush",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 348,
+      "slug": "all-secret-infectiousenthusiasm",
+      "name": "Infectious Enthusiasm",
+      "description": "You're a fungus.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-infectiousenthusiasm.png",
+      "grouping": "Hush-Hush",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 349,
+      "slug": "all-secret-meticulousmayhem",
+      "name": "Meticulous Mayhem",
+      "description": "How did we get here?",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-meticulousmayhem.png",
+      "grouping": "Hush-Hush",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 351,
+      "slug": "catch-secret-weatherreverie",
+      "name": "Weather Reverie",
+      "description": "Up and above the world...",
+      "icon": "https://assets.ppy.sh/medals/web/catch-secret-weatherreverie.png",
+      "grouping": "Hush-Hush",
+      "mode": 2,
+      "packs": []
+    },
+    {
+      "id": 353,
+      "slug": "all-secret-hotshot",
+      "name": "Hotshot",
+      "description": "Star of the play, a masterpiece known the world over.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-hotshot.png",
+      "grouping": "Hush-Hush",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 355,
+      "slug": "all-secret-hamsterwheel",
+      "name": "Hamster Wheel",
+      "description": "Feeling dizzy yet?",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-hamsterwheel.png",
+      "grouping": "Hush-Hush",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 356,
+      "slug": "all-secret-couriercatapult",
+      "name": "Courier Catapult",
+      "description": "YEET!",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-couriercatapult.png",
+      "grouping": "Hush-Hush",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 132,
+      "slug": "all-secret-perseverance",
+      "name": "Perseverance",
+      "description": "Endure.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-perseverance.png",
+      "grouping": "Hush-Hush (Expert)",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 133,
+      "slug": "all-secret-ftb",
+      "name": "Feel The Burn",
+      "description": "It isn't all about how fast you manage.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-ftb.png",
+      "grouping": "Hush-Hush (Expert)",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 135,
+      "slug": "all-secret-onesecond",
+      "name": "Just One Second",
+      "description": "And suddenly.. gone.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-onesecond.png",
+      "grouping": "Hush-Hush (Expert)",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 143,
+      "slug": "all-secret-challenge",
+      "name": "Up For The Challenge",
+      "description": "Turn it up to eleven.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-challenge.png",
+      "grouping": "Hush-Hush (Expert)",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 145,
+      "slug": "osu-secret-superhardhddt",
+      "name": "Unstoppable",
+      "description": "Holy shit.",
+      "icon": "https://assets.ppy.sh/medals/web/osu-secret-superhardhddt.png",
+      "grouping": "Hush-Hush (Expert)",
+      "mode": 0,
+      "packs": []
+    },
+    {
+      "id": 146,
+      "slug": "osu-secret-supersuperhardhddt",
+      "name": "Is This Real Life?",
+      "description": "You did NOT just pull that off.",
+      "icon": "https://assets.ppy.sh/medals/web/osu-secret-supersuperhardhddt.png",
+      "grouping": "Hush-Hush (Expert)",
+      "mode": 0,
+      "packs": []
+    },
+    {
+      "id": 155,
+      "slug": "all-secret-realitat",
+      "name": "Realität",
+      "description": "A moonlight butterfly, and beacons of three.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-realitat.png",
+      "grouping": "Hush-Hush (Expert)",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 156,
+      "slug": "all-secret-ourbenefactors",
+      "name": "Our Mechanical Benefactors",
+      "description": "Human, please explain directive \"GREED\".",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-ourbenefactors.png",
+      "grouping": "Hush-Hush (Expert)",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 161,
+      "slug": "all-secret-elite",
+      "name": "Elite",
+      "description": "Dangerous beat agents.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-elite.png",
+      "grouping": "Hush-Hush (Expert)",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 168,
+      "slug": "all-secret-5050",
+      "name": "50/50",
+      "description": "Half full or half empty, that's a whole lot of fifty.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-5050.png",
+      "grouping": "Hush-Hush (Expert)",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 170,
+      "slug": "all-secret-thrillofthechase",
+      "name": "Thrill of the Chase",
+      "description": "My heart's beating, my hands are shaking, and I'm STILL clicking.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-thrillofthechase.png",
+      "grouping": "Hush-Hush (Expert)",
+      "mode": 0,
+      "packs": []
+    },
+    {
+      "id": 171,
+      "slug": "all-secret-girlintheforest",
+      "name": "The Girl in the Forest",
+      "description": "Not even the Elite Four could stop you now.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-girlintheforest.png",
+      "grouping": "Hush-Hush (Expert)",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 172,
+      "slug": "all-secret-youcanthide",
+      "name": "You Can't Hide",
+      "description": "I will find you, and I will click you. All of you.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-youcanthide.png",
+      "grouping": "Hush-Hush (Expert)",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 173,
+      "slug": "osu-secret-truetorment",
+      "name": "True Torment",
+      "description": "It lasts forever.",
+      "icon": "https://assets.ppy.sh/medals/web/osu-secret-truetorment.png",
+      "grouping": "Hush-Hush (Expert)",
+      "mode": 0,
+      "packs": []
+    },
+    {
+      "id": 174,
+      "slug": "all-secret-celestialmovement",
+      "name": "The Firmament Moves",
+      "description": "Number fourteen? More like number one.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-celestialmovement.png",
+      "grouping": "Hush-Hush (Expert)",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 175,
+      "slug": "all-secret-toofasttoofurious",
+      "name": "Too Fast, Too Furious",
+      "description": "A march if you have eight feet, maybe!",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-toofasttoofurious.png",
+      "grouping": "Hush-Hush (Expert)",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 176,
+      "slug": "all-secret-feelinit",
+      "name": "Feelin' It",
+      "description": "Got with the times.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-feelinit.png",
+      "grouping": "Hush-Hush (Expert)",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 177,
+      "slug": "osu-secret-overconfident",
+      "name": "Overconfident",
+      "description": "Try again later, maybe?",
+      "icon": "https://assets.ppy.sh/medals/web/osu-secret-overconfident.png",
+      "grouping": "Hush-Hush (Expert)",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 178,
+      "slug": "osu-secret-spooked",
+      "name": "Spooked",
+      "description": "Something moved. It wasn't your cursor!",
+      "icon": "https://assets.ppy.sh/medals/web/osu-secret-spooked.png",
+      "grouping": "Hush-Hush (Expert)",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 192,
+      "slug": "osu-secret-skylord",
+      "name": "Skylord",
+      "description": "Never miss a wingbeat.",
+      "icon": "https://assets.ppy.sh/medals/web/osu-secret-skylord.png",
+      "grouping": "Hush-Hush (Expert)",
+      "mode": 0,
+      "packs": []
+    },
+    {
+      "id": 193,
+      "slug": "all-secret-brave",
+      "name": "B-Rave",
+      "description": "It takes courage to stand before the master.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-brave.png",
+      "grouping": "Hush-Hush (Expert)",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 194,
+      "slug": "all-secret-anypercent",
+      "name": "Any%",
+      "description": "A speedrunner's best friend.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-anypercent.png",
+      "grouping": "Hush-Hush (Expert)",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 195,
+      "slug": "all-secret-mirage",
+      "name": "Mirage",
+      "description": "The horizon goes on forever, and ever, and ever...",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-mirage.png",
+      "grouping": "Hush-Hush (Expert)",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 196,
+      "slug": "all-secret-underthestars",
+      "name": "Under The Stars",
+      "description": "Onwards, to where the darkness can never stop us.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-underthestars.png",
+      "grouping": "Hush-Hush (Expert)",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 197,
+      "slug": "all-secret-senseless",
+      "name": "Senseless",
+      "description": "I hear nothing. I see nothing.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-senseless.png",
+      "grouping": "Hush-Hush (Expert)",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 200,
+      "slug": "all-secret-uponthewind",
+      "name": "Upon The Wind",
+      "description": "And in that gale, no eye could hope to follow.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-uponthewind.png",
+      "grouping": "Hush-Hush (Expert)",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 201,
+      "slug": "osu-secret-vantage",
+      "name": "Vantage",
+      "description": "There we stood, where the spires pierced the sky, and dreamed of the future to come.",
+      "icon": "https://assets.ppy.sh/medals/web/osu-secret-vantage.png",
+      "grouping": "Hush-Hush (Expert)",
+      "mode": 0,
+      "packs": []
+    },
+    {
+      "id": 204,
+      "slug": "all-secret-efflorescence",
+      "name": "Efflorescence",
+      "description": "A lament for the past, and a glimpse into tomorrow.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-efflorescence.png",
+      "grouping": "Hush-Hush (Expert)",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 216,
+      "slug": "all-secret-inundate",
+      "name": "Inundate",
+      "description": "Swept away.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-inundate.png",
+      "grouping": "Hush-Hush (Expert)",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 217,
+      "slug": "osu-secret-bluffing",
+      "name": "Not Bluffing",
+      "description": "Did that with my eyes closed.",
+      "icon": "https://assets.ppy.sh/medals/web/osu-secret-bluffing.png",
+      "grouping": "Hush-Hush (Expert)",
+      "mode": 0,
+      "packs": []
+    },
+    {
+      "id": 218,
+      "slug": "all-secret-eureka",
+      "name": "Eureka!",
+      "description": "By Jove, you've got it!",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-eureka.png",
+      "grouping": "Hush-Hush (Expert)",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 219,
+      "slug": "all-secret-regicide",
+      "name": "Regicide",
+      "description": "A king no more.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-regicide.png",
+      "grouping": "Hush-Hush (Expert)",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 220,
+      "slug": "all-secret-permadeath",
+      "name": "Permadeath",
+      "description": "One life, one shot.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-permadeath.png",
+      "grouping": "Hush-Hush (Expert)",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 221,
+      "slug": "all-secret-futureisnow",
+      "name": "The Future Is Now",
+      "description": "The stars showed you all that was to come.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-futureisnow.png",
+      "grouping": "Hush-Hush (Expert)",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 222,
+      "slug": "all-secret-nat20",
+      "name": "Natural 20",
+      "description": "Rolled it.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-nat20.png",
+      "grouping": "Hush-Hush (Expert)",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 276,
+      "slug": "all-secret-deadcenter",
+      "name": "Dead Center",
+      "description": "As all things should be.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-deadcenter.png",
+      "grouping": "Hush-Hush (Expert)",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 280,
+      "slug": "osu-secret-finalboss",
+      "name": "Final Boss",
+      "description": "Game over.",
+      "icon": "https://assets.ppy.sh/medals/web/osu-secret-finalboss.png",
+      "grouping": "Hush-Hush (Expert)",
+      "mode": 0,
+      "packs": []
+    },
+    {
+      "id": 224,
+      "slug": "all-secret-yandere",
+      "name": "AHAHAHAHA",
+      "description": "TOGETHER FOREVER.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-yandere.png",
+      "grouping": "Hush-Hush (Expert)",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 281,
+      "slug": "osu-secret-beastmode",
+      "name": "Beast Mode",
+      "description": "Unleash the animal within!",
+      "icon": "https://assets.ppy.sh/medals/web/osu-secret-beastmode.png",
+      "grouping": "Hush-Hush (Expert)",
+      "mode": 0,
+      "packs": []
+    },
+    {
+      "id": 286,
+      "slug": "all-secret-lightless",
+      "name": "Lightless",
+      "description": "Better the devil you know.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-lightless.png",
+      "grouping": "Hush-Hush (Expert)",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 297,
+      "slug": "all-secret-together-apart",
+      "name": "Mortal Coils",
+      "description": "Never one without the other.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-together-apart.png",
+      "grouping": "Hush-Hush (Expert)",
+      "mode": 0,
+      "packs": []
+    },
+    {
+      "id": 298,
+      "slug": "all-secret-dark-familiarity",
+      "name": "Dark Familiarity",
+      "description": "No mistakes, no witnesses.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-dark-familiarity.png",
+      "grouping": "Hush-Hush (Expert)",
+      "mode": 0,
+      "packs": []
+    },
+    {
+      "id": 299,
+      "slug": "all-secret-trophy",
+      "name": "Creator's Gambit",
+      "description": "I made this.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-trophy.png",
+      "grouping": "Hush-Hush (Expert)",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 301,
+      "slug": "all-secret-unseen-heights",
+      "name": "Unseen Heights",
+      "description": "Reach for the stars.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-unseen-heights.png",
+      "grouping": "Hush-Hush (Expert)",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 305,
+      "slug": "all-secret-astronomic",
+      "name": "Astronomic",
+      "description": "Precision machinery.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-astronomic.png",
+      "grouping": "Hush-Hush (Expert)",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 307,
+      "slug": "all-secret-iron-will",
+      "name": "Iron Will",
+      "description": "A legacy of broken bonds, remade.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-iron-will.png",
+      "grouping": "Hush-Hush (Expert)",
+      "mode": 0,
+      "packs": []
+    },
+    {
+      "id": 320,
+      "slug": "all-secret-star-power",
+      "name": "Star Power",
+      "description": "AND I'LL DO IT AGAIN.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-star-power.png",
+      "grouping": "Hush-Hush (Expert)",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 321,
+      "slug": "osu-secret-causality",
+      "name": "Causality",
+      "description": "Definitely not for casuals.",
+      "icon": "https://assets.ppy.sh/medals/web/osu-secret-causality.png",
+      "grouping": "Hush-Hush (Expert)",
+      "mode": 0,
+      "packs": []
+    },
+    {
+      "id": 322,
+      "slug": "osu-secret-abrogation",
+      "name": "Abrogation",
+      "description": "Endure not the imposition of celestial law.",
+      "icon": "https://assets.ppy.sh/medals/web/osu-secret-abrogation.png",
+      "grouping": "Hush-Hush (Expert)",
+      "mode": 0,
+      "packs": []
+    },
+    {
+      "id": 323,
+      "slug": "osu-secret-internment",
+      "name": "Internment",
+      "description": "Stained in the hues of madness, they rage within a four-walled jail.",
+      "icon": "https://assets.ppy.sh/medals/web/osu-secret-internment.png",
+      "grouping": "Hush-Hush (Expert)",
+      "mode": 0,
+      "packs": []
+    },
+    {
+      "id": 324,
+      "slug": "taiko-secret-anabasis",
+      "name": "Anabasis",
+      "description": "And what an adventure you had.",
+      "icon": "https://assets.ppy.sh/medals/web/taiko-secret-anabasis.png",
+      "grouping": "Hush-Hush (Expert)",
+      "mode": 1,
+      "packs": []
+    },
+    {
+      "id": 327,
+      "slug": "taiko-secret-literal",
+      "name": "Literal",
+      "description": "The instructions were very clear.",
+      "icon": "https://assets.ppy.sh/medals/web/taiko-secret-literal.png",
+      "grouping": "Hush-Hush (Expert)",
+      "mode": 1,
+      "packs": []
+    },
+    {
+      "id": 329,
+      "slug": "catch-secret-banana",
+      "name": "Banana Republic",
+      "description": "Potassium overdose.",
+      "icon": "https://assets.ppy.sh/medals/web/catch-secret-banana.png",
+      "grouping": "Hush-Hush (Expert)",
+      "mode": 2,
+      "packs": []
+    },
+    {
+      "id": 332,
+      "slug": "all-secret-hybrid",
+      "name": "Hybrid Hyperion",
+      "description": "Manifold conqueror.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-hybrid.png",
+      "grouping": "Hush-Hush (Expert)",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 333,
+      "slug": "all-secret-divinationbreak",
+      "name": "Divination Break",
+      "description": "So cold...",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-divinationbreak.png",
+      "grouping": "Hush-Hush (Expert)",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 334,
+      "slug": "all-secret-unwilted",
+      "name": "Unwilted",
+      "description": "Vivid recollection of a forgotten memory.",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-unwilted.png",
+      "grouping": "Hush-Hush (Expert)",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 342,
+      "slug": "all-secret-pioneer",
+      "name": "Pioneer",
+      "description": "Call sign: Cedar",
+      "icon": "https://assets.ppy.sh/medals/web/all-secret-pioneer.png",
+      "grouping": "Hush-Hush (Expert)",
+      "mode": null,
+      "packs": []
+    },
+    {
+      "id": 343,
+      "slug": "osu-secret-overcooked",
+      "name": "Overcooked?",
+      "description": "Come and watch me!",
+      "icon": "https://assets.ppy.sh/medals/web/osu-secret-overcooked.png",
+      "grouping": "Hush-Hush (Expert)",
+      "mode": 0,
+      "packs": []
+    },
+    {
+      "id": 344,
+      "slug": "taiko-secret-stargazer",
+      "name": "Stargazer",
+      "description": "Three for the almanac.",
+      "icon": "https://assets.ppy.sh/medals/web/taiko-secret-stargazer.png",
+      "grouping": "Hush-Hush (Expert)",
+      "mode": 1,
+      "packs": []
+    },
+    {
+      "id": 345,
+      "slug": "osu-secret-candescence",
+      "name": "Candescence",
+      "description": "Guided by blazing resolve.",
+      "icon": "https://assets.ppy.sh/medals/web/osu-secret-candescence.png",
+      "grouping": "Hush-Hush (Expert)",
+      "mode": 0,
+      "packs": []
+    },
+    {
+      "id": 347,
+      "slug": "osu-secret-icefairy",
+      "name": "The Strongest Ice Fairy",
+      "description": "Extreme Sign \"Perfect Metal\"",
+      "icon": "https://assets.ppy.sh/medals/web/osu-secret-icefairy.png",
+      "grouping": "Hush-Hush (Expert)",
+      "mode": 0,
+      "packs": []
+    },
+    {
+      "id": 352,
+      "slug": "osu-secret-uptoeleven",
+      "name": "Up To Eleven",
+      "description": "Crank it up!",
+      "icon": "https://assets.ppy.sh/medals/web/osu-secret-uptoeleven.png",
+      "grouping": "Hush-Hush (Expert)",
+      "mode": 0,
+      "packs": []
+    },
+    {
+      "id": 357,
+      "slug": "osu-secret-waningmemory",
+      "name": "Waning Memory",
+      "description": "An image reformed.",
+      "icon": "https://assets.ppy.sh/medals/web/osu-secret-waningmemory.png",
+      "grouping": "Hush-Hush (Expert)",
+      "mode": 0,
+      "packs": []
+    },
+    {
+      "id": 358,
+      "slug": "osu-secret-fadingreflection",
+      "name": "Fading Reflection",
+      "description": "A falsehood adorned.",
+      "icon": "https://assets.ppy.sh/medals/web/osu-secret-fadingreflection.png",
+      "grouping": "Hush-Hush (Expert)",
+      "mode": 0,
+      "packs": []
+    }
+  ]
+}

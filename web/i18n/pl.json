@@ -1,4 +1,10 @@
 {
+  "medals.unavailableLocally": "Nie można obliczyć z lokalnych wyników.",
+  "medals.hushHush": "Tajne",
+  "medals.hushHushExpert": "Tajne (Ekspert)",
+  "medals.beatmapPacks": "Paczki beatmap",
+  "medals.beatmapSpotlights": "Spotlighty beatmap",
+  "medals.beatmapChallengePacks": "Paczki wyzwań",
   "aboutCancel": "Anuluj",
   "aboutNew.description": "<strong>me!</strong> to osobista, konfigurowalna część twojej strony profilu.",
   "aboutNew.edit": "Edytuj me!",
@@ -1286,5 +1292,20 @@
   "tweaks.separateSections": "Oddzielne sekcje",
   "tweaks.tallStats": "Wyższy wykres rankingu i statystyki",
   "tweaks.selectAll": "Zaznacz wszystko",
-  "tweaks.deselectAll": "Odznacz wszystko"
+  "tweaks.deselectAll": "Odznacz wszystko",
+  "medals.latest": "Latest",
+  "installSettings.rankEstimateYear": "Rok",
+  "installSettings.rankEstimateYearHint": "Korzysta z wybranego miesiąca osu!track, jeśli dane są dostępne.",
+  "installSettings.rankEstimateMonth": "Miesiąc",
+  "rank.periodUnavailable": "Brak szacowanej pozycji globalnej dla {period}.",
+  "installSettings.globalRankOsuTrack": "osu!track",
+  "optRankCalculator": "Kalkulator pozycji",
+  "rankCalculator.title": "Kalkulator pozycji",
+  "rankCalculator.pp": "pp",
+  "rankCalculator.calculate": "Oblicz",
+  "rankCalculator.chooseCountry": "Wybierz kraj",
+  "rankCalculator.countryHint": "Pozycje krajowe korzystają z aktualnych danych API osu!.",
+  "rankCalculator.unavailable": "Brak szacowanej pozycji.",
+  "rankCalculator.connect": "Połącz API osu! w Ustawienia → Scores & pp, aby użyć rankingów online.",
+  "rankCalculator.beyond": "Poza dostępną pierwszą dziesiątką tysięcy."
 }

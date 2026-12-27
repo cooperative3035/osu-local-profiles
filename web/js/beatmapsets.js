@@ -307,9 +307,11 @@ function statusLabel(status) {
 const stars = (n) => (n == null ? '?' : n.toFixed(2));
 
 /** osu-web's `difficulty-badge`: the star rating on a pill in its own difficulty colour. */
-export function difficultyBadge(rating) {
+export function difficultyBadge(rating, mapId = null, mode = null) {
   const bg = getDiffColour(rating) ?? 'hsl(var(--hsl-b5))';
-  return `<span class="difficulty-badge" style="--bg: ${bg}; color: ${getDiffTextColour(rating)}">
+  const trigger = Number.isSafeInteger(mapId) && mapId > 0 && mode === 'osu'
+    ? ` tabindex="0" data-star-map="${mapId}"` : '';
+  return `<span class="difficulty-badge"${trigger} style="--bg: ${bg}; color: ${getDiffTextColour(rating)}">
               <span class="difficulty-badge__icon">${ICON.star}</span>
               <span class="difficulty-badge__rating">${stars(rating)}</span>
             </span>`;
@@ -327,7 +329,7 @@ export function beatmapsPopupContent(card) {
           const href = d.id ? `https://osu.ppy.sh/beatmaps/${d.id}` : `https://osu.ppy.sh/beatmapsets/${card.id}`;
           return `<a class="beatmaps-popup-item" href="${href}" target="_blank" rel="noreferrer noopener">
             <span class="beatmaps-popup-item__icon" title="${escapeHtml(MODE_NAME[mode])}">${MODE_ICON[mode]}</span>
-            ${difficultyBadge(d.stars)}
+            ${difficultyBadge(d.stars, d.id, d.mode ?? mode)}
             <span class="beatmaps-popup-item__version u-ellipsis">${escapeHtml(d.version)}</span>
           </a>`;
         })

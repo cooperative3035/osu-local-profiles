@@ -871,7 +871,22 @@ function renderStats(next, medalTotal, imported) {
  * spread over ~200 countries is far too thin to interpolate per country, and a made-up
  * number would be worse than an honest dash.
  */
+let rankCalculatorPlayers = null;
+let rankCalculatorPlayersMode = null;
+
+function colorRankValue(el, tier) {
+  el.classList.toggle('rank-value', tier !== null);
+  for (const name of [...el.classList]) if (name.startsWith('rank-value--')) el.classList.remove(name);
+  if (tier) {
+    el.classList.add(`rank-value--${tier}`);
+    if (tier === 'base') el.style.removeProperty('--colour');
+    else el.style.setProperty('--colour', `var(--level-tier-${tier})`);
+  } else el.style.removeProperty('--colour');
+}
+
 function renderRank(data) {
+  rankCalculatorPlayers = data.rankSource?.players ?? null;
+  rankCalculatorPlayersMode = data.mode;
   // osu-web's tier colour (issue #30): always in Show more details, and in the first view when Settings asks.
   const rankedTier = data.rank ? rankTier(data.rank.rank, data.rankSource?.players) : null;
   const title = data.rank
@@ -888,16 +903,14 @@ function renderRank(data) {
         ? ` ${data.counting.ppSource.startsWith('rosu-pp ') ? t('rank.fromRework') : t('rank.fromSource')}`
         : '')
     : stats?.totalPp > 0
-      ? t('rank.noCurve')
+      ? data.rankEstimateYear && data.rankEstimateYear !== 'current' && data.rankEstimateYear !== '2026'
+        ? t('rank.periodUnavailable', { period: data.rankEstimatePeriod ?? data.rankEstimateYear })
+        : t('rank.noCurve')
       : t('rank.noPp');
   // Beside the chart, and in Show more details' Solo Play card.
   for (const el of [$('globalRank'), $('v2GlobalRank')]) {
     const tier = el.id === 'v2GlobalRank' || app.config?.rankTiers === true ? rankedTier : null;
-    el.classList.toggle('rank-value', tier !== null);
-    for (const name of [...el.classList]) if (name.startsWith('rank-value--')) el.classList.remove(name);
-    if (tier) el.classList.add(`rank-value--${tier}`);
-    if (tier) el.style.setProperty('--colour', `var(--level-tier-${tier})`);
-    else el.style.removeProperty('--colour');
+    colorRankValue(el, tier);
     el.textContent = data.rank ? `#${fmt(data.rank.rank)}` : '-';
     el.title = title;
   }
@@ -1987,6 +2000,7 @@ document.addEventListener('keydown', (e) => {
   if (!$('backfillModal').hidden) closeBackfill();
   // The filter opens over Settings: Escape closes the filter, and Settings stays.
   if (trackingFilterOpen()) return closeTrackingFilter();
+  if (!$('rankCalculatorModal').hidden) return closeRankCalculator();
   if (ppCalculatorOpen()) closePpCalculator();
   if (!$('settingsModal').hidden) closeSettings();
   if (!$('playMenu').hidden) closePlayMenu();
@@ -4792,8 +4806,28 @@ function fillInstallSettings() {
   $('ppDecimalsSetting').value = String(app.config?.ppDecimals ?? 0);
   $('autoUpdateSetting').checked = app.config?.autoUpdate === true;
   $('updateRankEstimatesSetting').checked = app.config?.updateRankEstimates !== false;
+  $('globalRankSourceSetting').value = app.config?.globalRankSource ?? 'dumps';
+  $('osuTrackRankSettings').hidden = app.config?.globalRankSource !== 'osu-track';
+  $('rankEstimateYearSetting').value = app.config?.rankEstimateYear ?? '2025';
+  $('rankEstimateMonthSetting').value = app.config?.rankEstimateMonth ?? '12';
+  const rankMonth = $('rankEstimateMonthSetting');
+  updateRankEstimateMonthOptions();
+  const monthLocale = app.config?.language || 'en';
+  for (const option of rankMonth.options) {
+    option.textContent = new Intl.DateTimeFormat(monthLocale, { month: 'long', timeZone: 'UTC' }).format(
+      new Date(Date.UTC(2020, Number(option.value) - 1, 1)),
+    );
+  }
   $('readStableMemorySetting').checked = app.config?.readStableMemory !== false;
   renderStableReading();
+}
+
+/** osu!track's first 2014 snapshot starts in May. */
+function updateRankEstimateMonthOptions() {
+  const rankYear = $('rankEstimateYearSetting').value;
+  const rankMonth = $('rankEstimateMonthSetting');
+  for (const option of rankMonth.options) option.hidden = rankYear === '2014' && Number(option.value) < 5;
+  if (rankYear === '2014' && Number(rankMonth.value) < 5) rankMonth.value = '05';
 }
 
 /** Where reading osu!stable stands (Tracker/StableWatcher.cs), from the last state; null with no osu!stable here. */
@@ -5057,7 +5091,115 @@ $('readStableMemorySetting').onchange = async () => {
   setTimeout(() => void loadState().catch(() => {}), 3500);
 };
 $('lowerGradesSetting').onchange = () => void saveInstallSetting({ lowerGrades: $('lowerGradesSetting').value });
-$('globalRankSourceSetting').onchange = () => void saveInstallSetting({ globalRankSource: $('globalRankSourceSetting').value });
+$('globalRankSourceSetting').onchange = () => {
+  const globalRankSource = $('globalRankSourceSetting').value;
+  $('osuTrackRankSettings').hidden = globalRankSource !== 'osu-track';
+  void saveInstallSetting({ globalRankSource });
+};
+$('rankEstimateYearSetting').onchange = () => {
+  updateRankEstimateMonthOptions();
+  void saveInstallSetting({
+    rankEstimateYear: $('rankEstimateYearSetting').value,
+    rankEstimateMonth: $('rankEstimateMonthSetting').value,
+  });
+};
+$('rankEstimateMonthSetting').onchange = () => void saveInstallSetting({ rankEstimateMonth: $('rankEstimateMonthSetting').value });
+let rankCalculatorCountries = null;
+async function loadRankCalculatorCountries() {
+  if (rankCalculatorCountries) return rankCalculatorCountries;
+  rankCalculatorCountries = (async () => {
+    const response = await fetch('/api/rank-countries');
+    if (!response.ok) throw new Error('Country list unavailable');
+    const codes = await response.json();
+    const select = $('rankCalculatorCountry');
+    const countries = codes.map(code => ({ code: code.toUpperCase(), name: countryName(code.toUpperCase()) }));
+    countries.sort((a, b) => a.name.localeCompare(b.name));
+    for (const { code, name } of countries) select.add(new Option(name, code));
+    if (!select.value && settings.country) select.value = settings.country.toUpperCase();
+  })().catch(() => { rankCalculatorCountries = null; });
+  return rankCalculatorCountries;
+}
+
+function rankCalculatorReason(reason, country = '') {
+  if (reason === 'connect') return t('rankCalculator.connect');
+  if (reason === 'refused') return t('countryRank.refused', { place: t('osuApi.title') });
+  if (reason === 'unavailable' && country) return t('countryRank.unavailable');
+  if (reason === 'beyond') return country
+    ? t('countryRank.beyond', { country: countryName(country) })
+    : t('rankCalculator.beyond');
+  return t('rankCalculator.unavailable');
+}
+
+let rankCalculatorRequest = 0;
+$('rankCalculatorUseCountry').onchange = () => {
+  rankCalculatorRequest++;
+  $('rankCalculatorCalculate').disabled = false;
+  const enabled = $('rankCalculatorUseCountry').checked;
+  $('rankCalculatorCountryField').hidden = !enabled;
+  $('rankCalculatorCountryHint').hidden = !enabled;
+  $('rankCalculatorCountry').required = enabled;
+  $('rankCalculatorCountryResult').hidden = !enabled;
+  $('rankCalculatorResult').hidden = true;
+  if (enabled) void loadRankCalculatorCountries();
+};
+
+$('rankCalculatorForm').onsubmit = event => {
+  event.preventDefault();
+  const request = ++rankCalculatorRequest;
+  const result = $('rankCalculatorResult');
+  result.hidden = false;
+  const global = $('rankCalculatorGlobal');
+  const local = $('rankCalculatorLocal');
+  const globalNote = $('rankCalculatorGlobalNote');
+  const localNote = $('rankCalculatorLocalNote');
+  const calculate = $('rankCalculatorCalculate');
+  const country = $('rankCalculatorUseCountry').checked ? $('rankCalculatorCountry').value : '';
+  colorRankValue(global, null);
+  colorRankValue(local, null);
+  global.textContent = local.textContent = '...';
+  globalNote.textContent = localNote.textContent = '';
+  calculate.disabled = true;
+  const query = new URLSearchParams({ pp: $('rankCalculatorPp').value, mode: String(mode) });
+  const requestedMode = mode;
+  const formatRank = rank => `#${new Intl.NumberFormat(app.config?.language || 'en').format(rank)}`;
+  const readRank = async (path, params) => {
+    const response = await fetch(`${path}?${params}`);
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    return response.json();
+  };
+  void (async () => {
+    try {
+      const estimate = await readRank('/api/rank-estimate', query);
+      if (request !== rankCalculatorRequest) return;
+      global.textContent = estimate.rank == null ? '—' : formatRank(estimate.rank);
+      const players = estimate.players ?? (rankCalculatorPlayersMode === requestedMode ? rankCalculatorPlayers : null);
+      const tier = rankTier(estimate.rank, players ?? (estimate.rank <= 100 ? 100 : null));
+      colorRankValue(global, tier ?? (estimate.rank == null ? null : 'base'));
+      globalNote.textContent = estimate.rank == null ? rankCalculatorReason(estimate.reason)
+        : estimate.source === 'osu-track' ? `osu!track · ${estimate.period}`
+          : estimate.source === 'osu-api' ? t('osuApi.title') : t('installSettings.globalRankDumps');
+    } catch {
+      if (request !== rankCalculatorRequest) return;
+      global.textContent = '—';
+      colorRankValue(global, null);
+      globalNote.textContent = t('rankCalculator.unavailable');
+    } finally {
+      if (request === rankCalculatorRequest) calculate.disabled = false;
+    }
+  })();
+  if (country) void (async () => {
+    try {
+      const estimate = await readRank('/api/rank-country', new URLSearchParams({ ...Object.fromEntries(query), country }));
+      if (request !== rankCalculatorRequest) return;
+      local.textContent = estimate.rank == null ? '—' : formatRank(estimate.rank);
+      localNote.textContent = estimate.rank == null ? rankCalculatorReason(estimate.reason, country) : countryName(country);
+    } catch {
+      if (request !== rankCalculatorRequest) return;
+      local.textContent = '—';
+      localNote.textContent = t('countryRank.unavailable');
+    }
+  })();
+};
 
 /*
  * Settings -> Scores & pp -> osu! API: the player's own OAuth application. The app checks it with osu!
@@ -7110,6 +7252,18 @@ $('optPpCalc').onclick = () => {
   if (app.config?.ppCalcBehavior === 'settings') openSettings('scores', { section: 'settingsOpenPpCalculator' });
   else openPpCalculator(mode);
 };
+$('optRankCalculator').onclick = () => {
+  setMenuOpen(false);
+  $('rankCalculatorResult').hidden = true;
+  $('rankCalculatorModal').hidden = false;
+  if ($('rankCalculatorUseCountry').checked) void loadRankCalculatorCountries();
+  $('rankCalculatorPp').focus();
+};
+function closeRankCalculator() {
+  $('rankCalculatorModal').hidden = true;
+}
+$('rankCalculatorClose').onclick = closeRankCalculator;
+closeOnBackdrop($('rankCalculatorModal'), closeRankCalculator);
 $('settingsOpenPpCalculator').onclick = () => openPpCalculator(mode);
 
 /**

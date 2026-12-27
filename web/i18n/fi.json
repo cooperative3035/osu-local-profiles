@@ -1,4 +1,10 @@
 {
+  "medals.unavailableLocally": "Ei voida laskea paikallisista tuloksista.",
+  "medals.hushHush": "Salaiset",
+  "medals.hushHushExpert": "Salaiset (Asiantuntija)",
+  "medals.beatmapPacks": "Beatmap-paketit",
+  "medals.beatmapSpotlights": "Beatmap-valokeilat",
+  "medals.beatmapChallengePacks": "Beatmap-haastepaketit",
   "aboutCancel": "Peruuta",
   "aboutNew.description": "<strong>me!</strong> on henkilökohtainen, muokattava alue profiilisivullasi.",
   "aboutNew.edit": "Muokkaa me!-osiota",
@@ -1272,5 +1278,20 @@
   "tweaks.separateSections": "Erilliset osiot",
   "tweaks.tallStats": "Korkeampi sijoituskaavio ja tilastot",
   "tweaks.selectAll": "Valitse kaikki",
-  "tweaks.deselectAll": "Poista valinnat"
+  "tweaks.deselectAll": "Poista valinnat",
+  "medals.latest": "Latest",
+  "installSettings.rankEstimateYear": "Vuosi",
+  "installSettings.rankEstimateYearHint": "Käyttää valittua osu!track-kuukautta, kun tietoja on saatavilla.",
+  "installSettings.rankEstimateMonth": "Kuukausi",
+  "rank.periodUnavailable": "Globaalin sijoituksen arviota ei ole ajalle {period}.",
+  "installSettings.globalRankOsuTrack": "osu!track",
+  "optRankCalculator": "Sijoituslaskuri",
+  "rankCalculator.title": "Sijoituslaskuri",
+  "rankCalculator.pp": "pp",
+  "rankCalculator.calculate": "Laske",
+  "rankCalculator.chooseCountry": "Valitse maa",
+  "rankCalculator.countryHint": "Maasijoitukset käyttävät osu! API:n nykyisiä tietoja.",
+  "rankCalculator.unavailable": "Sijoitusarviota ei ole saatavilla.",
+  "rankCalculator.connect": "Yhdistä osu! API kohdassa Asetukset → Scores & pp käyttääksesi verkkosijoituksia.",
+  "rankCalculator.beyond": "Saatavilla olevan 10 000 parhaan ulkopuolella."
 }

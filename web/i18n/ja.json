@@ -1,4 +1,10 @@
 {
+  "medals.unavailableLocally": "ローカルスコアからは計算できません。",
+  "medals.hushHush": "隠しメダル",
+  "medals.hushHushExpert": "隠しメダル（エキスパート）",
+  "medals.beatmapPacks": "ビートマップパック",
+  "medals.beatmapSpotlights": "ビートマップスポットライト",
+  "medals.beatmapChallengePacks": "ビートマップチャレンジパック",
   "aboutCancel": "キャンセル",
   "aboutNew.description": "<strong>me!</strong> はプロフィールページにある、自由にカスタマイズできる個人スペースです。",
   "aboutNew.edit": "me! を編集",
@@ -1275,5 +1281,20 @@
   "tweaks.separateSections": "セクションを分ける",
   "tweaks.tallStats": "ランクグラフと統計を高くする",
   "tweaks.selectAll": "すべて選択",
-  "tweaks.deselectAll": "すべて解除"
+  "tweaks.deselectAll": "すべて解除",
+  "medals.latest": "Latest",
+  "installSettings.rankEstimateYear": "年",
+  "installSettings.rankEstimateYearHint": "データがある場合、選択したosu!trackの月を使用します。",
+  "installSettings.rankEstimateMonth": "月",
+  "rank.periodUnavailable": "{period}のグローバルランク推定データはありません。",
+  "installSettings.globalRankOsuTrack": "osu!track",
+  "optRankCalculator": "ランク計算機",
+  "rankCalculator.title": "ランク計算機",
+  "rankCalculator.pp": "pp",
+  "rankCalculator.calculate": "計算",
+  "rankCalculator.chooseCountry": "国を選択",
+  "rankCalculator.countryHint": "国別ランクは現在の osu! API データを使用します。",
+  "rankCalculator.unavailable": "ランクを推定できません。",
+  "rankCalculator.connect": "設定 → Scores & pp で osu! API を接続してください。",
+  "rankCalculator.beyond": "取得可能な上位10,000位の範囲外です。"
 }

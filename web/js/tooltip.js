@@ -13,6 +13,7 @@ const EDGE = 8;
 
 let label = null;
 let anchor = null;
+const starParts = new Map();
 
 function element() {
   if (label === null) {
@@ -48,20 +49,48 @@ export function showTooltip(target) {
   position(target);
 }
 
+async function showStarBreakdown(target) {
+  const key = target.dataset.starMap
+    ? `/api/beatmaps/${target.dataset.starMap}/star-parts`
+    : `/api/scores/${target.dataset.starScore}/star-parts${target.dataset.starNomod ? '?nomod=1' : ''}`;
+  const el = element();
+  anchor = target;
+  el.textContent = 'Loading star breakdown…';
+  el.hidden = false;
+  position(target);
+  if (!starParts.has(key)) {
+    starParts.set(key, fetch(key)
+      .then((r) => r.ok ? r.json() : null).catch(() => null));
+  }
+  const parts = await starParts.get(key);
+  if (anchor !== target) return;
+  if (!Number.isFinite(parts?.aim) || !Number.isFinite(parts?.speed)) {
+    hideTooltip();
+    return;
+  }
+  // The values are numbers from the difficulty calculator.
+  el.innerHTML = `<div class="star-breakdown"><strong>Star rating breakdown</strong>
+    <div><span>Aim SR</span><b>${parts.aim.toFixed(2)}★</b></div>
+    <div><span>Speed SR</span><b>${parts.speed.toFixed(2)}★</b></div></div>`;
+  position(target);
+}
+
 export function hideTooltip() {
   anchor = null;
   if (label) label.hidden = true;
 }
 
 document.addEventListener('mouseover', (e) => {
-  const target = e.target.closest?.('[data-tooltip]');
+  const target = e.target.closest?.('[data-star-score], [data-star-map], [data-tooltip]');
   if (target === anchor) return;
-  if (target) showTooltip(target);
+  if (target?.dataset.starScore || target?.dataset.starMap) showStarBreakdown(target);
+  else if (target) showTooltip(target);
   else if (anchor) hideTooltip();
 });
 document.addEventListener('focusin', (e) => {
-  const target = e.target.closest?.('[data-tooltip]');
-  if (target) showTooltip(target);
+  const target = e.target.closest?.('[data-star-score], [data-star-map], [data-tooltip]');
+  if (target?.dataset.starScore || target?.dataset.starMap) showStarBreakdown(target);
+  else if (target) showTooltip(target);
 });
 document.addEventListener('focusout', hideTooltip);
 document.addEventListener('click', hideTooltip, true);

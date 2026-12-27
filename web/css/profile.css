@@ -3778,6 +3778,27 @@ html.sticky-section-tabs {
   gap: 10px;
 }
 
+.medals-latest {
+  display: grid;
+  gap: 10px;
+  padding: 14px calc(var(--inner-gutter) + 10px) 20px;
+  margin: 0 calc(-1 * var(--inner-gutter)) 20px;
+  background: hsl(var(--hsl-b3));
+}
+
+.medals-latest__title {
+  margin: 0;
+  color: #fff;
+  font-size: var(--fs-title-small);
+  font-weight: 700;
+}
+
+.medals-latest__medals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+
 .medals-group__medals {
   display: flex;
   flex-wrap: wrap;
@@ -3825,6 +3846,10 @@ html.sticky-section-tabs {
   width: var(--medal-w);
   height: calc(var(--medal-w) * 118 / 110);
   border-radius: 6px;
+}
+
+.badge-achievement.badge-achievement--latest {
+  --medal-w: 84px;
 }
 
 .badge-achievement--listing,
@@ -3932,6 +3957,28 @@ html.sticky-section-tabs {
   top: auto;
   bottom: 100%;
   clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.star-breakdown-trigger {
+  display: inline-flex;
+}
+
+.star-breakdown {
+  min-width: 145px;
+  padding: 6px 2px;
+  text-align: left;
+  line-height: 1.4;
+}
+
+.star-breakdown > strong {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.star-breakdown > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
 }
 
 .medal-tooltip::after {
@@ -5072,6 +5119,16 @@ html.sticky-section-tabs {
   margin-top: 4px;
 }
 
+.global-rank-period__fields {
+  display: flex;
+  gap: 8px;
+}
+
+.global-rank-period__fields > .field {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
 .setting__how,
 .osu-api .setting__hint a {
   color: hsl(var(--hsl-l2));
@@ -5963,6 +6020,78 @@ html.sticky-section-tabs {
 .pp-calc__default {
   font-size: var(--fs-normal-2);
   color: hsl(var(--hsl-l1));
+}
+
+.rank-calculator__fields,
+.rank-calculator__results {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.rank-calculator__toggle {
+  margin-bottom: 12px;
+}
+
+.rank-calculator__fields:has(> [hidden]),
+.rank-calculator__results:has(> [hidden]) {
+  grid-template-columns: 1fr;
+}
+
+.rank-calculator__fields .field {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  margin: 0;
+}
+
+.rank-calculator__fields select {
+  width: 100%;
+  min-width: 0;
+  background-color: hsl(var(--hsl-b6));
+  color: hsl(var(--hsl-c1));
+  border: 1px solid hsl(var(--hsl-b3));
+  border-radius: var(--radius-base);
+  padding: 6px 8px;
+  font: inherit;
+  color-scheme: dark;
+}
+
+.rank-calculator__results {
+  margin-top: 16px;
+}
+
+.rank-calculator__results .pp-calc__result {
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.rank-calculator__results .pp-calc__pp {
+  max-width: 100%;
+  font-size: clamp(16px, 13cqi, 36px);
+  overflow-wrap: anywhere;
+}
+
+.rank-calculator .pp-calc__pp.rank-value {
+  display: block;
+  width: fit-content;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  background-image: linear-gradient(var(--colour));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.rank-calculator__results small {
+  display: block;
+  color: hsl(var(--hsl-f1));
+}
+
+@media (max-width: 420px) {
+  .rank-calculator__fields,
+  .rank-calculator__results {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Accuracy, combo and stable's score: each a label over its box, the first two with a slider under it. */

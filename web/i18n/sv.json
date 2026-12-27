@@ -1,4 +1,10 @@
 {
+  "medals.unavailableLocally": "Kan inte beräknas från lokala resultat.",
+  "medals.hushHush": "Hemliga",
+  "medals.hushHushExpert": "Hemliga (Expert)",
+  "medals.beatmapPacks": "Beatmap-paket",
+  "medals.beatmapSpotlights": "Beatmap-spotlights",
+  "medals.beatmapChallengePacks": "Beatmap-utmaningspaket",
   "aboutCancel": "Avbryt",
   "aboutNew.description": "<strong>me!</strong> är ett personligt område på din profilsida som du kan anpassa.",
   "aboutNew.edit": "Redigera me!",
@@ -1246,5 +1252,20 @@
   "tweaks.separateSections": "Separata sektioner",
   "tweaks.tallStats": "Högre rankgraf och statistik",
   "tweaks.selectAll": "Markera alla",
-  "tweaks.deselectAll": "Avmarkera alla"
+  "tweaks.deselectAll": "Avmarkera alla",
+  "medals.latest": "Latest",
+  "installSettings.rankEstimateYear": "År",
+  "installSettings.rankEstimateYearHint": "Använder den valda osu!track-månaden där data finns.",
+  "installSettings.rankEstimateMonth": "Månad",
+  "rank.periodUnavailable": "Ingen global ranguppskattning för {period}.",
+  "installSettings.globalRankOsuTrack": "osu!track",
+  "optRankCalculator": "Rangberäknare",
+  "rankCalculator.title": "Rangberäknare",
+  "rankCalculator.pp": "pp",
+  "rankCalculator.calculate": "Beräkna",
+  "rankCalculator.chooseCountry": "Välj ett land",
+  "rankCalculator.countryHint": "Landsrankningar använder aktuella data från osu! API.",
+  "rankCalculator.unavailable": "Ingen ranguppskattning tillgänglig.",
+  "rankCalculator.connect": "Anslut osu! API i Inställningar → Scores & pp för onlinerankningar.",
+  "rankCalculator.beyond": "Utanför tillgängliga topp 10 000."
 }

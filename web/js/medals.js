@@ -25,6 +25,11 @@ const $ = (id) => document.getElementById(id);
  * Skill & Dedication's families are combo 0, plays 1, rank 2, hits 3, pass 4, fc 5.
  */
 const MEDAL_GROUPS = [
+  ['Beatmap Challenge Packs', ['pack']],
+  ['Beatmap Packs', ['pack']],
+  ['Beatmap Spotlights', ['pack']],
+  ['Hush-Hush', ['secret']],
+  ['Hush-Hush (Expert)', ['secret']],
   ['Mod Introduction', ['intro']],
   ['Skill & Dedication', ['combo', 'plays', 'rank', 'hits', 'pass', 'fc']],
 ];
@@ -37,7 +42,15 @@ const MEDAL_GROUPS = [
  * literal lookup rather than a key built from the name -- see this file's imports.
  */
 function groupTitle(grouping) {
-  return grouping === 'Mod Introduction' ? t('medals.modIntroduction') : t('medals.skillDedication');
+  switch (grouping) {
+    case 'Mod Introduction': return t('medals.modIntroduction');
+    case 'Hush-Hush': return t('medals.hushHush');
+    case 'Hush-Hush (Expert)': return t('medals.hushHushExpert');
+    case 'Beatmap Packs': return t('medals.beatmapPacks');
+    case 'Beatmap Spotlights': return t('medals.beatmapSpotlights');
+    case 'Beatmap Challenge Packs': return t('medals.beatmapChallengePacks');
+    default: return t('medals.skillDedication');
+  }
 }
 
 /** Every medal currently on the page, by slug, for the hover card to read from. */
@@ -67,7 +80,7 @@ const medalBaselineKey = (profileId, mode) => `${profileId ?? ''}:${mode}`;
 function medalCard(medal) {
   let achieved;
   if (medal.achievedAt === null) {
-    achieved = t('medals.locked');
+    achieved = medal.localRulesAvailable === false ? t('medals.unavailableLocally') : t('medals.locked');
   } else if (!medal.dated) {
     achieved = t('medals.fromEstimatedRank');
   } else {
@@ -125,7 +138,7 @@ export function renderMedals(summary, mode, { showNote = true, profileId = null 
 
   const groups = MEDAL_GROUPS.map(([grouping, families]) => {
     const rows = families.map((family) => {
-      const medals = summary.medals.filter((m) => m.family === family);
+      const medals = summary.medals.filter((m) => m.family === family && m.grouping === grouping);
       if (medals.length === 0) return '';
       return `<div class="medals-group__medals">${medals.map((m) => medalBadge(m)).join('')}</div>`;
     }).join('');
@@ -137,8 +150,17 @@ export function renderMedals(summary, mode, { showNote = true, profileId = null 
       : '';
   }).join('');
 
+  const latest = summary.medals
+    .filter((medal) => medal.achievedAt !== null && medal.dated !== false)
+    .sort((a, b) => Number(b.achievedAt) - Number(a.achievedAt))
+    .slice(0, 8);
+  const latestHtml = latest.length
+    ? `<section class="medals-latest"><h3 class="medals-latest__title">${escapeHtml(t('medals.latest'))}</h3>
+        <div class="medals-latest__medals">${latest.map((medal) => medalBadge(medal, 'latest')).join('')}</div>
+      </section>`
+    : '';
   $('medalGroups').innerHTML = groups
-    ? `<div class="medals-group">${groups}</div>`
+    ? `${latestHtml}<div class="medals-group">${groups}</div>`
     : `<div class="u-empty">${escapeHtml(t('medals.noneForMode'))}</div>`;
 }
 

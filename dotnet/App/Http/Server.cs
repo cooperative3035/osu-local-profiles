@@ -377,6 +377,22 @@ internal static partial class Server
             return;
         }
 
+        if (pathname == "/api/rank-estimate" && method is "GET" or "HEAD")
+        {
+            await Json(context, await RankEstimateApi.Answer(request, opts));
+            return;
+        }
+        if (pathname == "/api/rank-country" && method is "GET" or "HEAD")
+        {
+            await Json(context, await RankEstimateApi.Country(request, opts));
+            return;
+        }
+        if (pathname == "/api/rank-countries" && method is "GET" or "HEAD")
+        {
+            await Json(context, CountryCodes.All);
+            return;
+        }
+
         // The Scores view: one page of it, or all of it as a download (roadmap 5.86).
         if (pathname == "/api/score-list" && method is "GET" or "HEAD")
         {
@@ -413,6 +429,37 @@ internal static partial class Server
                 return;
             }
             await SendFile(context, file);
+            return;
+        }
+
+        var mapParts = MapStarPartsRoute().Match(pathname);
+        if (mapParts.Success && method is "GET" or "HEAD")
+        {
+            if (!long.TryParse(mapParts.Groups[1].Value, out var mapId) || opts.Tracker is not { } tracker ||
+                db.FirstRow("SELECT md5 FROM beatmaps WHERE beatmap_id = ? AND playmode = 0 LIMIT 1", mapId)?.Str("md5") is not { } md5 ||
+                tracker.Beatmaps.Resolve(md5).OsuPath is not { } path || !File.Exists(path) ||
+                await tracker.BeatmapDifficulty(path, 0, []) is not { Aim: { } aim, Speed: { } speed })
+                await Json(context, new { error = "Star breakdown unavailable" }, 404);
+            else await Json(context, new { aim, speed });
+            return;
+        }
+
+        var starParts = StarPartsRoute().Match(pathname);
+        if (starParts.Success && method is "GET" or "HEAD")
+        {
+            if (!long.TryParse(starParts.Groups[1].Value, out var scoreId) || opts.Tracker is not { } tracker ||
+                db.FirstRow($"SELECT s.beatmap_md5, s.mode, s.mods_json FROM scores s WHERE s.id = ? AND {Eligibility.VisibleSql()}", scoreId) is not { } score ||
+                score.Num("mode") != 0 || score.Str("beatmap_md5") is not { } md5)
+            {
+                await Json(context, new { error = "Star breakdown unavailable" }, 404);
+                return;
+            }
+            var path = tracker.Beatmaps.Resolve(md5).OsuPath;
+            var mods = request.Query["nomod"] == "1" ? [] : Mods.Parse(score.Str("mods_json"));
+            if (path is null || !File.Exists(path) || mods is null ||
+                await tracker.BeatmapDifficulty(path, 0, mods) is not { Aim: { } aim, Speed: { } speed })
+                await Json(context, new { error = "Star breakdown unavailable" }, 404);
+            else await Json(context, new { aim, speed });
             return;
         }
 
@@ -923,6 +970,12 @@ internal static partial class Server
 
     [GeneratedRegex(@"^/api/scores/([0-9]+)(/replay|/screenshot)?\z")]
     private static partial Regex ScoreRoute();
+
+    [GeneratedRegex(@"^/api/scores/([0-9]+)/star-parts\z")]
+    private static partial Regex StarPartsRoute();
+
+    [GeneratedRegex(@"^/api/beatmaps/([0-9]+)/star-parts\z")]
+    private static partial Regex MapStarPartsRoute();
 
     /// <summary>A file from disk with the type its extension says and revalidation on every load.</summary>
     private static async Task SendFile(HttpContext context, string file)

@@ -43,10 +43,12 @@ internal static partial class ExportApi
         var stem = $"{(cleaned.Length > 0 ? cleaned : "profile")}-{LocalDay(now)}";
         var t = new Translator(opts.Paths.WebRoot, Locale(context.Request, opts.Config));
         var favorites = new FavoriteScope(profileId, opts.Config["sharedFavorites"] is { ValueKind: JsonValueKind.True });
+        var rankYear = AppConfig.RankEstimateYearForSource(opts.Config["globalRankSource"], opts.Config["rankEstimateYear"]);
+        var rankMonth = AppConfig.RankEstimateMonthForSource(opts.Config["globalRankSource"], opts.Config["rankEstimateMonth"]);
 
         var body = csv
             ? Csv.Write(Tables.Scores(db, profileId, e, null, t))
-            : Xlsx.Write(Tables.Workbook(db, profileId, profile.Name, e, favorites, t), now);
+            : Xlsx.Write(Tables.Workbook(db, profileId, profile.Name, e, favorites, t, rankYear, rankMonth), now);
         var response = context.Response;
         response.StatusCode = 200;
         response.ContentType = csv ? "text/csv; charset=utf-8" : "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
@@ -62,6 +64,8 @@ internal static partial class ExportApi
         var profile = Profiles.Get(db, profileId)!;
         var settings = SettingsStore.Get(db, profileId, opts.Config.SettingsFallbacks());
         var e = Eligibility.Of(settings, opts.StatusKnown);
+        var rankYear = AppConfig.RankEstimateYearForSource(opts.Config["globalRankSource"], opts.Config["rankEstimateYear"]);
+        var rankMonth = AppConfig.RankEstimateMonthForSource(opts.Config["globalRankSource"], opts.Config["rankEstimateMonth"]);
         var modes = new double[] { 0, 1, 2, 3 }.Select(mode =>
         {
             var stats = Stats.Compute(db, profileId, mode, e);
@@ -69,7 +73,7 @@ internal static partial class ExportApi
             {
                 mode,
                 stats,
-                rank = Ranks.Estimate(stats.TotalPp, mode),
+                rank = Ranks.Estimate(stats.TotalPp, mode, rankYear, rankMonth),
                 scores = db.Rows($"""
                     SELECT s.*, b.artist, b.title, b.version, b.creator, b.beatmapset_id
                       FROM scores s

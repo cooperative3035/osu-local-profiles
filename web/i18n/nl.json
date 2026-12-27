@@ -1,4 +1,10 @@
 {
+  "medals.unavailableLocally": "Kan niet uit lokale scores worden berekend.",
+  "medals.hushHush": "Geheime medailles",
+  "medals.hushHushExpert": "Geheime medailles (Expert)",
+  "medals.beatmapPacks": "Beatmap-pakketten",
+  "medals.beatmapSpotlights": "Beatmap-spotlights",
+  "medals.beatmapChallengePacks": "Beatmap-uitdagingspakketten",
   "aboutCancel": "Annuleren",
   "aboutNew.description": "<strong>me!</strong> is een persoonlijk, aanpasbaar gedeelte van je profielpagina.",
   "aboutNew.edit": "me! bewerken",
@@ -1217,5 +1223,20 @@
   "tweaks.separateSections": "Losse secties",
   "tweaks.tallStats": "Hogere ranggrafiek en statistieken",
   "tweaks.selectAll": "Alles selecteren",
-  "tweaks.deselectAll": "Alles deselecteren"
+  "tweaks.deselectAll": "Alles deselecteren",
+  "medals.latest": "Latest",
+  "installSettings.rankEstimateYear": "Jaar",
+  "installSettings.rankEstimateYearHint": "Gebruikt de geselecteerde osu!track-maand als er gegevens zijn.",
+  "installSettings.rankEstimateMonth": "Maand",
+  "rank.periodUnavailable": "Geen geschatte wereldrang voor {period}.",
+  "installSettings.globalRankOsuTrack": "osu!track",
+  "optRankCalculator": "Rangcalculator",
+  "rankCalculator.title": "Rangcalculator",
+  "rankCalculator.pp": "pp",
+  "rankCalculator.calculate": "Berekenen",
+  "rankCalculator.chooseCountry": "Kies een land",
+  "rankCalculator.countryHint": "Landranglijsten gebruiken huidige osu! API-gegevens.",
+  "rankCalculator.unavailable": "Geen rangschatting beschikbaar.",
+  "rankCalculator.connect": "Verbind de osu! API via Instellingen → Scores & pp voor online ranglijsten.",
+  "rankCalculator.beyond": "Buiten de beschikbare top 10.000."
 }

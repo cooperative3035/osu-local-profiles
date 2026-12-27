@@ -25,6 +25,8 @@ internal sealed record OnlineRankView(long? Global, CountryRankView Country);
 /// </remarks>
 internal sealed class OnlineRanks(Database db, OsuApi api, Action updated)
 {
+    internal bool Connected => api.Connected;
+    internal bool Refused => api.Refused;
     /// <summary>osu!'s cap on every ranking, and its page length.</summary>
     internal const int ListLimit = 10_000;
     private const int PageLength = 50;
@@ -87,6 +89,30 @@ internal sealed class OnlineRanks(Database db, OsuApi api, Action updated)
 
     /// <summary>Every question asked so far answered, for a test.</summary>
     internal Task Settled() => Task.WhenAll(asking.Values);
+
+    /// <summary>Find where an entered pp total would place on the current country ranking.</summary>
+    internal async Task<CountryRankView> EstimateCountry(double pp, double mode, string country)
+    {
+        var code = CountryCodes.IsKnown(country) ? country.ToUpperInvariant() : "";
+        if (code == "") return new CountryRankView(null, code, "country");
+        if (!api.Connected) return new CountryRankView(null, code, "connect");
+        if (api.Refused) return new CountryRankView(null, code, "refused");
+        if (mode is not (0 or 1 or 2 or 3) || !double.IsFinite(pp) || pp <= 0)
+            return new CountryRankView(null, code, "unavailable");
+        try
+        {
+            var place = await Locate((int)mode, code, pp, null);
+            return new CountryRankView(place?.Rank, code, place is null ? "beyond" : null);
+        }
+        catch (OsuApiAnswer e) when (e.Refused)
+        {
+            return new CountryRankView(null, code, "refused");
+        }
+        catch (Exception)
+        {
+            return new CountryRankView(null, code, "unavailable");
+        }
+    }
 
     private bool MayAsk()
     {
@@ -199,9 +225,13 @@ internal sealed class OnlineRanks(Database db, OsuApi api, Action updated)
         int low = 1, high = ListLimit / PageLength, total = ListLimit;
         long after = 0;
         Player? above = null, below = null;
+        var first = true;
         while (low <= high)
         {
-            var number = Math.Clamp(guess ?? (low + high) / 2, low, high);
+            // Read the first page to learn the country's actual list length. osu! clamps
+            // out-of-range pages, which would otherwise give us the wrong rank offset.
+            var number = Math.Clamp(guess ?? (first ? 1 : (low + high) / 2), low, high);
+            first = false;
             guess = null;
             var page = await ReadPage(mode, country, number);
             total = page.Total;

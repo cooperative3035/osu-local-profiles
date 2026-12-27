@@ -102,6 +102,7 @@ does not have to make it again.
 | 5.88 | Torii's and Ritsu's mods                                  | done   |
 | 5.89 | Watch profiles: an osu! account, read only                | todo   |
 | 5.90 | A quiet Update button, and updates that install at quit   | done   |
+| 5.91 | Global rank estimates by month                            | done   |
 
 ## Constraints on every item
 

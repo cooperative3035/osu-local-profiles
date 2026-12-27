@@ -20,14 +20,14 @@ internal sealed class Medal
     public string? EarnedOnOriginal { get; set; }
     public string Grouping { get; init; } = "";
     public bool FromOsu { get; set; }
+    public bool LocalRulesAvailable { get; init; } = true;
 }
 
 internal sealed record MedalSummary(List<Medal> Medals, int Earned, int Total, int FcUnknown);
 
 /// <summary>
 /// The medals a profile has earned, derived from its scores every time and never stored:
-/// src/calc/medals.ts. osu!'s own definitions (dotnet/App/Calc/medal-definitions.json, embedded) plus
-/// Mod Introduction, and nothing else.
+/// The embedded osu! definitions include skill, mod, pack and secret medals.
 /// </summary>
 internal static class Medals
 {
@@ -71,6 +71,7 @@ internal static class Medals
         .. Table.Rank.Select(d => d.Slug),
         .. Table.Intro.Select(d => d.Slug),
         .. Table.Modes.Values.SelectMany(m => m.Values).SelectMany(list => list).Select(d => d.Slug),
+        .. ExtraMedals.Table.Select(d => d.Slug),
     ];
 
     /// <summary>Every medal this app awards, in any mode: what an import from osu! may copy.</summary>
@@ -295,6 +296,7 @@ internal static class Medals
         Add(Of("hits"), "hits", hitsAt);
         Add(Of("pass"), "pass", passAt);
         Add(Of("fc"), "fc", fcAt);
+        medals.AddRange(ExtraMedals.Compute(db, profileId, mode, e));
 
         // The medals the osu! account held when imported: one earned here first keeps its play.
         var borrowed = ImportedMedals(db, profileId);

@@ -9,12 +9,13 @@
  */
 import { escapeHtml, fmt, fmtPp } from './format.js';
 import { coverUrl, gradeBadge, modList } from './badges.js';
-import { MODE_ICON, MODE_NAME, difficultyBadge } from './beatmapsets.js';
+import { MODE_ICON, MODE_NAME } from './beatmapsets.js';
 import { ppNotes, sourceTag } from './sections.js';
 import { assetUrl } from './static-mode.js';
 import { t } from './i18n.js';
 import { statisticsFor } from './statistics.js';
 import { beatmapArtist, beatmapTitle } from './metadata.js';
+import { scoreStarBadge } from './score-star-badge.js';
 
 const RULESET = ['osu', 'taiko', 'fruits', 'mania'];
 
@@ -180,15 +181,15 @@ function starRatings(score) {
   if (!changed) {
     // No mod changed it, so the score's own is the difficulty's when nothing else says it.
     const rating = base ?? (mods.length === 0 ? own : null);
-    return rating == null ? '' : col(difficultyBadge(rating));
+    return rating == null ? '' : col(scoreStarBadge(rating, score, base != null));
   }
   const names = `+${mods.join('')}`;
   const without = base == null
     ? ''
-    : `<span class="score-beatmap__stars-base" title="${escapeHtml(t('score.starsWithoutMods'))}">${difficultyBadge(base)}</span>${ARROW}`;
+    : `<span class="score-beatmap__stars-base">${scoreStarBadge(base, score, true)}</span>${ARROW}`;
   return col(`<span class="score-beatmap__stars">${without}<span class="score-beatmap__stars-modded" title="${escapeHtml(
     t('score.starsWithMods', { mods: mods.join(', ') }),
-  )}">${difficultyBadge(own)}<span class="score-beatmap__stars-mods">${escapeHtml(names)}</span></span></span>`);
+  )}">${scoreStarBadge(own, score)}<span class="score-beatmap__stars-mods">${escapeHtml(names)}</span></span></span>`);
 }
 
 function beatmapInfo(score) {
