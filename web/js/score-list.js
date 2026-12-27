@@ -8,7 +8,7 @@
  * rather than what it lists. The server decides what is listed (dotnet/App/Calc/ScoreList.cs);
  * this only asks and draws.
  */
-import { escapeHtml, fmt, fmtPp, fullDate, pct, timeAgo } from './format.js';
+import { escapeHtml, fmt, fmtPp, fullDate, monthName, pct, rankMonth, timeAgo } from './format.js';
 import { gradeBadge, guestAvatar, modList, modPill } from './badges.js';
 import { t } from './i18n.js';
 import { beatmapArtist, beatmapName, beatmapTitle } from './metadata.js';
@@ -581,7 +581,9 @@ async function renderOtherWho(id) {
     const rank = row.globalRank;
     $('scoreListOtherRank').hidden = !rank;
     $('scoreListOtherRank').textContent = rank ? t('scoreList.rankGlobal', { rank: fmt(rank.rank) }) : '';
-    $('scoreListOtherRank').title = rank ? `${t('rank.estimatedFrom', { dump: rank.dump })}. ${t('rank.approximate')}` : '';
+    $('scoreListOtherRank').title = !rank ? ''
+      : rankMonth(rank) ? `${t('rank.fromMonth', { month: monthName(rank.dump) })}.`
+        : `${t('rank.estimatedFrom', { dump: rank.dump })}. ${t('rank.approximate')}`;
     $('scoreListOtherPp').textContent = `${fmtPp(row.stats?.totalPp ?? 0)} pp`;
     $('scoreListOtherWho').hidden = false;
   } catch {

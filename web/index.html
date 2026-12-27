@@ -1179,6 +1179,17 @@
           <div class="setting" data-setting="includeUnrankedMaps"></div>
           <div class="setting" data-setting="showCountingNote"></div>
 
+          <div class="setting">
+            <label class="field">
+              <span data-i18n="installSettings.globalRankSource">Global ranking source</span>
+              <select id="globalRankSourceSetting">
+                <option value="dumps" data-i18n="installSettings.globalRankCurrent">Current</option>
+                <option value="osu-api" id="globalRankOsuApi" data-i18n="osuApi.title" hidden disabled>osu! API</option>
+              </select>
+            </label>
+            <div class="setting__hint" data-i18n="installSettings.globalRankHint">Global leaderboard - changes your rank, graph, and medals; not your pp.</div>
+          </div>
+
           <!-- data/osu-api.json (dotnet/App/Clients/OsuApi.cs): the player's own OAuth application. -->
           <h5 class="settings-group" data-i18n="osuApi.title">osu! API</h5>
           <div class="setting osu-api">
@@ -1192,13 +1203,6 @@
             </div>
             <div id="osuApiConnected" hidden>
               <div class="identity-linked"><span id="osuApiState"></span> <button type="button" id="osuApiDisconnect" data-i18n="osuApi.disconnect">Disconnect</button></div>
-              <label class="field">
-                <span data-i18n="installSettings.globalRankSource">Global ranking source</span>
-                <select id="globalRankSourceSetting">
-                  <option value="dumps" data-i18n="installSettings.globalRankDumps">osu! data dumps</option>
-                  <option value="osu-api" data-i18n="osuApi.title">osu! API</option>
-                </select>
-              </label>
             </div>
           </div>
 

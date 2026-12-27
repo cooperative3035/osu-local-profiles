@@ -289,11 +289,15 @@ public sealed class SecretMedalsTests : IDisposable
             for (var i = 0; i < 10_000; i++) Play(list[i % 300]);
             h.Db.Run("COMMIT");
         });
-        ExtraMedals.Earned(h.Db, h.ProfileId, Eligibility.Vanilla);
-        var watch = System.Diagnostics.Stopwatch.StartNew();
         var earned = ExtraMedals.Earned(h.Db, h.ProfileId, Eligibility.Vanilla);
-        // Some way above what it takes (about 0.1 s), for a slow machine building something else.
-        Assert.InRange(watch.ElapsedMilliseconds, 0, 1_500);
+        // The best of three, and some way above what it takes (about 0.1 s): the machine may be busy.
+        var fastest = Enumerable.Range(0, 3).Min(_ =>
+        {
+            var watch = System.Diagnostics.Stopwatch.StartNew();
+            ExtraMedals.Earned(h.Db, h.ProfileId, Eligibility.Vanilla);
+            return watch.ElapsedMilliseconds;
+        });
+        Assert.InRange(fastest, 0, 1_500);
         Assert.Equal(
             Medals.EarnedCount(h.Db, h.ProfileId, Eligibility.Vanilla),
             Medals.EarnedCount(h.Db, h.ProfileId, Eligibility.Vanilla, extras: earned));

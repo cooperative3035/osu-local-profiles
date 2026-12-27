@@ -115,6 +115,12 @@ export function monthLabel(ms) {
 }
 
 /** "September 2026" -- the month in a chart tooltip. osu-web's `MMMM YYYY`. */
+/** `2014-05` as the page's language writes it, from the middle of the month in any time zone. */
+export const monthName = (month) => monthTitle(Date.parse(`${month}-15T12:00:00Z`));
+
+/** The past month an estimated rank is for, from what it says it came from, or null for today's. */
+export const rankMonth = (rank) => (/^\d{4}-\d{2}$/.test(rank?.dump ?? '') ? rank.dump : null);
+
 export function monthTitle(ms) {
   return new Date(ms).toLocaleDateString(intlLocale(), {
     month: 'long',

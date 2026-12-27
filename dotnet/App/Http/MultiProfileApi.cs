@@ -95,7 +95,7 @@ internal static class MultiProfileApi
                 }).ToList(),
             };
         }
-        var key = $"leaderboard:{string.Join(",", profiles.Select(p => p.Id))}:{mode}:{offset}:{limit}";
+        var key = $"leaderboard:{string.Join(",", profiles.Select(p => p.Id))}:{mode}:{offset}:{limit}:{Ranks.Month}";
         return new Answer(opts.Cache is { } cache ? cache.Remember(key, Compute) : Compute());
     }
 }

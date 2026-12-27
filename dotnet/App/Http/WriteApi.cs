@@ -268,7 +268,7 @@ internal static partial class Server
         {
             if (AppConfig.GlobalRankSource(rankSource) is null)
             {
-                await Json(context, new { error = "globalRankSource must be dumps or osu-api" }, 400);
+                await Json(context, new { error = "globalRankSource must be dumps, osu-api or a month there are curves of" }, 400);
                 return;
             }
             patch["globalRankSource"] = rankSource;
@@ -361,6 +361,7 @@ internal static partial class Server
                 Set("autoUpdateTold", told);
             }
         });
+        Ranks.Month = opts.Config.RankMonth;
         // Merge or copy the lists now, so the next request already reads the right one.
         if (patch.TryGetValue("sharedFavorites", out var shared)) Favorites.SyncSharing(opts.Db, shared.ValueKind == JsonValueKind.True);
         if (patch.ContainsKey("autoUpdate") || patch.ContainsKey("autoUpdateTold")) opts.Updater?.AutoUpdateChanged();

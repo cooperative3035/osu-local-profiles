@@ -3,7 +3,7 @@
  * the profile's own rank, or had in a past month, from osu!track's updates
  * (dotnet/App/Http/RankEstimateApi.cs). With the osu! API connected, its rank in a country too.
  */
-import { MODE_NAMES, countryName, fmt, monthTitle } from './format.js';
+import { MODE_NAMES, countryName, fmt, monthName } from './format.js';
 import { closeOnBackdrop } from './ui.js';
 import { colourRank, rankTier } from './rank-tier.js';
 import { t } from './i18n.js';
@@ -14,27 +14,28 @@ let mode = 0;
 /** Counts the questions asked, so a late answer to an earlier one is dropped. */
 let asked = 0;
 
-/** `2014-05` as the page's language writes it, from the middle of the month in any time zone. */
-const monthName = (month) => monthTitle(Date.parse(`${month}-15T12:00:00Z`));
-
 async function ask(path, params) {
   const response = await fetch(`${path}?${new URLSearchParams(params)}`);
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   return response.json();
 }
 
-/** The months this mode has a curve for, newest first under their years, and the countries. */
-async function fillChoices(country) {
-  const { months, countries } = await ask('/api/rank-choices', { mode });
-  const month = $('rankCalculatorMonth');
-  const chosen = month.value;
-  const years = Map.groupBy(months.toReversed(), (m) => m.slice(0, 4));
-  month.replaceChildren(new Option(t('rankCalculator.now'), ''), ...[...years].map(([year, list]) => {
+/** Months newest first, under their years, as a select's options. */
+export function monthOptions(months) {
+  return [...Map.groupBy(months.toReversed(), (m) => m.slice(0, 4))].map(([year, list]) => {
     const group = document.createElement('optgroup');
     group.label = year;
     group.append(...list.map((m) => new Option(monthName(m), m)));
     return group;
-  }));
+  });
+}
+
+/** The months this mode has a curve for, and the countries. */
+async function fillChoices(country) {
+  const { months, countries } = await ask('/api/rank-choices', { mode });
+  const month = $('rankCalculatorMonth');
+  const chosen = month.value;
+  month.replaceChildren(new Option(t('rankCalculator.now'), ''), ...monthOptions(months));
   month.value = months.includes(chosen) ? chosen : '';
 
   const select = $('rankCalculatorCountrySelect');

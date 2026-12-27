@@ -20,7 +20,7 @@ internal static class RankEstimateApi
             && mode is 0 or 1 or 2 or 3;
     }
 
-    /// <summary>The past months the calculator offers for a mode, and the countries it knows.</summary>
+    /// <summary>The past months there are curves of for a mode, and the countries it knows.</summary>
     public static object Choices(HttpRequest request) => new
     {
         months = ProfileApi.Mode(request) is (0 or 1 or 2 or 3) and var mode ? RankHistory.MonthsFor((int)mode) : [],
@@ -30,7 +30,7 @@ internal static class RankEstimateApi
     public static async Task<RankCalculatorAnswer> Global(HttpRequest request, ServerOptions opts)
     {
         var month = request.Query["month"].ToString();
-        var source = month != "" ? "osu-track" : AppConfig.GlobalRankSource(opts.Config["globalRankSource"]) ?? "dumps";
+        var source = month != "" ? "osu-track" : AppConfig.GlobalRankSource(opts.Config["globalRankSource"]) == "osu-api" ? "osu-api" : "dumps";
         if (!Input(request, out var pp, out var mode)) return new(source, null, "unavailable");
         if (month != "")
         {
@@ -50,7 +50,7 @@ internal static class RankEstimateApi
                 Console.WriteLine($"  osu! API ranking: {e.Message}");
             }
         }
-        var estimate = Ranks.Estimate(pp, mode);
+        var estimate = Ranks.Today(pp, mode);
         return new("dumps", estimate?.Rank, estimate is null ? "unavailable" : null, players);
     }
 

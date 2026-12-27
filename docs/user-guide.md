@@ -190,6 +190,11 @@ Global rank is an estimate (see [Known limitations](#known-limitations)). Countr
 needs the osu! API: create an OAuth application in your osu! account settings and enter its ID and
 secret in **Settings → Scores & pp → osu! API**. The global rank can come from there too.
 
+**Global ranking source**, on the same page, can also be a past month, back to May 2014. The rank graph,
+rank medals and rankings follow it, and go back when you choose **Current**. Medals imported from osu!
+stay. pp is still today's, so an old month gives a much better rank unless a rosu-pp rework from that time
+is in use. Hover the rank to see which month it is for.
+
 **Settings → Scores & pp → Rank calculator** says what rank a pp total has now, in the mode the page is
 on, or had in a past month. Those go back to May 2014, or August 2015 for taiko, catch and mania, and come
 from the players osu!track followed. Tick **Country Ranking** for a country's too, which needs the osu!

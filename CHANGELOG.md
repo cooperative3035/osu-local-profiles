@@ -16,6 +16,9 @@
   country rank with the osu! API connected. It's at the bottom of **Settings → Scores & pp**.
   By [@cooperative3035](https://github.com/cooperative3035).
 
+- **Your rank on a past month's leaderboard.** Pick one in **Settings → Scores & pp → Global
+  ranking source**. The rank graph and rank medals follow it, and your pp stays the same.
+
 - **Fixed: the country rank could be far off in a country with fewer than 5,000 ranked players.**
   By [@cooperative3035](https://github.com/cooperative3035).
 

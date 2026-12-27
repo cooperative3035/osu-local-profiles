@@ -16,8 +16,10 @@ import {
   fmtPpChange,
   localDateTimeInput,
   MAX_PP_DECIMALS,
+  monthName,
   pct,
   playTimeStrings,
+  rankMonth,
   setPpDecimals,
   shortDate,
   fullDate,
@@ -71,7 +73,7 @@ import { bindOsuFolders, loadOsuFolders } from './osu-folders.js';
 import { bbcodeHtml } from './bbcode.js';
 import { buildInteractiveHtml } from './share-copy.js';
 import { forgetAnnouncedMedals, renderMedals } from './medals.js';
-import { closeRankCalculator, openRankCalculator, rankCalculatorOpen } from './rank-calculator.js';
+import { closeRankCalculator, monthOptions, openRankCalculator, rankCalculatorOpen } from './rank-calculator.js';
 import { colourRank, rankTier } from './rank-tier.js';
 import { dailyChallengeBig, dailyChallengeBox, rankedPlayBox, rankedPlayCard } from './detail-stats.js';
 import {
@@ -878,12 +880,13 @@ function renderRank(data) {
   const title = data.rank
     ? (data.rank.dump === 'osu-api'
         ? t('rank.fromOsuApi')
+        : rankMonth(data.rank) ? t('rank.fromMonth', { month: monthName(data.rank.dump) })
         : t('rank.estimatedFrom', { dump: data.rankSource?.dump ?? data.rank.dump }) +
           (data.rankSource
             ? t('rank.sampleSize', { n: fmt(data.rankSource.sampled) })
             : '')) +
       '. ' +
-      t('rank.approximate') +
+      (rankMonth(data.rank) ? '' : t('rank.approximate')) +
       // The ladder is release pp; pp from the player's own source is measured against it anyway.
       (data.counting?.ppSource
         ? ` ${data.counting.ppSource.startsWith('rosu-pp ') ? t('rank.fromRework') : t('rank.fromSource')}`
@@ -1231,6 +1234,7 @@ async function loadProfile() {
   renderMedals(data.medals, mode, {
     showNote: settings.showFcUnknownNote !== false,
     profileId: data.profileId ?? profile?.id ?? null,
+    month: rankMonth(data.rank),
   });
 
   // Held for the menu's Move up / Move down and for drag reordering, both of which work in
@@ -4767,7 +4771,7 @@ function fillInstallSettings() {
   fillCoverLook(coverLook(app.config));
   $('rankTiersSetting').checked = app.config?.rankTiers === true;
   $('showCountryRankSetting').checked = app.config?.showCountryRank !== false;
-  $('globalRankSourceSetting').value = app.config?.globalRankSource ?? 'dumps';
+  void fillRankSource();
   $('showOnlineStatsSetting').checked = app.config?.showOnlineStats === true;
   renderTweaks();
   $('stickySectionTabsSetting').checked = app.config?.stickySectionTabs === true;
@@ -5057,6 +5061,27 @@ $('readStableMemorySetting').onchange = async () => {
 $('lowerGradesSetting').onchange = () => void saveInstallSetting({ lowerGrades: $('lowerGradesSetting').value });
 $('globalRankSourceSetting').onchange = () => void saveInstallSetting({ globalRankSource: $('globalRankSourceSetting').value });
 
+/** Global ranking source: now, osu!'s own ranking once the API is connected, or a past month. */
+let rankMonths = null;
+async function fillRankSource() {
+  const select = $('globalRankSourceSetting');
+  const show = () => {
+    const chosen = app.config?.globalRankSource ?? 'dumps';
+    select.value = chosen === 'osu-api' && $('globalRankOsuApi').disabled ? 'dumps' : chosen;
+  };
+  show();
+  try {
+    // osu!standard has every month; another mode without the one chosen keeps today's rank.
+    rankMonths ??= (await (await fetch('/api/rank-choices?mode=0')).json()).months;
+    // Named again each time, for the page's language may have changed.
+    for (const group of select.querySelectorAll('optgroup')) group.remove();
+    select.append(...monthOptions(rankMonths));
+    show();
+  } catch {
+    /* the app is stopping */
+  }
+}
+
 /*
  * Settings -> Scores & pp -> osu! API: the player's own OAuth application. The app checks it with osu!
  * before keeping it, and never hands the secret back, so the box is empty once it is connected.
@@ -5073,6 +5098,8 @@ async function loadOsuApi() {
 function renderOsuApi(state) {
   $('osuApiConnect').hidden = state.connected && !state.refused;
   $('osuApiConnected').hidden = !state.connected;
+  $('globalRankOsuApi').hidden = $('globalRankOsuApi').disabled = !state.connected;
+  void fillRankSource();
   $('osuApiState').textContent = state.refused ? t('osuApi.refused') : t('osuApi.connected', { id: state.clientId });
   $('osuApiState').classList.toggle('is-error', state.refused);
 }

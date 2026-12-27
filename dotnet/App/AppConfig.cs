@@ -91,7 +91,7 @@ internal sealed class AppConfig
         // first, and Country Ranking on; Show more details always shows them all.
         ["rankTiers"] = JsonText.From(false),
         ["showCountryRank"] = JsonText.From(true),
-        // Where the global rank comes from: osu!'s data dumps, or osu! API v2 once it is connected.
+        // Where the global rank comes from: today's curves, osu! API v2 once it is connected, or a past month (RankMonth).
         ["globalRankSource"] = JsonText.From("dumps"),
         ["showOnlineStats"] = JsonText.From(false),
         ["lowerGrades"] = JsonText.From("hover"),
@@ -335,8 +335,15 @@ internal sealed class AppConfig
     /// <summary>A background blur from 0 to <see cref="MaxScoreBackgroundBlur"/> pixels, or null when <paramref name="value"/> is not one.</summary>
     public static int? ScoreBackgroundBlur(JsonElement? value) => WholeNumber(value, MaxScoreBackgroundBlur);
 
-    /// <summary>Where the global rank comes from, <c>dumps</c> or <c>osu-api</c>, or null for anything else.</summary>
-    public static string? GlobalRankSource(JsonElement? value) => Js.IsString(value, out var source) && source is "dumps" or "osu-api" ? source : null;
+    /// <summary>
+    /// Where the global rank comes from: <c>dumps</c> for today's curves, <c>osu-api</c>, or a past month
+    /// there are curves of, as <c>2014-12</c>. Null for anything else.
+    /// </summary>
+    public static string? GlobalRankSource(JsonElement? value) =>
+        Js.IsString(value, out var source) && (source is "dumps" or "osu-api" || Calc.RankHistory.Has(source)) ? source : null;
+
+    /// <summary>The past month the global rank is for, or null for today's (<see cref="Calc.Ranks.Month"/>).</summary>
+    public string? RankMonth => GlobalRankSource(this["globalRankSource"]) is { } source and not ("dumps" or "osu-api") ? source : null;
 
     /// <summary>me!'s typeface: Inter, the page's own (<c>page</c>), or one of its choices; null for anything else.</summary>
     public static string? AboutFont(JsonElement? value) =>

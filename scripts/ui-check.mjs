@@ -2057,6 +2057,47 @@ check('the same pp was a better rank in 2016', rankCalc.climbed, true);
 check('and says where that comes from', rankCalc.note, 'osu!track, June 2016');
 check('Escape closes it, and leaves Settings open', rankCalc.closed, true);
 
+console.log('\nglobal ranking source');
+const rankMonth = JSON.parse(
+  await evaluate(`(async () => {
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    const until = async (test) => { for (let i = 0; i < 80 && !test(); i++) await wait(100); return test(); };
+    const $ = (id) => document.getElementById(id);
+    const select = $('globalRankSourceSetting');
+    const before = (await (await fetch('/api/app-config')).json()).config.globalRankSource;
+    const choose = (value) => { select.value = value; select.dispatchEvent(new Event('change')); };
+    const rankMedals = async () => (await (await fetch('/api/profile?mode=0')).json()).medals.medals.filter((m) => m.family === 'rank' && m.achievedAt !== null).length;
+    $('optionsBtn').click();
+    $('optSettings').click();
+    document.querySelector('#settingsNav [data-settings-page="scores"]').click();
+    const out = { months: await until(() => select.options.length > 100), shown: select.getBoundingClientRect().height > 0 };
+    choose('dumps');
+    await until(() => !$('globalRank').title.includes('osu!track'));
+    out.first = select.options[0].textContent;
+    out.named2016 = select.querySelector('[value="2016-06"]').textContent;
+    out.now = $('globalRank').textContent;
+    out.medalsNow = await rankMedals();
+    choose('2016-06');
+    out.named = out.now === '-' || await until(() => $('globalRank').title.includes('June 2016'));
+    out.then = $('globalRank').textContent;
+    out.medalsThen = await rankMedals();
+    out.announced = /medal/i.test($('toast').textContent);
+    choose('dumps');
+    out.back = await until(() => $('globalRank').textContent === out.now);
+    out.medalsBack = await rankMedals();
+    if (before !== 'dumps') { choose(before); await wait(500); }
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    return JSON.stringify(out);
+  })()`),
+);
+check('Settings -> Scores & pp offers past months', rankMonth.months && rankMonth.shown, true);
+check('with Current first', rankMonth.first, 'Current');
+check('each named by its month', rankMonth.named2016, 'June 2016');
+check('a month chosen is the one the rank says it is for', rankMonth.named, true);
+check('rank medals follow it', rankMonth.medalsThen >= rankMonth.medalsNow, true);
+check('without saying they were unlocked', rankMonth.announced, false);
+check('and Current brings back the rank and the medals', rankMonth.back && rankMonth.medalsBack === rankMonth.medalsNow, true);
+
 console.log('\nsection order');
 check(
   'every section has reorder controls',

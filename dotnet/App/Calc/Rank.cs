@@ -16,7 +16,7 @@ internal sealed record RankTable(string Mode, string Dump, string Source, double
     public double Players => Points.Length == 0 ? 0 : Points.Max(p => p.Length > 1 ? p[1] : 0);
 }
 
-/// <summary>The global rank a pp total would sit at, and the dump the curve came from.</summary>
+/// <summary>The global rank a pp total would sit at, and the dump the curve came from, or the month (<c>2014-12</c>) of a past one.</summary>
 internal sealed record RankEstimate(long Rank, string Dump);
 
 /// <summary>
@@ -65,7 +65,26 @@ internal static class Ranks
     /// <summary>Forget the built curves, for a test.</summary>
     internal static void ForgetBuilt() => Built.Clear();
 
+    /// <summary>
+    /// The past month every estimate is for, as <c>2014-12</c>, or null for today's: Settings -> Scores &amp; pp
+    /// -> Global ranking source. One for the whole app, as the curves are, so the profile, its rank graph,
+    /// rank medals, rankings and exports can't disagree. Set at start and when the setting changes.
+    /// </summary>
+    public static string? Month { get => month; set => month = value; }
+    private static volatile string? month;
+
+    /// <summary>The rank a pp total gives, in the month chosen; today's where that month has no curve for the mode.</summary>
     public static RankEstimate? Estimate(double pp, double mode)
+    {
+        if (month is { } then && mode is 0 or 1 or 2 or 3 && RankHistory.Has((int)mode, then))
+        {
+            return RankHistory.Estimate(pp, (int)mode, then) is { } rank ? new RankEstimate(rank, then) : null;
+        }
+        return Today(pp, mode);
+    }
+
+    /// <summary>The rank a pp total gives now, whichever month is chosen.</summary>
+    public static RankEstimate? Today(double pp, double mode)
     {
         if (Table(mode) is not { } table) return null;
         return Interpolate(table.Points, pp, table.Exact) is { } rank ? new RankEstimate(rank, table.Dump) : null;

@@ -102,8 +102,11 @@ export function forgetAnnouncedMedals() {
   lastEarned = { key: null, slugs: new Set() };
 }
 
-/** The baseline a render is compared against: one per profile and mode. */
-const medalBaselineKey = (profileId, mode) => `${profileId ?? ''}:${mode}`;
+/**
+ * The baseline a render is compared against: one per profile, mode and month the rank is for, since
+ * choosing another month gives and takes rank medals nobody unlocked.
+ */
+const medalBaselineKey = (profileId, mode, month) => `${profileId ?? ''}:${mode}:${month ?? ''}`;
 
 /**
  * The card's content, osu-web's `tooltip-achievement`: the group, then the icon, name and
@@ -136,11 +139,11 @@ function medalCard(medal) {
     </div>`;
 }
 
-export function renderMedals(summary, mode, { showNote = true, profileId = null } = {}) {
+export function renderMedals(summary, mode, { showNote = true, profileId = null, month = null } = {}) {
   if (!summary) return;
 
   medalsBySlug = new Map(summary.medals.map((m) => [m.slug, m]));
-  announceNewMedals(summary, medalBaselineKey(profileId, mode));
+  announceNewMedals(summary, medalBaselineKey(profileId, mode, month));
   lastRender = summary;
 
   /*

@@ -1982,8 +1982,10 @@ Built in one go without the owner's design, and taken out before any release. Th
 
 - **Where:** a window from the bottom of Settings -> Scores & pp, which names the mode. Not in Options:
   the menu is full enough for something used this rarely.
-- **Past months stay in it.** The first version let the profile's own rank come from an old month, chosen
-  in Settings. The owner kept the curves and left that out, so a profile's rank always means today's.
+- **The profile's own rank can be a past month's too**, from the one Global ranking source
+  dropdown. Its hint says it is a leaderboard, so a month isn't taken for a pp rework.
+  Current is the default, and hovering the rank names the month. The merge had left this out; the owner
+  then asked for it.
 - **Country rank** is today's, since no list of a past month's countries exists.
 
 ## 5.92 - osu!'s other medals: packs, spotlights and Hush-Hush

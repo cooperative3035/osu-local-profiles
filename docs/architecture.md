@@ -821,9 +821,13 @@ About 15-20KB per mode. It's labelled as an estimate. It's allowed where a secon
 isn't, because a stale curve degrades gradually. Refresh it with a newer `--dump` (see
 `docs/maintaining.md`).
 
-**Past months are for the rank calculator alone** (Settings -> Scores & pp -> Rank calculator,
-`Http/RankEstimateApi.cs`). A profile's rank is always today's: with an old curve behind it, its rank
-history, rankings and rank medals would each mean something else. `Calc/RankHistory.cs` reads
+**Past months** are for the rank calculator (Settings -> Scores & pp -> Rank calculator,
+`Http/RankEstimateApi.cs`) and for **Global ranking source** set to one (`globalRankSource: "2014-12"`).
+`Ranks.Month` holds that choice for the whole app, so `Ranks.Estimate` gives the profile's rank, its rank
+graph, rank medals, rankings and exports the same month; a mode with no curve for it keeps today's.
+Rank medals are never stored or dated, so going back takes them away with nothing in Recent to undo;
+one imported from osu! stays. `Ranks.Today` is for what must stay current: the calculator's Now, and
+where to look in osu!'s own list. Country rank is always today's. `Calc/RankHistory.cs` reads
 `rank-history.json.br` on first use: 515 curves, 2014-05 to 2025-12, in 0.4 MB. osu!taiko, osu!catch
 and osu!mania start in 2015-08. `npm run rank:history -- <osutrack_updates_full.csv.gz>` builds it from
 osu!track's public updates: each player's newest pp and rank in a month, thinned to a curve. The

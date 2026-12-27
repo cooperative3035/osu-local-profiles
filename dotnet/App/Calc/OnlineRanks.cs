@@ -189,7 +189,7 @@ internal sealed class OnlineRanks(Database db, OsuApi api, Action updated)
         if (withGlobal)
         {
             // Where the app's own estimate says to look: the global list only when pp may be on it.
-            var estimate = Ranks.Estimate(pp, mode)?.Rank;
+            var estimate = Ranks.Today(pp, mode)?.Rank;
             if (estimate is null or <= ListLimit * 3 / 2)
             {
                 global = (await Locate(mode, "", pp, estimate is { } r ? (int)((r - 1) / PageLength) + 1 : null))?.Rank;

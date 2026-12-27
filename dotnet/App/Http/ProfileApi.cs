@@ -72,7 +72,8 @@ internal static class ProfileApi
         var e = Eligibility.Of(settings, opts.StatusKnown);
         var favorites = new FavoriteScope(profileId, opts.Config["sharedFavorites"] is { ValueKind: System.Text.Json.JsonValueKind.True });
 
-        var rulesKey = $"{profileId}:{Js.NumberToString(mode)}:{JsonText.Stringify(e)}";
+        // The month too: rank medals follow it.
+        var rulesKey = $"{profileId}:{Js.NumberToString(mode)}:{JsonText.Stringify(e)}:{Ranks.Month}";
         var aggregates = cache.Remember($"aggregates:{rulesKey}", () =>
         {
             var extras = ExtraMedals.Earned(db, profileId, e);
@@ -91,9 +92,13 @@ internal static class ProfileApi
         // its own key so changing the incomplete-play display does not invalidate unrelated work.
         var recentTotal = cache.Remember($"recentTotal:{rulesKey}:{settings.ShowIncompleteInRecent}",
             () => Stats.RecentPlayTotal(db, profileId, mode, e, settings.ShowIncompleteInRecent));
-        var table = Ranks.Table(mode);
         var online = opts.OnlineRanks?.View(profileId, mode is 0 or 1 or 2 or 3 ? (int)mode : -1, stats.TotalPp, settings.Country, (long)settings.LinkedUserId,
             withGlobal: AppConfig.GlobalRankSource(opts.Config["globalRankSource"]) == "osu-api");
+
+        // osu!'s own ranking when asked for and answered, and the app's estimate otherwise.
+        var rank = online?.Global is { } onlineRank ? new RankEstimate(onlineRank, OnlineRankSource) : Ranks.Estimate(stats.TotalPp, mode);
+        // A past month's curve is a sample of its players, so it has no count of them to give.
+        var table = rank is not null && rank.Dump == Ranks.Month ? null : Ranks.Table(mode);
 
         return new
         {
@@ -121,8 +126,7 @@ internal static class ProfileApi
                 ppSource = opts.PpSource is { } service && service.State().Source is { Length: > 0 } inUse
                     && (Calc.RosuHelper.Rework(inUse) is null || mode == 0) ? opts.CalculatorVersion : null,
             },
-            // osu!'s own ranking when asked for and answered, and the app's estimate otherwise.
-            rank = online?.Global is { } onlineRank ? new RankEstimate(onlineRank, OnlineRankSource) : Ranks.Estimate(stats.TotalPp, mode),
+            rank,
             countryRank = online?.Country,
             // Players: what the page divides the rank by for its tier, as osu-web does (issue #30).
             rankSource = table is null ? null : new { table.Dump, table.Sampled, table.Players },
