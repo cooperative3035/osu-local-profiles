@@ -295,7 +295,10 @@ internal sealed class OfficialCalculator : IDisposable
 internal sealed record DifficultyInfo(double Stars, double MaxCombo, double LengthMs, double Bpm, List<DisplaySetting> Settings,
     double Circles, double Sliders, StarParts Parts);
 
-/// <summary>What osu!standard's star rating is made of; none in the other modes, or under a rosu-pp rework.</summary>
+/// <summary>
+/// What osu!standard's star rating is made of; none in the other modes. A rosu-pp rework has its own,
+/// the older ones without reading or flashlight, and none from a build made before they were sent.
+/// </summary>
 internal sealed record StarParts(double? Aim, double? Speed, double? Reading, double? Flashlight);
 
 /// <summary>One of a ruleset's settings as song select shows it (<c>CS</c>, <c>AR</c>, <c>OD</c>, <c>HP</c>, mania's <c>KC</c>...).</summary>

@@ -9,7 +9,8 @@
   By [@cooperative3035](https://github.com/cooperative3035).
 
 - **What a star rating is made of.** Hover the star rating on an osu!standard score, or on a beatmap's
-  list of difficulties, for its aim, speed, reading and flashlight.
+  list of difficulties, for its aim, speed, reading and flashlight. rosu-pp's reworks show the parts they
+  have, once you press **Build again** in **Settings → Scores & pp**.
   By [@cooperative3035](https://github.com/cooperative3035).
 
 - **Rank calculator.** The global rank a pp total has now, or had in any month back to 2014, and its

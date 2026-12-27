@@ -53,6 +53,21 @@ public sealed class RosuHelperTests : IDisposable
     }
 
     [Fact]
+    public void An_answer_is_seven_numbers_and_the_star_parts_the_rework_has()
+    {
+        Assert.Equal([100.5, 5, 40, 30, 20, 0, 0, 2.5, 1.5, double.NaN, double.NaN], RosuHelper.Answer("ok 100.5 5 40 30 20 0 0 aim=2.5 speed=1.5"));
+        Assert.Equal([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], RosuHelper.Answer("ok 1 2 3 4 5 6 7 aim=8 speed=9 flashlight=10 reading=11"));
+        // 1.39.0's wrapper sends the seven alone, and a part that isn't a number costs only itself.
+        Assert.All(RosuHelper.Answer("ok 1 2 3 4 5 6 7")[7..], part => Assert.True(double.IsNaN(part)));
+        Assert.True(double.IsNaN(RosuHelper.Answer("ok 1 2 3 4 5 6 7 aim=NaN speed=9")[7]));
+        foreach (var bad in new[] { "ok 1 2 3", "ok 1 2 3 4 5 6 NaN", "ok 1 2 3 4 5 6 aim=7", "ready", "" })
+        {
+            Assert.Throws<InvalidOperationException>(() => RosuHelper.Answer(bad));
+        }
+        Assert.Equal("no such map", Assert.Throws<InvalidOperationException>(() => RosuHelper.Answer("error no such map")).Message);
+    }
+
+    [Fact]
     public void A_build_from_an_older_wrapper_is_out_of_date_and_none_is_none()
     {
         var source = Path.Combine(data, "source");

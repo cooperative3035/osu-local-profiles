@@ -1049,9 +1049,12 @@ them, with their settings, so a custom rate or Difficulty Adjust is priced as pl
 read only the legacy bits, and a mod those can't carry is refused (`RosuHelper.Request`). Taiko, catch and mania are priced by osu! as
 ever, so a score's `pp_version` is the rework's label or osu!'s release by ruleset
 (`OfficialCalculator.VersionFor`), and "outdated" compares each against what prices its own ruleset
-(`Recompute.PricedByOtherSql`). A build from an older wrapper (`RosuHelper.Stamp`) is refused until
-built again. In use, it is config.json's `ppSource` as `rosu-pp:2019-02`, and a launch without its
-build prices nothing.
+(`Recompute.PricedByOtherSql`). After the seven numbers a rework names what its star rating is made of,
+as many parts as it has, for the hover: aim and speed, flashlight from November 2021 and reading from
+July 2026. A build from an older wrapper (`RosuHelper.Stamp`) is offered to be built again, and refused
+when its protocol is too old; 1.39.0's (`RosuHelper.WithoutStarParts`) still prices, with no parts.
+In use, it is config.json's `ppSource` as `rosu-pp:2019-02`, and a launch without its build prices
+nothing.
 
 ### Stop
 

@@ -5893,7 +5893,8 @@ function renderPpRosu(s, busy) {
     select.innerHTML = [...r.reworks].reverse().map((date) => `<option value="${escapeHtml(date)}">${escapeHtml(reworkName(date))}</option>`).join('');
     if (current) select.value = current;
   }
-  $('ppRosuPick').hidden = !r.built || r.outdated;
+  // A build from an earlier version still prices; one too old to says so when it is used.
+  $('ppRosuPick').hidden = !r.built;
   const use = $('ppRosuUse');
   if (use.dataset.armed !== '1') use.textContent = select.value === current ? t('ppRosu.inUseShort') : t('ppRosu.use');
   use.disabled = busy || select.value === current;

@@ -786,6 +786,9 @@ osu!standard pp as each pp rework from 2014 to 2026 calculated it, from rosu-pp.
    takes a few minutes.
 3. Pick a rework and press **Use**. Every score is recalculated, as with your own source.
 
+Hovering a star rating shows the parts that rework has: aim and speed, flashlight from November 2021, and
+reading from July 2026. Press **Build again** first if yours was built by an earlier version.
+
 Taiko, catch and mania keep osu!'s own pp, and the rank estimate means little while a rework is in
 use. The reworks from 2024 on also price a rate osu! has no pp for, above 2x or below 0.5x, as neki,
 neomod and McOsu can play.

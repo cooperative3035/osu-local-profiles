@@ -57,8 +57,12 @@ public class OfficialTests
         Assert.True(dark.Stars > plain.Stars);
         // No other mode has these, and a rework's rating is not made of osu!'s parts.
         Assert.Equal(new StarParts(null, null, null, null), (await calculator.Difficulty(path, 1, []))!.Parts);
-        using var rework = OfficialCalculator.WithRework("rosu-pp 2019-02", (_, _, _) => [100, 5]);
-        Assert.Equal(new StarParts(null, null, null, null), (await rework.Difficulty(path, 0, []))!.Parts);
+        // A rework's own parts, never osu!'s beside its stars: those it has, and none from an older build.
+        using var rework = OfficialCalculator.WithRework("rosu-pp 2021-11", (_, _, _) => RosuHelper.Answer("ok 100 5 1 1 1 0 0 aim=2.5 speed=1.5 flashlight=0.5"));
+        Assert.Equal(new StarParts(2.5, 1.5, null, null), (await rework.Difficulty(path, 0, []))!.Parts);
+        Assert.Equal(new StarParts(2.5, 1.5, null, 0.5), (await rework.Difficulty(path, 0, [JsonText.From(new { acronym = "FL" })]))!.Parts);
+        using var older = OfficialCalculator.WithRework("rosu-pp 2021-11", (_, _, _) => RosuHelper.Answer("ok 100 5 1 1 1 0 0"));
+        Assert.Equal(new StarParts(null, null, null, null), (await older.Difficulty(path, 0, []))!.Parts);
     }
 
     [Fact]

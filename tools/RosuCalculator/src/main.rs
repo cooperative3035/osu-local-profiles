@@ -9,7 +9,8 @@
 //! stable's total score, Classic (0/1) -- then the mods as osu!lazer writes them, with their
 //! settings and without Classic (`[{"acronym":"DT","settings":{"speed_change":1.3}}]`). The answer
 //! is one line: `ok` and seven numbers (pp, stars, aim, speed, accuracy, flashlight and reading
-//! pp), or `error` and why.
+//! pp), then what the stars are made of, as many as the rework has (`aim=3.47 speed=1.98`, and
+//! `flashlight` and `reading`); or `error` and why.
 //!
 //! The reworks from 2024 on read the mods with their settings, so a custom rate or Difficulty
 //! Adjust is priced as played. The older ones read the bits alone, and the app never asks them
@@ -23,7 +24,7 @@ use std::error::Error;
 use std::io::{BufRead, Write};
 
 /// What the app checks it is talking to; bumped whenever a request or an answer changes.
-const PROTOCOL: &str = "rosu-reworks-3";
+const PROTOCOL: &str = "rosu-reworks-4";
 
 fn calculate(request: &str) -> Result<String, Box<dyn Error>> {
     let mut args = request.split('\t');
@@ -80,33 +81,36 @@ fn calculate(request: &str) -> Result<String, Box<dyn Error>> {
                 .small_tick_hits(small)
         };
     }
+    // Each star part by its name in the answer and its field in the rework, which renamed them over the years.
     macro_rules! output {
-        ($a:expr, $reading:expr) => {{
+        ($a:expr, $reading:expr, $($part:ident = $field:ident),+) => {{
             let a = $a;
-            format!(
+            let mut answer = format!(
                 "{} {} {} {} {} {} {}",
                 a.pp, a.difficulty.stars, a.pp_aim, a.pp_speed, a.pp_acc, a.pp_flashlight, $reading
-            )
+            );
+            $(answer.push_str(&format!(" {}={}", stringify!($part), a.difficulty.$field));)+
+            answer
         }};
     }
     macro_rules! old {
-        ($m:ident) => {
-            output!(score!($m::OsuPP::new(&map)).calculate(), 0)
+        ($m:ident, $($part:ident = $field:ident),+) => {
+            output!(score!($m::OsuPP::new(&map)).calculate(), 0, $($part = $field),+)
         };
     }
     Ok(match version {
-        "2014-05" => old!(osu_2014_may),
-        "2014-07" => old!(osu_2014_july),
-        "2015-02" => old!(osu_2015_february),
-        "2015-04" => old!(osu_2015_april),
-        "2018-05" => old!(osu_2018),
-        "2019-02" => old!(osu_2019),
-        "2021-01" => old!(osu_2021_january),
-        "2021-07" => old!(osu_2021_july),
-        "2021-11" => old!(osu_2021_november),
-        "2022-09" => old!(osu_2022),
-        "2024-10" => output!(modern!(osu_2024::OsuPP::new(&map)).calculate(), 0),
-        "2025-03" => output!(modern!(osu_2025::OsuPP::new(&map)).calculate()?, 0),
+        "2014-05" => old!(osu_2014_may, aim = aim_strain, speed = speed_strain),
+        "2014-07" => old!(osu_2014_july, aim = aim_strain, speed = speed_strain),
+        "2015-02" => old!(osu_2015_february, aim = aim_strain, speed = speed_strain),
+        "2015-04" => old!(osu_2015_april, aim = aim_strain, speed = speed_strain),
+        "2018-05" => old!(osu_2018, aim = aim_strain, speed = speed_strain),
+        "2019-02" => old!(osu_2019, aim = aim_strain, speed = speed_strain),
+        "2021-01" => old!(osu_2021_january, aim = aim_strain, speed = speed_strain),
+        "2021-07" => old!(osu_2021_july, aim = aim_strain, speed = speed_strain),
+        "2021-11" => old!(osu_2021_november, aim = aim_strain, speed = speed_strain, flashlight = flashlight_rating),
+        "2022-09" => old!(osu_2022, aim = aim, speed = speed, flashlight = flashlight),
+        "2024-10" => output!(modern!(osu_2024::OsuPP::new(&map)).calculate(), 0, aim = aim, speed = speed, flashlight = flashlight),
+        "2025-03" => output!(modern!(osu_2025::OsuPP::new(&map)).calculate()?, 0, aim = aim, speed = speed, flashlight = flashlight),
         "2025-11" => {
             let builder = modern!(rosu_pp::osu::OsuPerformance::new(&map));
             let builder = if legacy_score > 0 {
@@ -114,7 +118,7 @@ fn calculate(request: &str) -> Result<String, Box<dyn Error>> {
             } else {
                 builder
             };
-            output!(builder.calculate()?, 0)
+            output!(builder.calculate()?, 0, aim = aim, speed = speed, flashlight = flashlight)
         }
         "2026-07" => {
             let july = july_pp::Beatmap::from_bytes(&bytes)?;
@@ -127,7 +131,7 @@ fn calculate(request: &str) -> Result<String, Box<dyn Error>> {
             };
             let result = builder.calculate()?;
             let reading = result.pp_reading;
-            output!(result, reading)
+            output!(result, reading, aim = aim, speed = speed, flashlight = flashlight, reading = reading)
         }
         _ => return Err("unknown rework".into()),
     })

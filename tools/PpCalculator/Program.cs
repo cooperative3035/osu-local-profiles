@@ -372,31 +372,37 @@ public static class Program
         // notes with the sliders, and the beatmap's own whatever ruleset it is played in.
         var types = source.HitObjects.OfType<osu.Game.Rulesets.Objects.Legacy.IHasLegacyHitObjectType>().Select(h => h.LegacyType).ToList();
 
-        // A rework's own star rating, for osu!standard: a perfect play, which stars don't depend on.
+        // What osu!standard's star rating is made of.
+        var ownStars = attributes as osu.Game.Rulesets.Osu.Difficulty.OsuDifficultyAttributes;
+        double? aim = ownStars?.AimDifficulty, speed = ownStars?.SpeedDifficulty, flashlight = ownStars?.FlashlightDifficulty, reading = null;
+#if !OSU_SOURCE_LACKS_READING
+        reading = ownStars?.ReadingDifficulty;
+#endif
+
+        // A rework's own star rating and its parts, for osu!standard: a perfect play, which stars don't depend on.
         double stars = attributes.StarRating;
         if (rework is not null && request.Ruleset == 0)
         {
             var (bits, reworkMods) = ModsForRework(ruleset, mods, false);
-            stars = rework(request.BeatmapPath,
+            var reworked = rework(request.BeatmapPath,
             [
                 bits, attributes.MaxCombo, source.HitObjects.Count, 0, 0, 0, 1,
                 types.Count(t => t.HasFlag(LegacyHitObjectType.Slider)), 0, 0, 0, mods.Any(m => m is ModClassic) ? 1 : 0,
-            ], reworkMods)[1];
+            ], reworkMods);
+            stars = reworked[1];
+            // After the seven numbers: aim, speed, flashlight and reading, NaN for one the rework doesn't have.
+            double? Part(int i) => reworked.Length > i && double.IsFinite(reworked[i]) ? reworked[i] : null;
+            (aim, speed, flashlight, reading) = (Part(7), Part(8), Part(9), Part(10));
         }
-
-        // The parts of osu!'s own star rating, which a rework's is not made of.
-        var parts = rework is null ? attributes as osu.Game.Rulesets.Osu.Difficulty.OsuDifficultyAttributes : null;
 
         return new
         {
             ok = true,
             stars,
-            aim = parts?.AimDifficulty,
-            speed = parts?.SpeedDifficulty,
-#if !OSU_SOURCE_LACKS_READING
-            reading = parts?.ReadingDifficulty,
-#endif
-            flashlight = mods.Any(m => m is ModFlashlight) ? parts?.FlashlightDifficulty : null,
+            aim,
+            speed,
+            reading,
+            flashlight = mods.Any(m => m is ModFlashlight) ? flashlight : null,
             maxCombo = attributes.MaxCombo,
             // As osu-web's beatmapset page has it: from the start of the song to the end of its last object.
             lengthMs = BeatmapExtensions.CalculatePlayableBounds(playable.HitObjects).end / rate,

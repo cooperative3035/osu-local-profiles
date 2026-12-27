@@ -20,8 +20,41 @@ internal static class RosuHelper
     /// <summary>A rework as config.json's <c>ppSource</c> names it: <c>rosu-pp:2019-02</c>.</summary>
     public const string Prefix = "rosu-pp:";
 
-    /// <summary>What a build must answer <c>--check</c> with, or it speaks another protocol.</summary>
-    public const string Protocol = "rosu-reworks-3";
+    /// <summary>What a build says it speaks as it starts.</summary>
+    public const string Protocol = "rosu-reworks-4";
+
+    /// <summary>
+    /// The protocol 1.39.0's wrapper speaks, still taken: it prices the same, without what the stars are
+    /// made of, which building it again adds. Drop it with any change to a price or a request.
+    /// </summary>
+    public const string WithoutStarParts = "rosu-reworks-3";
+
+    /// <summary>What the stars are made of, by the names the wrapper answers them under, after its seven numbers.</summary>
+    private static readonly string[] StarPartNames = ["aim", "speed", "flashlight", "reading"];
+
+    /// <summary>
+    /// The wrapper's answer to one score: pp, stars, and aim, speed, accuracy, flashlight and reading pp,
+    /// then the star rating's aim, speed, flashlight and reading, NaN for one the rework doesn't have.
+    /// </summary>
+    public static double[] Answer(string line)
+    {
+        if (line.StartsWith("error ", StringComparison.Ordinal)) throw new InvalidOperationException(line[6..]);
+        var words = line.Split(' ');
+        var values = new double[7 + StarPartNames.Length];
+        Array.Fill(values, double.NaN);
+        static bool Number(string text, out double value) => double.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out value) && double.IsFinite(value);
+        if (words.Length < 8 || words[0] != "ok" || !Enumerable.Range(0, 7).All(i => Number(words[i + 1], out values[i])))
+        {
+            throw new InvalidOperationException("the rosu-pp calculator answered something else");
+        }
+        foreach (var word in words.Skip(8))
+        {
+            var pair = word.Split('=');
+            var part = Array.IndexOf(StarPartNames, pair[0]);
+            if (part >= 0 && pair.Length == 2 && Number(pair[1], out var value)) values[7 + part] = value;
+        }
+        return values;
+    }
 
     /// <summary>Every rework the wrapper prices, oldest first, by the month it went live.</summary>
     public static readonly string[] Reworks =
@@ -97,7 +130,7 @@ internal static class RosuHelper
         }
     }
 
-    /// <summary>Built from an older wrapper than this app's: it may not answer what this one asks.</summary>
+    /// <summary>Built from an older wrapper than this app's: it may not answer everything this one does.</summary>
     public static bool Outdated(string dataDir, string sourceDir) =>
         Built(dataDir) is { } built && Stamp(sourceDir) is { } now && built.Stamp != now;
 
@@ -291,7 +324,7 @@ internal sealed class RosuProcess : IDisposable
         process.StandardInput.AutoFlush = true;
         _ = process.StandardError.BaseStream.CopyToAsync(Stream.Null);
         var helper = new RosuProcess(process);
-        if (helper.ReadLine() == $"ready {RosuHelper.Protocol}") return helper;
+        if (helper.ReadLine() is $"ready {RosuHelper.Protocol}" or $"ready {RosuHelper.WithoutStarParts}") return helper;
         helper.Dispose();
         return null;
     }
@@ -302,10 +335,7 @@ internal sealed class RosuProcess : IDisposable
         return line.Wait(Timeout) ? line.Result : null;
     }
 
-    /// <summary>
-    /// One score: pp, stars, and aim, speed, accuracy, flashlight and reading pp. Throws with the
-    /// rework's own reason when it can't price it.
-    /// </summary>
+    /// <summary>One score, as <see cref="RosuHelper.Answer"/> has it. Throws with the rework's own reason when it can't price it.</summary>
     public double[] Calculate(string rework, string beatmapPath, long[] fields, ReworkMods mods)
     {
         var request = RosuHelper.Request(rework, beatmapPath, fields, mods);
@@ -319,11 +349,7 @@ internal sealed class RosuProcess : IDisposable
                 Dispose();
                 throw new TimeoutException("the rosu-pp calculator did not answer");
             }
-            if (answer.StartsWith("error ", StringComparison.Ordinal)) throw new InvalidOperationException(answer[6..]);
-            if (!answer.StartsWith("ok ", StringComparison.Ordinal)) throw new InvalidOperationException("the rosu-pp calculator answered something else");
-            var values = answer[3..].Split(' ').Select(s => double.Parse(s, CultureInfo.InvariantCulture)).ToArray();
-            if (values.Length != 7 || values.Any(v => !double.IsFinite(v))) throw new InvalidOperationException("the rosu-pp calculator answered something else");
-            return values;
+            return RosuHelper.Answer(answer);
         }
     }
 

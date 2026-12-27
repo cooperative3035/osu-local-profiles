@@ -307,12 +307,11 @@ internal sealed class PpSource
 
     /// <summary>
     /// A rosu-pp rework (#66), from the build on this computer: osu!standard priced by it, the rest by
-    /// osu!. Refused when it isn't built, or was built from an older wrapper than this app's.
+    /// osu!. Refused when it isn't built, or its build is too old to answer what this app asks.
     /// </summary>
     private async Task<PpSourceState> SwitchToRework(string rework)
     {
         if (RosuHelper.Built(dataDir) is null) return Fail("build rosu-pp first");
-        if (RosuHelper.Outdated(dataDir, RosuSource)) return Fail("rosu-pp was built by an earlier version of this app; build it again");
         var (calculator, problem) = OfficialCalculator.CreateRework(rework, dataDir);
         if (calculator is null) return Fail(problem ?? "the rosu-pp calculator would not start");
         return await SwitchTo(calculator, RosuHelper.Prefix + rework);
