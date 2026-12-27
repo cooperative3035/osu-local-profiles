@@ -645,6 +645,7 @@
   "ppCalculator.ppCalculator": "pp-Rechner",
   "ppCalculator.recalculateHint": "Neue pp-Reworks werden beim Start automatisch neu berechnet. Klicke, um jetzt manuell neu zu berechnen.",
   "ppRecalculate": "Alle Scores neu berechnen",
+  "menu.calculators": "Rechner",
   "optPpCalc": "pp-Rechner",
   "ppCalc.asMapped": "Wie gemappt",
   "ppCalc.accuracy": "Genauigkeit",

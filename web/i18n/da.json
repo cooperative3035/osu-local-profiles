@@ -642,6 +642,7 @@
   "ppCalculator.ppCalculator": "pp-beregner",
   "ppCalculator.recalculateHint": "Nye pp-reworks genberegnes automatisk ved opstart. Klik for at genberegne manuelt nu.",
   "ppRecalculate": "Genberegn alle resultater",
+  "menu.calculators": "Beregnerne",
   "optPpCalc": "pp-beregner",
   "ppCalc.asMapped": "Som mappet",
   "ppCalc.accuracy": "Præcision",

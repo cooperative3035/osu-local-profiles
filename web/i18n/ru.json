@@ -672,6 +672,7 @@
   "ppCalculator.ppCalculator": "калькулятор pp",
   "ppCalculator.recalculateHint": "Новые реворки pp пересчитываются автоматически при запуске. Нажмите, чтобы пересчитать вручную сейчас.",
   "ppRecalculate": "Пересчитать все результаты",
+  "menu.calculators": "Калькуляторы",
   "optPpCalc": "Калькулятор pp",
   "ppCalc.asMapped": "Как в карте",
   "ppCalc.accuracy": "Точность",

@@ -660,6 +660,7 @@
   "ppCalculator.ppCalculator": "calculadora de pp",
   "ppCalculator.recalculateHint": "Los nuevos reworks de pp se recalculan solos al iniciar. Haz clic para recalcular ahora a mano.",
   "ppRecalculate": "Recalcular todas las puntuaciones",
+  "menu.calculators": "Calculadoras",
   "optPpCalc": "Calculadora de pp",
   "ppCalc.asMapped": "Como en el mapa",
   "ppCalc.accuracy": "Precisión",

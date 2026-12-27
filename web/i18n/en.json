@@ -683,6 +683,7 @@
   "optionsBtn": "Options ▾",
   "optLazerScoring.lazerScoring": "Lazer scoring",
   "optLazerScoring.title": "Show scores on osu!lazer's scale, where a nomod SS is 1,000,000. Off shows the classic, uncapped scale.",
+  "menu.calculators": "Calculators",
   "optPpCalc": "pp calculator",
   "optProfiles": "Profiles",
   "optSettings": "Settings",

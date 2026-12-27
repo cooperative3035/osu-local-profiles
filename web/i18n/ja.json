@@ -664,6 +664,7 @@
   "ppCalculator.ppCalculator": "pp 計算機",
   "ppCalculator.recalculateHint": "新しい pp リワークは起動時に自動で再計算されます。今すぐ手動で再計算するにはクリックしてください。",
   "ppRecalculate": "すべてのスコアを再計算",
+  "menu.calculators": "計算機",
   "optPpCalc": "pp 計算機",
   "ppCalc.asMapped": "マップのまま",
   "ppCalc.accuracy": "精度",

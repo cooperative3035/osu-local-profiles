@@ -665,6 +665,7 @@
   "ppCalculator.ppCalculator": "pp-laskin",
   "ppCalculator.recalculateHint": "Uudet pp-uudistukset lasketaan automaattisesti uudelleen käynnistyksessä. Napsauta laskeaksesi uudelleen nyt.",
   "ppRecalculate": "Laske kaikki tulokset uudelleen",
+  "menu.calculators": "Laskurit",
   "optPpCalc": "pp-laskin",
   "ppCalc.asMapped": "Kuten mapattu",
   "ppCalc.accuracy": "Tarkkuus",

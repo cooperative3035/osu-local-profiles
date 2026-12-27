@@ -643,6 +643,7 @@
   "ppCalculator.ppCalculator": "calculateur de pp",
   "ppCalculator.recalculateHint": "Les nouveaux reworks de pp sont recalculés automatiquement au démarrage. Clique pour recalculer maintenant.",
   "ppRecalculate": "Recalculer tous les scores",
+  "menu.calculators": "Calculatrices",
   "optPpCalc": "Calculateur de pp",
   "ppCalc.asMapped": "Comme mappé",
   "ppCalc.accuracy": "Précision",

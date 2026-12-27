@@ -669,6 +669,7 @@
   "ppCalculator.ppCalculator": "kalkulator pp",
   "ppCalculator.recalculateHint": "Nowe reworki pp są przeliczane automatycznie przy uruchomieniu. Kliknij, aby przeliczyć ręcznie teraz.",
   "ppRecalculate": "Przelicz wszystkie wyniki",
+  "menu.calculators": "Kalkulatory",
   "optPpCalc": "Kalkulator pp",
   "ppCalc.asMapped": "Jak w mapie",
   "ppCalc.accuracy": "Celność",

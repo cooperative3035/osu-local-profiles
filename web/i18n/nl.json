@@ -633,6 +633,7 @@
   "ppCalculator.ppCalculator": "pp-rekenmachine",
   "ppCalculator.recalculateHint": "Nieuwe pp-reworks worden bij het starten automatisch opnieuw berekend. Klik om nu handmatig opnieuw te berekenen.",
   "ppRecalculate": "Alle scores opnieuw berekenen",
+  "menu.calculators": "Rekenmachines",
   "optPpCalc": "pp-rekenmachine",
   "ppCalc.asMapped": "Zoals gemapt",
   "ppCalc.accuracy": "Nauwkeurigheid",

@@ -647,6 +647,7 @@
   "ppCalculator.ppCalculator": "pp-kalkylator",
   "ppCalculator.recalculateHint": "Nya pp-reworks räknas om automatiskt vid start. Klicka för att räkna om manuellt nu.",
   "ppRecalculate": "Räkna om alla resultat",
+  "menu.calculators": "Beräknare",
   "optPpCalc": "pp-kalkylator",
   "ppCalc.asMapped": "Som mappad",
   "ppCalc.accuracy": "Träffsäkerhet",

@@ -666,6 +666,7 @@
   "ppCalculator.ppCalculator": "pp 计算器",
   "ppCalculator.recalculateHint": "新的 pp 重做会在启动时自动重新计算。点击可立即手动重新计算。",
   "ppRecalculate": "重新计算所有成绩",
+  "menu.calculators": "计算器",
   "optPpCalc": "pp 计算器",
   "ppCalc.asMapped": "按谱面原样",
   "ppCalc.accuracy": "准确率",

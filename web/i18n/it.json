@@ -654,6 +654,7 @@
   "ppCalculator.ppCalculator": "calcolatore di pp",
   "ppCalculator.recalculateHint": "I nuovi rework del pp vengono ricalcolati da soli all'avvio. Clicca per ricalcolare subito a mano.",
   "ppRecalculate": "Ricalcola tutti i punteggi",
+  "menu.calculators": "Calcolatori",
   "optPpCalc": "Calcolatore di pp",
   "ppCalc.asMapped": "Come mappato",
   "ppCalc.accuracy": "Precisione",
