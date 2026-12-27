@@ -176,6 +176,7 @@ Thank you to [Sheppsu's project](https://github.com/Sheppsu/osu-score-tracker) a
 - [ppy/osu](https://github.com/ppy/osu) - official rulesets and performance calculator
 - [ppy/osu-web](https://github.com/ppy/osu-web) - mod glyphs, grade badges, stable's grade letters, the guest avatar, default banner, mode icons, mod badge styling (AGPL-3.0-or-later, © ppy Pty Ltd), plus mod and medal definitions
 - [data.ppy.sh](https://data.ppy.sh) - public ladder dumps behind the pp-to-rank curves
+- [osu!track](https://ameobea.me/osutrack/) by [Ameo](https://cprimozic.ameo.dev/blog/osu-statistics-1/) - public update dump behind the rank calculator's past months
 - [Twemoji](https://github.com/jdecked/twemoji) - country flag artwork
 - [tosu](https://github.com/tosuapp/tosu) - how osu!stable is read while it runs: its memory patterns and pointer offsets (LGPL-3.0)
 - [fyne.io/systray](https://github.com/fyne-io/systray), [godbus/dbus](https://github.com/godbus/dbus) and [golang.org/x/sys](https://pkg.go.dev/golang.org/x/sys) for the tray launcher
