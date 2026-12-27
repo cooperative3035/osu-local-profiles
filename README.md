@@ -161,7 +161,7 @@ neomod keeps its fails, quits and retries as replays (grade F) once its hidden `
 
 - pp reworks arrive as app updates: install them when offered, or turn on **Auto-update**
 - Global rank is an estimate, from a curve built on data.ppy.sh's player samples (updated automatically)
-- Country rank not supported (small sample size)
+- Country rank needs the osu! API connected in Settings, and only covers your country's top 10,000
 - Incomplete plays (fail, quit, retry) not supported in McOsu, in neomod only with its `save_failed_scores` on, and in osu!stable only while the app is running, on Windows.
 
 ## Contributing
@@ -176,7 +176,8 @@ Thank you to [Sheppsu's project](https://github.com/Sheppsu/osu-score-tracker) a
 - [ppy/osu](https://github.com/ppy/osu) - official rulesets and performance calculator
 - [ppy/osu-web](https://github.com/ppy/osu-web) - mod glyphs, grade badges, stable's grade letters, the guest avatar, default banner, mode icons, mod badge styling (AGPL-3.0-or-later, © ppy Pty Ltd), plus mod and medal definitions
 - [data.ppy.sh](https://data.ppy.sh) - public ladder dumps behind the pp-to-rank curves
-- [osu!track](https://ameobea.me/osutrack/) by [Ameo](https://cprimozic.ameo.dev/blog/osu-statistics-1/) - public update dump behind the rank calculator's past months
+- [osu!track](https://ameobea.me/osutrack/) by [Ameo](https://cprimozic.ameo.dev/blog/osu-statistics-1/) - public update dump behind past months' global ranks
+- [Osekai](https://inex.osekai.net/medals) - Hush-Hush medal solutions
 - [Twemoji](https://github.com/jdecked/twemoji) - country flag artwork
 - [tosu](https://github.com/tosuapp/tosu) - how osu!stable is read while it runs: its memory patterns and pointer offsets (LGPL-3.0)
 - [fyne.io/systray](https://github.com/fyne-io/systray), [godbus/dbus](https://github.com/godbus/dbus) and [golang.org/x/sys](https://pkg.go.dev/golang.org/x/sys) for the tray launcher
@@ -193,6 +194,6 @@ osu-web's own AGPL-3.0 licence. See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES
 
 osu!'s Torus and Venera fonts are not included and are only used if already installed on your PC. Otherwise, Nunito font is used by the app.
 
-This app does **not** log in to osu!, use API credentials, submit anything to your account, or automate/assist gameplay in any way. Signing in to GitHub or Google is optional, only for hosting and backups.
+This app does **not** log in to osu!, submit anything to your account, or automate/assist gameplay in any way. Connecting the osu! API is optional, only for rankings, and uses an OAuth application of your own. Signing in to GitHub or Google is optional, only for hosting and backups.
 
 "osu!" and "ppy" are trademarks of ppy Pty Ltd. This is an unofficial community project and is not affiliated with, endorsed by, or associated with osu! or ppy Pty Ltd.
