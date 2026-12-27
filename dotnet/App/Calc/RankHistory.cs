@@ -38,6 +38,9 @@ internal static class RankHistory
     public static long? Estimate(double pp, int mode, string month) =>
         Points(mode, month) is { } points ? Ranks.Interpolate(points, pp) : null;
 
+    /// <summary>The largest observed global rank that month, a lower bound on the ranked population.</summary>
+    public static double? Players(int mode, string month) => Points(mode, month)?.Max(p => p[1]);
+
     internal static double[][]? Points(int mode, string month)
     {
         if (Unpacked.TryGetValue((mode, month), out var known)) return known;

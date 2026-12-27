@@ -81,7 +81,7 @@ public sealed class RankMonthTests : IDisposable
         await Choose("2014-12");
         var then = await Look();
         Assert.InRange(then.Rank, 1, 1_000);
-        Assert.Equal((then.Rank, 4, then.Rank, now.Recent, false), (then.Graph, then.Medals, then.Board, then.Recent, then.Sample));
+        Assert.Equal((then.Rank, 4, then.Rank, now.Recent, true), (then.Graph, then.Medals, then.Board, then.Recent, then.Sample));
         await Choose("dumps");
         Assert.Equal(now, await Look());
     }

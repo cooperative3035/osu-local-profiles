@@ -47,6 +47,15 @@ public sealed class RankHistoryTests : IDisposable
         Assert.Null(RankHistory.Estimate(5_000, 0, "2013-01"));
     }
 
+    [Fact]
+    public void Historical_tiers_use_the_largest_observed_rank_for_the_month_and_mode()
+    {
+        foreach (var mode in Enumerable.Range(0, 4))
+            foreach (var month in RankHistory.MonthsFor(mode))
+                Assert.Equal(RankHistory.Points(mode, month)!.Max(p => p[1]), RankHistory.Players(mode, month));
+        Assert.Null(RankHistory.Players(3, "2014-12"));
+    }
+
     private Task<RankCalculatorAnswer> Ask(string query)
     {
         var context = new DefaultHttpContext();
@@ -63,6 +72,8 @@ public sealed class RankHistoryTests : IDisposable
         Assert.True(now.Players > 0);
         var then = await Ask("pp=5000&mode=0&month=2014-12");
         Assert.Equal(("osu-track", RankHistory.Estimate(5_000, 0, "2014-12")), (then.Source, then.Rank));
+        Assert.Equal(RankHistory.Players(0, "2014-12"), then.Players);
+        Assert.True(then.Players > 0);
         foreach (var bad in new[] { "pp=5000&mode=3&month=2014-12", "pp=0&mode=0", "pp=-3&mode=0", "pp=NaN&mode=0", "mode=0", "pp=5000&mode=9", "pp=5000&mode=0&month=nonsense" })
         {
             Assert.Equal((null, "unavailable"), ((await Ask(bad)).Rank, (await Ask(bad)).Reason));

@@ -7,7 +7,7 @@ namespace OsuLocalProfiles.Http;
 
 /// <param name="Source">What the rank came from: <c>dumps</c>, <c>osu-api</c> or <c>osu-track</c>.</param>
 /// <param name="Reason">Why there is no rank, when there is none.</param>
-/// <param name="Players">How many players the mode has today, for the rank's tier colour; none for a past month.</param>
+/// <param name="Players">The estimated ranked population for the tier colour.</param>
 internal sealed record RankCalculatorAnswer(string Source, long? Rank, string? Reason, double? Players = null);
 
 /// <summary>The rank calculator: the rank a pp total has now, or had in a past month.</summary>
@@ -35,7 +35,7 @@ internal static class RankEstimateApi
         if (month != "")
         {
             var then = RankHistory.Estimate(pp, (int)mode, month);
-            return new(source, then, then is null ? "unavailable" : null);
+            return new(source, then, then is null ? "unavailable" : null, RankHistory.Players((int)mode, month));
         }
         var players = Ranks.Table(mode)?.Players;
         // osu!'s own list when chosen and answering, and the app's estimate otherwise, as on the profile.

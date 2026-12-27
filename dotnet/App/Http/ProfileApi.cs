@@ -97,8 +97,14 @@ internal static class ProfileApi
 
         // osu!'s own ranking when asked for and answered, and the app's estimate otherwise.
         var rank = online?.Global is { } onlineRank ? new RankEstimate(onlineRank, OnlineRankSource) : Ranks.Estimate(stats.TotalPp, mode);
-        // A past month's curve is a sample of its players, so it has no count of them to give.
-        var table = rank is not null && rank.Dump == Ranks.Month ? null : Ranks.Table(mode);
+        // Historical curves only cover observed players. Their largest rank is a lower bound
+        // on the population, just as the last place in a current curve estimates it.
+        var historicalPlayers = rank is not null && rank.Dump == Ranks.Month && mode is 0 or 1 or 2 or 3
+            ? RankHistory.Players((int)mode, rank.Dump) : null;
+        var table = Ranks.Table(mode);
+        var rankSource = historicalPlayers is { } players
+            ? new { Dump = rank!.Dump, Sampled = (double?)null, Players = players }
+            : table is null ? null : new { table.Dump, Sampled = (double?)table.Sampled, table.Players };
 
         return new
         {
@@ -129,7 +135,7 @@ internal static class ProfileApi
             rank,
             countryRank = online?.Country,
             // Players: what the page divides the rank by for its tier, as osu-web does (issue #30).
-            rankSource = table is null ? null : new { table.Dump, table.Sampled, table.Players },
+            rankSource,
             imported = stats.BonusPpBorrowed ? Standing.Imported(db, profileId, mode) : null,
             // osu!'s Daily Challenge and Ranked Play for the linked account, as last read; null for none.
             online = OnlineStats.View(db, profileId, mode),
