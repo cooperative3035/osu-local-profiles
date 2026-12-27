@@ -2029,6 +2029,12 @@ const rankCalc = JSON.parse(
     document.querySelector('#settingsNav [data-settings-page="scores"]').click();
     $('settingsOpenRankCalculator').click();
     const out = { opens: !$('rankCalculatorModal').hidden, mode: $('rankCalculatorMode').textContent };
+    const modes = $('rankCalculatorModes').querySelectorAll('button');
+    const originalMode = [...modes].find((b) => b.getAttribute('aria-pressed') === 'true');
+    const otherMode = [...modes].find((b) => b !== originalMode);
+    otherMode.click();
+    out.modeSwitch = modes.length === 4 && otherMode.getAttribute('aria-pressed') === 'true';
+    originalMode.click();
     out.months = await until(() => $('rankCalculatorMonth').options.length > 100);
     const ask = async (month) => {
       $('rankCalculatorPp').value = '5000';
@@ -2058,6 +2064,7 @@ const rankCalc = JSON.parse(
   })()`),
 );
 check('Settings -> Scores & pp opens it', rankCalc.opens, true);
+check('it offers four selectable game modes', rankCalc.modeSwitch, true);
 check('it says which mode it is for', rankCalc.mode.startsWith('osu!'), true);
 check('it offers the months there are curves for', rankCalc.months, true);
 check('changing the question clears the old answer', rankCalc.stale, true);

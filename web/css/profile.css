@@ -6012,6 +6012,35 @@ html.sticky-section-tabs {
   margin-bottom: 12px;
 }
 
+.rank-calculator__modes {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.rank-calculator__modes button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-base);
+  background: hsl(var(--hsl-b6));
+  color: hsl(var(--hsl-h1));
+  font-size: 21px;
+}
+
+.rank-calculator__modes button:hover,
+.rank-calculator__modes button[aria-pressed="true"] {
+  color: #fff;
+  border-color: hsl(var(--hsl-h1));
+}
+
+.rank-calculator__modes button[aria-pressed="true"] {
+  background: hsl(var(--hsl-h2));
+}
+
 .rank-calculator__directions {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

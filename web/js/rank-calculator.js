@@ -32,7 +32,9 @@ export function monthOptions(months) {
 
 /** The months this mode has a curve for, and the countries. */
 async function fillChoices(country) {
-  const { months, countries } = await ask('/api/rank-choices', { mode });
+  const requestedMode = mode;
+  const { months, countries } = await ask('/api/rank-choices', { mode: requestedMode });
+  if (requestedMode !== mode) return;
   const month = $('rankCalculatorMonth');
   const chosen = month.value;
   month.replaceChildren(new Option(t('rankCalculator.now'), ''), ...monthOptions(months));
@@ -129,6 +131,7 @@ async function showPp(rank, month, country, place) {
 /** `country` is the profile's own, to start from, and `place` where the osu! API is connected. */
 export function openRankCalculator(currentMode, { country, place }) {
   mode = currentMode;
+  selectMode(mode);
   clearResult();
   $('rankCalculatorMode').textContent = MODE_NAMES[mode];
   $('rankCalculatorModal').hidden = false;
@@ -163,6 +166,25 @@ export function openRankCalculator(currentMode, { country, place }) {
     $('rankCalculatorCountryResult').hidden = !inCountry;
     $('rankCalculatorResult').hidden = false;
     $('rankCalculatorCalculate').disabled = false;
+  };
+}
+
+function selectMode(next) {
+  mode = next;
+  $('rankCalculatorMode').textContent = MODE_NAMES[mode];
+  for (const button of $('rankCalculatorModes').querySelectorAll('button'))
+    button.setAttribute('aria-pressed', String(Number(button.dataset.mode) === mode));
+  clearResult();
+}
+
+for (const button of $('rankCalculatorModes').querySelectorAll('button')) {
+  button.onclick = () => {
+    const next = Number(button.dataset.mode);
+    if (next === mode) return;
+    selectMode(next);
+    const month = $('rankCalculatorMonth');
+    month.replaceChildren(new Option(t('rankCalculator.now'), ''));
+    void fillChoices().catch(() => {});
   };
 }
 
