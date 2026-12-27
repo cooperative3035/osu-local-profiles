@@ -303,15 +303,21 @@ function statusLabel(status) {
 /* The difficulty popup                                                      */
 /* ------------------------------------------------------------------------ */
 
+/** Where the app works out the parts of a score's star rating, which osu!standard alone has. */
+export const scoreStarParts = (score, noMods = false) =>
+  score.mode === 0 && Number.isSafeInteger(score.id) ? `/api/scores/${score.id}/star-parts${noMods ? '?nomod=1' : ''}` : null;
+
 /** osu-web's `formatStarRating`: two decimals. */
 const stars = (n) => (n == null ? '?' : n.toFixed(2));
 
-/** osu-web's `difficulty-badge`: the star rating on a pill in its own difficulty colour. */
-export function difficultyBadge(rating, mapId = null, mode = null) {
+/**
+ * osu-web's `difficulty-badge`: the star rating on a pill in its own difficulty colour, opening
+ * the parts of it that the app answers at `starParts` (web/js/tooltip.js).
+ */
+export function difficultyBadge(rating, starParts = null) {
   const bg = getDiffColour(rating) ?? 'hsl(var(--hsl-b5))';
-  const trigger = Number.isSafeInteger(mapId) && mapId > 0 && mode === 'osu'
-    ? ` tabindex="0" data-star-map="${mapId}"` : '';
-  return `<span class="difficulty-badge"${trigger} style="--bg: ${bg}; color: ${getDiffTextColour(rating)}">
+  const parts = starParts ? ` data-star-parts="${starParts}"` : '';
+  return `<span class="difficulty-badge"${parts} style="--bg: ${bg}; color: ${getDiffTextColour(rating)}">
               <span class="difficulty-badge__icon">${ICON.star}</span>
               <span class="difficulty-badge__rating">${stars(rating)}</span>
             </span>`;
@@ -329,7 +335,7 @@ export function beatmapsPopupContent(card) {
           const href = d.id ? `https://osu.ppy.sh/beatmaps/${d.id}` : `https://osu.ppy.sh/beatmapsets/${card.id}`;
           return `<a class="beatmaps-popup-item" href="${href}" target="_blank" rel="noreferrer noopener">
             <span class="beatmaps-popup-item__icon" title="${escapeHtml(MODE_NAME[mode])}">${MODE_ICON[mode]}</span>
-            ${difficultyBadge(d.stars, d.id, d.mode ?? mode)}
+            ${difficultyBadge(d.stars, mode === 'osu' && Number.isSafeInteger(d.id) ? `/api/beatmaps/${d.id}/star-parts` : null)}
             <span class="beatmaps-popup-item__version u-ellipsis">${escapeHtml(d.version)}</span>
           </a>`;
         })

@@ -30,3 +30,12 @@ export function rankTier(rank, players) {
                 ? 'iron'
                 : null;
 }
+
+/** Gives a rank its tier's colour, or takes it away for null. */
+export function colourRank(el, tier) {
+  el.classList.toggle('rank-value', tier !== null);
+  for (const name of [...el.classList]) if (name.startsWith('rank-value--')) el.classList.remove(name);
+  if (tier) el.classList.add(`rank-value--${tier}`);
+  if (tier) el.style.setProperty('--colour', `var(--level-tier-${tier})`);
+  else el.style.removeProperty('--colour');
+}

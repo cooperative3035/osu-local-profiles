@@ -102,7 +102,8 @@ does not have to make it again.
 | 5.88 | Torii's and Ritsu's mods                                  | done   |
 | 5.89 | Watch profiles: an osu! account, read only                | todo   |
 | 5.90 | A quiet Update button, and updates that install at quit   | done   |
-| 5.91 | Global rank estimates by month                            | done   |
+| 5.91 | Rank calculator, with past months                         | done   |
+| 5.92 | osu!'s other medals: packs, spotlights and Hush-Hush      | done   |
 
 ## Constraints on every item
 
@@ -1974,3 +1975,25 @@ Built in one go without the owner's design, and taken out before any release. Th
 - **Auto-update is on by default**, for existing installs too, once. A message says so with **Turn
   off**, and nothing installs by itself until it is answered.
 - **Auto-update waits a day** after a release, unless it is important, so a broken one can be withdrawn.
+
+## 5.91 - Rank calculator, with past months
+
+**Status:** done. By cooperative3035, reworked on merging.
+
+- **Where:** a window from the bottom of Settings -> Scores & pp, which names the mode. Not in Options:
+  the menu is full enough for something used this rarely.
+- **Past months stay in it.** The first version let the profile's own rank come from an old month, chosen
+  in Settings. The owner kept the curves and left that out, so a profile's rank always means today's.
+- **Country rank** is today's, since no list of a past month's countries exists.
+
+## 5.92 - osu!'s other medals: packs, spotlights and Hush-Hush
+
+**Status:** done. By cooperative3035, with the rules checked again on merging.
+
+- **Rules** are osu!'s for packs, and Osekai's (https://inex.osekai.net/medals) for Hush-Hush.
+- **Six can't be worked out here** (Quick Draw, Deciduous Arborist, Infectious Enthusiasm, Hotshot,
+  Hamster Wheel, Courier Catapult), and say so. An import from osu! brings them.
+- **Locked ones wait behind "show more"**, a deliberate difference from osu-web
+  (`docs/osu-web-fidelity.md`).
+- **Pictures are not shipped.** They load from assets.ppy.sh over a drawn placeholder, as every medal's
+  always has.

@@ -46,6 +46,8 @@ public sealed class OnlineRanksTests : IDisposable
         var page = int.Parse(Regex.Match(url, "page%5D=([0-9]+)").Groups[1].Value, CultureInfo.InvariantCulture);
         var step = url.Contains("&country=", StringComparison.Ordinal) ? 3 : 1;
         var listed = Math.Min(players, OnlineRanks.ListLimit);
+        // Past the last page, osu! answers with the last one.
+        page = Math.Min(page, (listed + 49) / 50);
         var rows = Enumerable.Range((page - 1) * 50 + 1, 50).Where(r => r <= listed)
             .Select(r => $$"""{"pp":{{(10_000 - r / 2.0).ToString(CultureInfo.InvariantCulture)}},"global_rank":{{r * step}}}""");
         return FakeOsu.Answer($$"""{"ranking":[{{string.Join(",", rows)}}],"total":{{listed}}}""");
@@ -71,6 +73,20 @@ public sealed class OnlineRanksTests : IDisposable
         Assert.Equal(new CountryRankView(rank, "BR", null), (await Ask(pp)).Country);
         // A search, never a walk through 200 pages.
         Assert.InRange(osu.Asked.Count, 2, 10);
+    }
+
+    /// <summary>The first page asked for was the 100th, which osu! answers with the last of a shorter list.</summary>
+    [Theory]
+    [InlineData(9_965, 70)]
+    [InlineData(9_990, 20)]
+    [InlineData(9_900, 121)]
+    public async Task A_small_country_is_searched_within_its_own_list(double pp, long rank)
+    {
+        players = 120;
+        await api.Connect("123", "secret");
+        Assert.Equal(new CountryRankView(rank, "IS", null), (await Ask(pp, country: "IS")).Country);
+        // The rank calculator's question goes the same way.
+        Assert.Equal(new CountryRankView(rank, "IS", null), await ranks.EstimateCountry(pp, 0, "is"));
     }
 
     [Fact]

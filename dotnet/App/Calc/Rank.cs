@@ -3,7 +3,7 @@ using System.Text.Json;
 
 namespace OsuLocalProfiles.Calc;
 
-/// <summary>A current data.ppy.sh curve or a monthly osu!track curve.</summary>
+/// <summary>A pp-to-rank curve built offline from data.ppy.sh's dumps (scripts/build-rank-table.mjs).</summary>
 /// <param name="Sampled">How many players the curve was built from: the random sample and the top together.</param>
 /// <param name="Exact">The ranks this good or better are one point per player, read as exact; 0 for none.</param>
 internal sealed record RankTable(string Mode, string Dump, string Source, double Sampled, string GeneratedAt, double[][] Points,
@@ -20,16 +20,15 @@ internal sealed record RankTable(string Mode, string Dump, string Source, double
 internal sealed record RankEstimate(long Rank, string Dump);
 
 /// <summary>
-/// Estimating the global rank a profile's pp would put it at: src/calc/rank.ts. The current tables
-/// are embedded from data.ppy.sh and may be replaced by newer local curves (<see cref="RankRefresh"/>).
-/// Historical monthly tables are embedded from osu!track snapshots.
+/// Estimating the global rank a profile's pp would put it at: src/calc/rank.ts. The tables are
+/// dotnet/App/Calc/rank-tables/*.json, embedded when the app is built, and the ones the app builds
+/// itself from newer dumps (<see cref="RankRefresh"/>); whichever is from the newer dump is used.
 /// </summary>
 internal static class Ranks
 {
     public static readonly string[] ModeFiles = ["osu", "taiko", "catch", "mania"];
     private static readonly ConcurrentDictionary<int, RankTable?> Embedded = new();
     private static readonly ConcurrentDictionary<int, RankTable> Built = new();
-    private static readonly ConcurrentDictionary<string, Lazy<RankTable?>> Historical = new(StringComparer.Ordinal);
 
     /// <summary>The curve for a mode, or null when there is none (an unknown mode included).</summary>
     public static RankTable? Table(double mode)
@@ -37,20 +36,6 @@ internal static class Ranks
         if (mode is not (0 or 1 or 2 or 3)) return null;
         var embedded = EmbeddedTable((int)mode);
         return Built.TryGetValue((int)mode, out var built) && (embedded is null || string.CompareOrdinal(built.Dump, embedded.Dump) > 0) ? built : embedded;
-    }
-
-    /// <summary>The selected month or current curve, or null when a historical curve is unavailable.</summary>
-    public static RankTable? Table(double mode, string year, string month)
-    {
-        if (year is "current" or "2026") return Table(mode);
-        if (mode is not (0 or 1 or 2 or 3) || !int.TryParse(year, out var parsedYear) || parsedYear is < 2014 or > 2025
-            || !int.TryParse(month, out var parsedMonth) || parsedMonth is < 1 or > 12) return null;
-        var key = $"{parsedYear}:{parsedMonth:D2}:{(int)mode}";
-        return Historical.GetOrAdd(key, _ => new Lazy<RankTable?>(() =>
-        {
-            using var stream = typeof(Ranks).Assembly.GetManifestResourceStream($"rank-tables/history-{parsedYear:D4}-{parsedMonth:D2}-{ModeFiles[(int)mode]}.json");
-            return stream is null ? null : Parse(stream);
-        }, LazyThreadSafetyMode.ExecutionAndPublication)).Value;
     }
 
     /// <summary>The curve this build of the app carries for a mode.</summary>
@@ -80,9 +65,9 @@ internal static class Ranks
     /// <summary>Forget the built curves, for a test.</summary>
     internal static void ForgetBuilt() => Built.Clear();
 
-    public static RankEstimate? Estimate(double pp, double mode, string year = "current", string month = "12")
+    public static RankEstimate? Estimate(double pp, double mode)
     {
-        if (Table(mode, year, month) is not { } table) return null;
+        if (Table(mode) is not { } table) return null;
         return Interpolate(table.Points, pp, table.Exact) is { } rank ? new RankEstimate(rank, table.Dump) : null;
     }
 

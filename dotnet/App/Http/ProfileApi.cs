@@ -68,9 +68,6 @@ internal static class ProfileApi
     {
         var db = opts.Db;
         var mode = Mode(request);
-        var rankSourceChoice = AppConfig.GlobalRankSource(opts.Config["globalRankSource"]) ?? "dumps";
-        var rankYear = AppConfig.RankEstimateYearForSource(opts.Config["globalRankSource"], opts.Config["rankEstimateYear"]);
-        var rankMonth = AppConfig.RankEstimateMonthForSource(opts.Config["globalRankSource"], opts.Config["rankEstimateMonth"]);
         var settings = SettingsStore.Get(db, profileId, opts.Config.SettingsFallbacks());
         var e = Eligibility.Of(settings, opts.StatusKnown);
         var favorites = new FavoriteScope(profileId, opts.Config["sharedFavorites"] is { ValueKind: System.Text.Json.JsonValueKind.True });
@@ -78,11 +75,12 @@ internal static class ProfileApi
         var rulesKey = $"{profileId}:{Js.NumberToString(mode)}:{JsonText.Stringify(e)}";
         var aggregates = cache.Remember($"aggregates:{rulesKey}", () =>
         {
-            var medals = Medals.Compute(db, profileId, mode, e);
+            var extras = ExtraMedals.Earned(db, profileId, e);
+            var medals = Medals.Compute(db, profileId, mode, e, extras);
             return new Aggregates(
                 Stats.Compute(db, profileId, mode, e),
                 medals,
-                Medals.EarnedCount(db, profileId, e, (mode, medals)),
+                Medals.EarnedCount(db, profileId, e, (mode, medals), extras),
                 // Every event, newest first; the request slices off the page it asked for.
                 History.Build(db, profileId, mode, int.MaxValue, e,
                     [.. History.MedalEvents(medals.Medals), .. History.RankActivityEvents(db, profileId, mode)]),
@@ -93,9 +91,9 @@ internal static class ProfileApi
         // its own key so changing the incomplete-play display does not invalidate unrelated work.
         var recentTotal = cache.Remember($"recentTotal:{rulesKey}:{settings.ShowIncompleteInRecent}",
             () => Stats.RecentPlayTotal(db, profileId, mode, e, settings.ShowIncompleteInRecent));
-        var table = Ranks.Table(mode, rankYear, rankMonth);
+        var table = Ranks.Table(mode);
         var online = opts.OnlineRanks?.View(profileId, mode is 0 or 1 or 2 or 3 ? (int)mode : -1, stats.TotalPp, settings.Country, (long)settings.LinkedUserId,
-            withGlobal: rankSourceChoice == "osu-api");
+            withGlobal: AppConfig.GlobalRankSource(opts.Config["globalRankSource"]) == "osu-api");
 
         return new
         {
@@ -124,12 +122,7 @@ internal static class ProfileApi
                     && (Calc.RosuHelper.Rework(inUse) is null || mode == 0) ? opts.CalculatorVersion : null,
             },
             // osu!'s own ranking when asked for and answered, and the app's estimate otherwise.
-            rank = rankSourceChoice == "osu-api" && online?.Global is { } onlineRank
-                ? new RankEstimate(onlineRank, OnlineRankSource)
-                : Ranks.Estimate(stats.TotalPp, mode, rankYear, rankMonth),
-            rankEstimateYear = rankYear,
-            rankEstimateMonth = rankMonth,
-            rankEstimatePeriod = rankSourceChoice == "osu-track" ? $"{rankYear}-{rankMonth}" : "2026",
+            rank = online?.Global is { } onlineRank ? new RankEstimate(onlineRank, OnlineRankSource) : Ranks.Estimate(stats.TotalPp, mode),
             countryRank = online?.Country,
             // Players: what the page divides the rank by for its tier, as osu-web does (issue #30).
             rankSource = table is null ? null : new { table.Dump, table.Sampled, table.Players },
@@ -164,7 +157,7 @@ internal static class ProfileApi
             },
             ppHistory = history.Pp,
             // osu-web charts global rank here, so do the same wherever a curve exists.
-            rankHistory = history.Pp.Select(p => new { p.At, rank = Ranks.Estimate(p.Pp, mode, rankYear, rankMonth)?.Rank }).ToList(),
+            rankHistory = history.Pp.Select(p => new { p.At, rank = Ranks.Estimate(p.Pp, mode)?.Rank }).ToList(),
             monthlyPlaycounts = history.MonthlyPlaycounts,
             // The cached history holds every event; the page asked for this many.
             events = history.Events.Take(Page(request, "events", 15)).ToList(),

@@ -760,14 +760,14 @@ profile-page payload. Don't hand-edit it.
   system mods and CL ignored, SO in standard only, NC and DC aren't DT and HT, passes only, and
   Conversion and Fun are lazer-only mod types.
 - **Beatmap Packs, Beatmap Spotlights and Beatmap Challenge Packs** use the embedded
-  `extra-medals.json` catalogue. Refresh it manually with
-  `node scripts/build-extra-medals.mjs --refresh`. Omit `--refresh` to reuse cached downloads.
-  It reads public achievement metadata, pack pages
-  and the osu! wiki's requirements. Seasonal IDs missing from the wiki come from the community
-  reference or osu!'s pack awarder. Challenge packs use the hardest osu! difficulty of each set.
+  `extra-medals.json` catalogue, one medal to a line. Refresh it with
+  `node scripts/build-extra-medals.mjs --refresh`; without `--refresh` it reuses what it downloaded
+  before. It reads osu!'s medal list, the wiki's requirements and each pack's page. Challenge packs use the hardest osu! difficulty of each set.
   Spotlights and Project Loved packs can be completed in one of their listed modes.
 - **Hush-Hush** and **Hush-Hush (Expert)** use local score history and, where needed, the
-  installed .osu file. The rules draw on osu-echo and [Osekai's medal research](https://inex.osekai.net/medals/).
+  installed .osu file (`MapFacts`, read once per MD5). [Osekai](https://inex.osekai.net/medals)
+  is what they are checked against, with a test for each rule that was once wrong
+  (`SecretMedalsTests`); its "PFC" is a full combo.
   Expert medals exclude difficulty reduction mods. `SecretHistory` handles sequences, map lists,
   linked identity, mod settings and earlier medals. Map lists are a snapshot of Osekai's linked
   beatmaps. Some solutions are community findings and may change.
@@ -782,7 +782,14 @@ profile-page payload. Don't hand-edit it.
   the other lobby scores. Hamster Wheel and Courier Catapult need client menu interactions.
   These medals can still be imported from osu! and are marked unavailable for local calculation.
 
-The page shows icons grouped by medal category. The hover card is one
+`ExtraMedals.Earned` reads every mode's scores once and answers for all four, so a request computes it
+once and passes it on (`extras`): working it out for each mode, twice, took over half a second on a large
+profile.
+
+The page shows a group's icons in one row per `ordering`, as osu-web does, under the newest eight. Locked
+pack, spotlight and Hush-Hush medals wait behind "show more", which osu! doesn't do
+(`docs/osu-web-fidelity.md`). Icons load as they are scrolled to, but all at once for a screenshot
+(`export-mode`), which never scrolls. The hover card is one
 shared `#medalTooltip` positioned in window coordinates. The header's medal figure is account-wide
 (`earnedMedalCount`). An earned medal is a Recent event (`medalEvents`), except rank medals
 (`dated: false`).
@@ -814,14 +821,13 @@ About 15-20KB per mode. It's labelled as an estimate. It's allowed where a secon
 isn't, because a stale curve degrades gradually. Refresh it with a newer `--dump` (see
 `docs/maintaining.md`).
 
-**Settings -> Scores & pp -> Global ranking source** selects osu!'s data dumps, osu! API or osu!track.
-Choosing osu!track reveals year and month selectors for 2014–2025. `scripts/build-osutrack-rank-tables.mjs`
-reduces the public osu!track updates export to one newest update per tracked player, mode and month,
-then thins its pp/rank pairs to a curve. This is a sample of the players osu!track recorded, not a
-complete leaderboard; the sample size is shown with the estimate. A mode/month with no usable sample
-has no estimate. The selection applies to profile ranks, rank history, multi-profile rankings and
-exports. osu!track estimates are used even when the osu! API is connected; country rank remains current.
-The data dumps and osu! API continue to supply the current 2026 estimate.
+**Past months are for the rank calculator alone** (Settings -> Scores & pp -> Rank calculator,
+`Http/RankEstimateApi.cs`). A profile's rank is always today's: with an old curve behind it, its rank
+history, rankings and rank medals would each mean something else. `Calc/RankHistory.cs` reads
+`rank-history.json.br` on first use: 515 curves, 2014-05 to 2025-12, in 0.4 MB. osu!taiko, osu!catch
+and osu!mania start in 2015-08. `npm run rank:history -- <osutrack_updates_full.csv.gz>` builds it from
+osu!track's public updates: each player's newest pp and rank in a month, thinned to a curve. The
+players osu!track followed are a sample, but the ranks are osu!'s own.
 
 **Each install also keeps its curves current itself** (`docs/rank-self-update.md`). When
 data.ppy.sh lists a newer dump, the app reads only the stats table out of each of a played mode's
@@ -840,7 +846,8 @@ Country rank comes only from osu! API v2, once the player connects it with an OA
 their own (**Settings -> Scores & pp -> osu! API**, `Clients/OsuApi.cs`). The ID and secret are kept in
 `data/osu-api.json`, never in a backup and never sent to the page. `Calc/OnlineRanks.cs` finds where
 the profile's pp would place in its country's performance ranking with a binary search over the
-list's pages, in the background, and keeps the answer in `kv` (`onlineRank:<profile>:<mode>`) until
+list's pages, starting from the first, which says how long the list is (past the end osu! answers with
+its last page), in the background, and keeps the answer in `kv` (`onlineRank:<profile>:<mode>`) until
 the pp or country changes or a day passes. Each list stops at 10,000 players. Past that, a linked
 account at the same pp has the rank osu! gives it, and otherwise the page shows `-` and why. A failure
 waits five minutes, doubling to an hour.

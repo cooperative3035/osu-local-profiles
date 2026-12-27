@@ -4,9 +4,8 @@ import { coverUrl, gradeBadge, incompleteBadge, medalBadge, modList } from './ba
 import { currentLocale, t } from './i18n.js';
 import { assetUrl } from './static-mode.js';
 import { beatmapArtist, beatmapName, beatmapTitle, original } from './metadata.js';
-import { difficultyBadge } from './beatmapsets.js';
+import { difficultyBadge, scoreStarParts } from './beatmapsets.js';
 import { statisticsFor } from './statistics.js';
-import { scoreStarBadge } from './score-star-badge.js';
 
 function titleOf(item) {
   return beatmapName(item) || t('beatmap.unknown', {
@@ -324,7 +323,7 @@ export function playRow(play, {
   // after the difficulty's name, or as osu!'s badge before it.
   const shown = starRating && play.stars != null;
   const stars = shown && !starBadge ? ` &middot; ${fmt(play.stars, 2)}&#9733;` : '';
-  const badge = shown && starBadge ? scoreStarBadge(play.stars, play) : '';
+  const badge = shown && starBadge ? difficultyBadge(play.stars, scoreStarParts(play)) : '';
 
   // Settings -> Show beatmap backgrounds on scores: the set's cover behind the row.
   const cover = background && onlineId(play.beatmapsetId) ? coverUrl(play.beatmapsetId, 'cover') : null;
@@ -472,12 +471,15 @@ export function showMore(section, returned, requested, total, all = false, repre
   if (complete) return '';
 
   // "show all" when a press shows the whole list (Settings -> Show more -> All at once).
-  return `<button class="show-more-link" type="button" data-show-more="${escapeHtml(section)}">
+  return moreButton(`data-show-more="${escapeHtml(section)}"`, all);
+}
+
+/** osu-web's `show-more-link`, with the attribute that says what it shows more of. */
+export const moreButton = (attribute, all = false) => `<button class="show-more-link" type="button" ${attribute}>
   ${CHEVRON}
   <span class="show-more-link__text">${escapeHtml(all ? t('section.showAll') : t('section.showMore'))}</span>
   ${CHEVRON}
 </button>`;
-}
 
 export function playList(plays, options = {}) {
   if (!plays || plays.length === 0) {

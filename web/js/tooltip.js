@@ -6,14 +6,19 @@
  *
  * Shown at once on hover or keyboard focus, as osu-web's is (`show: { event, ready: true }`), and
  * gone on leaving or clicking (`hide: { event: 'click mouseleave' }`). One label for the page.
+ *
+ * `data-star-parts` names where the app works out the parts of a star rating, listed under the
+ * tooltip's text once they come. With no app to ask, as in a shared copy, the text stands alone.
  */
+import { t } from './i18n.js';
+import { isStatic } from './static-mode.js';
+
 
 const TIP = 8;
 const EDGE = 8;
 
 let label = null;
 let anchor = null;
-const starParts = new Map();
 
 function element() {
   if (label === null) {
@@ -40,38 +45,37 @@ function position(target) {
 }
 
 export function showTooltip(target) {
-  const text = target.dataset.tooltip;
-  if (!text) return;
-  const el = element();
+  const { tooltip, starParts } = target.dataset;
+  if (!tooltip && !starParts) return;
   anchor = target;
-  el.textContent = text;
-  el.hidden = false;
-  position(target);
+  const el = element();
+  el.hidden = !tooltip;
+  if (tooltip) {
+    el.textContent = tooltip;
+    position(target);
+  }
+  if (starParts && !isStatic) void showStarParts(target);
 }
 
-async function showStarBreakdown(target) {
-  const key = target.dataset.starMap
-    ? `/api/beatmaps/${target.dataset.starMap}/star-parts`
-    : `/api/scores/${target.dataset.starScore}/star-parts${target.dataset.starNomod ? '?nomod=1' : ''}`;
+const STAR_PARTS = {
+  aim: () => t('starParts.aim'),
+  speed: () => t('starParts.speed'),
+  reading: () => t('starParts.reading'),
+  flashlight: () => t('starParts.flashlight'),
+};
+
+async function showStarParts(target) {
+  const { tooltip, starParts } = target.dataset;
+  const parts = await fetch(starParts).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  if (parts === null || anchor !== target) return;
   const el = element();
-  anchor = target;
-  el.textContent = 'Loading star breakdown…';
+  // The values are numbers from osu!'s calculator, and the words the app's own.
+  el.innerHTML = `<div class="star-parts"><strong class="star-parts__title"></strong>${Object.entries(STAR_PARTS)
+    .filter(([part]) => Number.isFinite(parts[part]))
+    .map(([part, name]) => `<div class="star-parts__part"><span>${name()}</span><b>${parts[part].toFixed(2)}★</b></div>`)
+    .join('')}</div>`;
+  el.querySelector('.star-parts__title').textContent = tooltip || t('ppCalc.statStars');
   el.hidden = false;
-  position(target);
-  if (!starParts.has(key)) {
-    starParts.set(key, fetch(key)
-      .then((r) => r.ok ? r.json() : null).catch(() => null));
-  }
-  const parts = await starParts.get(key);
-  if (anchor !== target) return;
-  if (!Number.isFinite(parts?.aim) || !Number.isFinite(parts?.speed)) {
-    hideTooltip();
-    return;
-  }
-  // The values are numbers from the difficulty calculator.
-  el.innerHTML = `<div class="star-breakdown"><strong>Star rating breakdown</strong>
-    <div><span>Aim SR</span><b>${parts.aim.toFixed(2)}★</b></div>
-    <div><span>Speed SR</span><b>${parts.speed.toFixed(2)}★</b></div></div>`;
   position(target);
 }
 
@@ -80,17 +84,18 @@ export function hideTooltip() {
   if (label) label.hidden = true;
 }
 
+const TARGET = '[data-tooltip], [data-star-parts]';
+
 document.addEventListener('mouseover', (e) => {
-  const target = e.target.closest?.('[data-star-score], [data-star-map], [data-tooltip]');
+  const target = e.target.closest?.(TARGET) ?? null;
   if (target === anchor) return;
-  if (target?.dataset.starScore || target?.dataset.starMap) showStarBreakdown(target);
-  else if (target) showTooltip(target);
-  else if (anchor) hideTooltip();
+  if (anchor) hideTooltip();
+  if (target) showTooltip(target);
 });
 document.addEventListener('focusin', (e) => {
-  const target = e.target.closest?.('[data-star-score], [data-star-map], [data-tooltip]');
-  if (target?.dataset.starScore || target?.dataset.starMap) showStarBreakdown(target);
-  else if (target) showTooltip(target);
+  // A difficulty's link is the tab stop for the star rating inside it.
+  const target = e.target.closest?.(TARGET) ?? e.target.querySelector?.(':scope > [data-star-parts]');
+  if (target) showTooltip(target);
 });
 document.addEventListener('focusout', hideTooltip);
 document.addEventListener('click', hideTooltip, true);

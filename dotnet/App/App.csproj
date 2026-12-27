@@ -18,10 +18,11 @@
   </ItemGroup>
   <ItemGroup>
     <!-- The schema, and the tables built from osu!'s data (scripts/build-medal-table.mjs,
-         scripts/build-rank-table.mjs and scripts/build-osutrack-rank-tables.mjs). -->
+         scripts/build-extra-medals.mjs, scripts/build-rank-table.mjs and scripts/build-osutrack-rank-tables.mjs). -->
     <EmbeddedResource Include="Db\schema.sql" LogicalName="schema.sql" />
     <EmbeddedResource Include="Calc\medal-definitions.json" LogicalName="medal-definitions.json" />
     <EmbeddedResource Include="Calc\extra-medals.json" LogicalName="extra-medals.json" />
+    <EmbeddedResource Include="Calc\rank-history.json.br" LogicalName="rank-history.json.br" />
     <EmbeddedResource Include="Calc\rank-tables\*.json" LogicalName="rank-tables/%(Filename)%(Extension)" />
   </ItemGroup>
   <ItemGroup>

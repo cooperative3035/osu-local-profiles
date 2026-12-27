@@ -268,28 +268,10 @@ internal static partial class Server
         {
             if (AppConfig.GlobalRankSource(rankSource) is null)
             {
-                await Json(context, new { error = "globalRankSource must be dumps, osu-api or osu-track" }, 400);
+                await Json(context, new { error = "globalRankSource must be dumps or osu-api" }, 400);
                 return;
             }
             patch["globalRankSource"] = rankSource;
-        }
-        if (Js.Get(body, "rankEstimateYear") is { } rankYear)
-        {
-            if (AppConfig.RankEstimateYear(rankYear) is null)
-            {
-                await Json(context, new { error = "rankEstimateYear must be current or a year from 2014 to 2026" }, 400);
-                return;
-            }
-            patch["rankEstimateYear"] = rankYear;
-        }
-        if (Js.Get(body, "rankEstimateMonth") is { } rankMonth)
-        {
-            if (AppConfig.RankEstimateMonth(rankMonth) is null)
-            {
-                await Json(context, new { error = "rankEstimateMonth must be a month from 1 to 12" }, 400);
-                return;
-            }
-            patch["rankEstimateMonth"] = JsonText.From(AppConfig.RankEstimateMonth(rankMonth));
         }
         if (Js.Get(body, "tweaks") is { } tweaks)
         {
@@ -362,7 +344,7 @@ internal static partial class Server
                 current[key] = value;
                 opts.Config[key] = value;
             }
-            foreach (var key in new[] { "openBrowser", "language", "originalMetadata", "font", "starRating", "starRatingBadge", "judgements", "scoreBackgrounds", "rankTiers", "lowerGrades", "ppDecimals", "scoreBackgroundDim", "scoreBackgroundBlur", "scoreThumbnails", "sharedFavorites", "fontTorusChecked", "stickySectionTabs", "profileBehavior", "ppCalcBehavior", "backfillBehavior", "filterBehavior", "showCountryRank", "globalRankSource", "rankEstimateYear", "rankEstimateMonth", "tweaks", "aboutFont", "showOnlineStats", "updateRankEstimates", "readStableMemory" })
+            foreach (var key in new[] { "openBrowser", "language", "originalMetadata", "font", "starRating", "starRatingBadge", "judgements", "scoreBackgrounds", "rankTiers", "lowerGrades", "ppDecimals", "scoreBackgroundDim", "scoreBackgroundBlur", "scoreThumbnails", "sharedFavorites", "fontTorusChecked", "stickySectionTabs", "profileBehavior", "ppCalcBehavior", "backfillBehavior", "filterBehavior", "showCountryRank", "globalRankSource", "tweaks", "aboutFont", "showOnlineStats", "updateRankEstimates", "readStableMemory" })
             {
                 if (patch.TryGetValue(key, out var value)) Set(key, value);
             }

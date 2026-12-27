@@ -3766,7 +3766,7 @@ html.sticky-section-tabs {
   margin-bottom: 10px;
 }
 
-/* osu-web's desktop gap between groups: Mod Introduction, then Skill & Dedication. */
+/* osu-web's desktop gap between groups. */
 @media (min-width: 900px) {
   .medals-group {
     gap: 40px;
@@ -3778,25 +3778,24 @@ html.sticky-section-tabs {
   gap: 10px;
 }
 
+/* osu-web's `page-extra__recent-medals`: the newest 8 in one 90px line, on a band across the section. */
 .medals-latest {
-  display: grid;
-  gap: 10px;
-  padding: 14px calc(var(--inner-gutter) + 10px) 20px;
   margin: 0 calc(-1 * var(--inner-gutter)) 20px;
+  padding: 0 var(--inner-gutter) 20px;
   background: hsl(var(--hsl-b3));
 }
 
-.medals-latest__title {
+.medals-latest__title.title--sub {
   margin: 0;
-  color: #fff;
-  font-size: var(--fs-title-small);
-  font-weight: 700;
+  padding: 10px 0;
 }
 
 .medals-latest__medals {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 14px;
+  gap: 10px;
+  height: 90px;
+  overflow: hidden;
 }
 
 .medals-group__medals {
@@ -3826,12 +3825,6 @@ html.sticky-section-tabs {
   background-color: hsl(var(--hsl-h1));
 }
 
-@media (min-width: 900px) {
-  .medals-group {
-    gap: 40px;
-  }
-}
-
 /*
  * One medal icon, `badge-achievement`. osu!'s icons are 110x118, so a 70px-wide listing
  * badge is 75px tall. osu!'s icon sits over a drawn placeholder, as beatmap covers do, so a
@@ -3848,8 +3841,8 @@ html.sticky-section-tabs {
   border-radius: 6px;
 }
 
-.badge-achievement.badge-achievement--latest {
-  --medal-w: 84px;
+.badge-achievement--latest {
+  --medal-w: calc(90px * 110 / 118);
 }
 
 .badge-achievement--listing,
@@ -3959,23 +3952,19 @@ html.sticky-section-tabs {
   clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
-.star-breakdown-trigger {
-  display: inline-flex;
-}
-
-.star-breakdown {
-  min-width: 145px;
-  padding: 6px 2px;
+/* The parts of a star rating, under the tooltip's text. */
+.star-parts {
+  min-width: 140px;
+  padding: 4px 0;
   text-align: left;
-  line-height: 1.4;
 }
 
-.star-breakdown > strong {
+.star-parts__title {
   display: block;
   margin-bottom: 4px;
 }
 
-.star-breakdown > div {
+.star-parts__part {
   display: flex;
   justify-content: space-between;
   gap: 16px;
@@ -5117,16 +5106,6 @@ html.sticky-section-tabs {
  */
 .setting + .setting {
   margin-top: 4px;
-}
-
-.global-rank-period__fields {
-  display: flex;
-  gap: 8px;
-}
-
-.global-rank-period__fields > .field {
-  flex: 1 1 0;
-  min-width: 0;
 }
 
 .setting__how,

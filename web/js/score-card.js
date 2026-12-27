@@ -9,13 +9,12 @@
  */
 import { escapeHtml, fmt, fmtPp } from './format.js';
 import { coverUrl, gradeBadge, modList } from './badges.js';
-import { MODE_ICON, MODE_NAME } from './beatmapsets.js';
+import { MODE_ICON, MODE_NAME, difficultyBadge, scoreStarParts } from './beatmapsets.js';
 import { ppNotes, sourceTag } from './sections.js';
 import { assetUrl } from './static-mode.js';
 import { t } from './i18n.js';
 import { statisticsFor } from './statistics.js';
 import { beatmapArtist, beatmapTitle } from './metadata.js';
-import { scoreStarBadge } from './score-star-badge.js';
 
 const RULESET = ['osu', 'taiko', 'fruits', 'mania'];
 
@@ -171,25 +170,31 @@ const ARROW = `<svg class="score-beatmap__stars-arrow" viewBox="0 0 16 16" width
 /**
  * The difficulty's star rating, and the score's own beside it when its mods changed it (issue #32):
  * without mods first, then an arrow to the rating with them, naming the mods that changed it.
+ * osu!standard's open the parts osu! works them out from (web/js/tooltip.js).
  */
 function starRatings(score) {
   const base = score.difficultyStars;
   const own = score.stars;
   const mods = score.ratingMods ?? [];
   const col = (inner) => `<div class="beatmap-list-item__col">${inner}</div>`;
+  const hover = (text, noMods) => {
+    const parts = scoreStarParts(score, noMods);
+    if (!text && !parts) return '';
+    return ` tabindex="0" data-tooltip="${escapeHtml(text)}"${parts ? ` data-star-parts="${parts}"` : ''}`;
+  };
   const changed = own != null && mods.length > 0 && (base == null || Math.round(own * 100) !== Math.round(base * 100));
   if (!changed) {
     // No mod changed it, so the score's own is the difficulty's when nothing else says it.
     const rating = base ?? (mods.length === 0 ? own : null);
-    return rating == null ? '' : col(scoreStarBadge(rating, score, base != null));
+    return rating == null ? '' : col(`<span class="score-beatmap__stars-base"${hover('', base != null)}>${difficultyBadge(rating)}</span>`);
   }
   const names = `+${mods.join('')}`;
   const without = base == null
     ? ''
-    : `<span class="score-beatmap__stars-base">${scoreStarBadge(base, score, true)}</span>${ARROW}`;
-  return col(`<span class="score-beatmap__stars">${without}<span class="score-beatmap__stars-modded" title="${escapeHtml(
+    : `<span class="score-beatmap__stars-base"${hover(t('score.starsWithoutMods'), true)}>${difficultyBadge(base)}</span>${ARROW}`;
+  return col(`<span class="score-beatmap__stars">${without}<span class="score-beatmap__stars-modded"${hover(
     t('score.starsWithMods', { mods: mods.join(', ') }),
-  )}">${scoreStarBadge(own, score)}<span class="score-beatmap__stars-mods">${escapeHtml(names)}</span></span></span>`);
+  )}>${difficultyBadge(own)}<span class="score-beatmap__stars-mods">${escapeHtml(names)}</span></span></span>`);
 }
 
 function beatmapInfo(score) {

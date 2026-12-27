@@ -91,9 +91,7 @@ internal static class MultiProfileApi
                     rank = offset + index + 1,
                     profile = row.Profile,
                     stats = row.Stats,
-                    globalRank = Ranks.Estimate(row.Stats.TotalPp, mode,
-                        AppConfig.RankEstimateYearForSource(opts.Config["globalRankSource"], opts.Config["rankEstimateYear"]),
-                        AppConfig.RankEstimateMonthForSource(opts.Config["globalRankSource"], opts.Config["rankEstimateMonth"])),
+                    globalRank = Ranks.Estimate(row.Stats.TotalPp, mode),
                 }).ToList(),
             };
         }

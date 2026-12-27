@@ -19,7 +19,10 @@ internal sealed class Medal
     public string? EarnedOn { get; set; }
     public string? EarnedOnOriginal { get; set; }
     public string Grouping { get; init; } = "";
+    /// <summary>osu!'s own, for the groups whose rows it alone tells apart.</summary>
+    public int? Ordering { get; init; }
     public bool FromOsu { get; set; }
+    /// <summary>False for a medal nothing here can decide: it can only come from an import.</summary>
     public bool LocalRulesAvailable { get; init; } = true;
 }
 
@@ -27,7 +30,8 @@ internal sealed record MedalSummary(List<Medal> Medals, int Earned, int Total, i
 
 /// <summary>
 /// The medals a profile has earned, derived from its scores every time and never stored:
-/// The embedded osu! definitions include skill, mod, pack and secret medals.
+/// src/calc/medals.ts. osu!'s own Skill &amp; Dedication and Mod Introduction definitions
+/// (medal-definitions.json) and its packs and Hush-Hush (<see cref="ExtraMedals"/>), both embedded.
 /// </summary>
 internal static class Medals
 {
@@ -180,7 +184,8 @@ internal static class Medals
     /// Every medal for one mode, in the order osu! groups them, from one chronological pass over
     /// the profile's scores.
     /// </summary>
-    public static MedalSummary Compute(Database db, long profileId, double mode, Eligibility e)
+    /// <param name="extras"><see cref="ExtraMedals.Earned"/>, when the caller has it: one answer serves every mode.</param>
+    public static MedalSummary Compute(Database db, long profileId, double mode, Eligibility e, Dictionary<string, Row>? extras = null)
     {
         var rows = db.Rows($"""
             SELECT s.played_at, s.beatmap_md5, s.max_combo, s.passed, s.count_miss AS miss,
@@ -296,7 +301,7 @@ internal static class Medals
         Add(Of("hits"), "hits", hitsAt);
         Add(Of("pass"), "pass", passAt);
         Add(Of("fc"), "fc", fcAt);
-        medals.AddRange(ExtraMedals.Compute(db, profileId, mode, e));
+        medals.AddRange(ExtraMedals.For(mode, extras ?? ExtraMedals.Earned(db, profileId, e)));
 
         // The medals the osu! account held when imported: one earned here first keeps its play.
         var borrowed = ImportedMedals(db, profileId);
@@ -329,12 +334,14 @@ internal static class Medals
     /// How many medals the profile holds across every mode: osu!'s header figure, counted by slug.
     /// <paramref name="known"/> is the mode already computed, so it is not computed twice.
     /// </summary>
-    public static int EarnedCount(Database db, long profileId, Eligibility e, (double Mode, MedalSummary Summary)? known = null)
+    public static int EarnedCount(Database db, long profileId, Eligibility e, (double Mode, MedalSummary Summary)? known = null,
+        Dictionary<string, Row>? extras = null)
     {
+        extras ??= ExtraMedals.Earned(db, profileId, e);
         var earned = new HashSet<string>();
         foreach (var mode in new double[] { 0, 1, 2, 3 })
         {
-            var summary = known is { } k && k.Mode == mode ? k.Summary : Compute(db, profileId, mode, e);
+            var summary = known is { } k && k.Mode == mode ? k.Summary : Compute(db, profileId, mode, e, extras);
             foreach (var medal in summary.Medals) if (medal.AchievedAt is not null) earned.Add(medal.Slug);
         }
         return earned.Count;

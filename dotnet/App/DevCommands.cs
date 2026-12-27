@@ -152,9 +152,6 @@ internal static class DevCommands
                 }));
                 return 0;
             }
-            case "rank-history" when args.Length == 3:
-                // Reduce the public osu!track CSV export to monthly pp/rank curves: `<export.csv.gz> <output folder>`.
-                return Calc.RankHistoryBuild.Run(args[1], args[2]);
             case "rank-build" when args.Length == 5:
             {
                 // A mode's curve from its two stats tables, as the app builds it: `<mode> <dump> <random.sql> <top.sql>`.
@@ -191,7 +188,7 @@ internal static class DevCommands
                 return 0;
             }
             default:
-                Console.Error.WriteLine("usage: --dev pp-helper | pp-requests <list> | parse-replays <list> | discover <data folder> [force] | mcosu <list> <folder> | mcosu-replays <list> | rank-history <export.csv.gz> <output folder> | release-notes <file> | release-page <file> <version> [<published>] | index-beatmaps <db> <roots.json> | resolve <db> <installs.json> <md5 list> | backfill <db> <installs.json> | ingest <db> <installs.json> <list> plain|judged | stable-memory [seconds] | share-copy <page url> <out.html>");
+                Console.Error.WriteLine("usage: --dev pp-helper | pp-requests <list> | parse-replays <list> | discover <data folder> [force] | mcosu <list> <folder> | mcosu-replays <list> | release-notes <file> | release-page <file> <version> [<published>] | index-beatmaps <db> <roots.json> | resolve <db> <installs.json> <md5 list> | backfill <db> <installs.json> | ingest <db> <installs.json> <list> plain|judged | stable-memory [seconds] | share-copy <page url> <out.html>");
                 return 2;
         }
     }

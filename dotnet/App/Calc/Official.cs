@@ -283,7 +283,7 @@ internal sealed class OfficialCalculator : IDisposable
             : [];
         return new DifficultyInfo(stars, NumberOrNull(response, "maxCombo") ?? 0, NumberOrNull(response, "lengthMs") ?? 0,
             NumberOrNull(response, "bpm") ?? 0, settings, NumberOrNull(response, "circles") ?? 0, NumberOrNull(response, "sliders") ?? 0,
-            NumberOrNull(response, "aim"), NumberOrNull(response, "speed"));
+            new(NumberOrNull(response, "aim"), NumberOrNull(response, "speed"), NumberOrNull(response, "reading"), NumberOrNull(response, "flashlight")));
     }
 }
 
@@ -293,7 +293,10 @@ internal sealed class OfficialCalculator : IDisposable
 /// and the ruleset's own settings.
 /// </summary>
 internal sealed record DifficultyInfo(double Stars, double MaxCombo, double LengthMs, double Bpm, List<DisplaySetting> Settings,
-    double Circles, double Sliders, double? Aim = null, double? Speed = null);
+    double Circles, double Sliders, StarParts Parts);
+
+/// <summary>What osu!standard's star rating is made of; none in the other modes, or under a rosu-pp rework.</summary>
+internal sealed record StarParts(double? Aim, double? Speed, double? Reading, double? Flashlight);
 
 /// <summary>One of a ruleset's settings as song select shows it (<c>CS</c>, <c>AR</c>, <c>OD</c>, <c>HP</c>, mania's <c>KC</c>...).</summary>
 internal sealed record DisplaySetting(string Acronym, double Original, double Adjusted, double Max);

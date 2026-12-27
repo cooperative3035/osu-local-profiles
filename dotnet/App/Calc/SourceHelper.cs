@@ -164,6 +164,8 @@ internal static partial class SourceHelper
         // osu! 2023.1218.0 to mid-2025: how song select worked them out before that (issue #36).
         ("OSU_SOURCE_LACKS_RATE_ADJUSTED_DIFFICULTY", "osu.Game/Rulesets/Ruleset.cs",
             ["GetRateAdjustedDisplayDifficulty", "GetBeatmapAttributesForDisplay"]),
+        // Before osu!standard's star rating had a reading part.
+        ("OSU_SOURCE_LACKS_READING", "osu.Game.Rulesets.Osu/Difficulty/OsuDifficultyAttributes.cs", ["ReadingDifficulty"]),
     ];
 
     /// <summary>

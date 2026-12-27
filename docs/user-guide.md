@@ -190,6 +190,11 @@ Global rank is an estimate (see [Known limitations](#known-limitations)). Countr
 needs the osu! API: create an OAuth application in your osu! account settings and enter its ID and
 secret in **Settings → Scores & pp → osu! API**. The global rank can come from there too.
 
+**Settings → Scores & pp → Rank calculator** says what rank a pp total has now, in the mode the page is
+on, or had in a past month. Those go back to May 2014, or August 2015 for taiko, catch and mania, and come
+from the players osu!track followed. Tick **Country Ranking** for a country's too, which needs the osu!
+API and is always today's.
+
 The button at the right of the figures, **Show more details**, shows Ranked Play and Daily Challenge
 (from a linked osu! account), Country Ranking, and the global rank coloured by its tier. In the first
 view, only Country Ranking is on by default; **Settings -> Appearance** changes
@@ -392,9 +397,9 @@ before scoring it. That's display only: medals, play time and pp eligibility use
 
 ## Medals
 
-A Medals section like osu!'s, limited to medals a local profile can decide. Names, descriptions,
-icons and thresholds are osu!'s own. They're grouped as on osu! (**Mod Introduction**, then **Skill
-& Dedication**). Hover a medal for its card. A newly earned one appears in **Recent**, and the
+A Medals section like osu!'s: your latest eight, then every medal in osu!'s groups. Names, descriptions,
+icons and thresholds are osu!'s own. **show more** under a group shows the pack, spotlight or Hush-Hush
+medals still locked. Hover a medal for its card. A newly earned one appears in **Recent**, and the
 page announces it.
 
 What exists differs by mode, as on osu!:
@@ -416,6 +421,14 @@ with no mod that makes it easier or plays it for you, and on osu!mania no key mo
 settings (Easy, No Fail, Half Time, Hard Rock, Sudden Death, Perfect, Double Time, Nightcore,
 Hidden, Flashlight, and Spun Out in osu!standard), plus lazer's **Conversion** and **Fun** mods.
 Classic doesn't count as a second mod, Nightcore isn't Double Time, and a failed play earns nothing.
+
+**Beatmap Packs**, **Spotlights** and **Challenge Packs** need a pass on every beatmapset of the pack, all
+in one mode. A challenge pack also asks for each set's hardest difficulty with no mod that makes it easier.
+
+**Hush-Hush** medals follow the solutions on [Osekai](https://inex.osekai.net/medals). Some need the
+beatmap to be installed, and **Hospitality** and **Creator's Gambit** need osu!'s details for it or a
+linked account. Quick Draw, Deciduous Arborist, Infectious Enthusiasm, Hotshot, Hamster Wheel and Courier
+Catapult can't be worked out from scores, so they only come from an import.
 
 Medals are worked out from your scores, so removing a score removes a medal it earned. Medals
 imported from osu! are the exception. **Rank** medals use the estimated rank. **Full combo** needs

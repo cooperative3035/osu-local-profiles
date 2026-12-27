@@ -2,6 +2,23 @@
 
 ## Unreleased
 
+- **All of osu!'s medals.** Beatmap packs, spotlights, challenge packs, Hush-Hush and Hush-Hush
+  (Expert) join the ones already here, worked out from your scores, with your latest medals first.
+  Six can only come from osu!: to bring in the new ones your account has, import Medals from osu!
+  again.
+  By [@cooperative3035](https://github.com/cooperative3035).
+
+- **What a star rating is made of.** Hover the star rating on an osu!standard score, or on a beatmap's
+  list of difficulties, for its aim, speed, reading and flashlight.
+  By [@cooperative3035](https://github.com/cooperative3035).
+
+- **Rank calculator.** The global rank a pp total has now, or had in any month back to 2014, and its
+  country rank with the osu! API connected. It's at the bottom of **Settings → Scores & pp**.
+  By [@cooperative3035](https://github.com/cooperative3035).
+
+- **Fixed: the country rank could be far off in a country with fewer than 5,000 ranked players.**
+  By [@cooperative3035](https://github.com/cooperative3035).
+
 - **Updates install by themselves when you quit.** The app tells you once and waits for your answer.
   Turn it off there or in **Settings → System → Auto-update**.
 

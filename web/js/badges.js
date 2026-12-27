@@ -315,19 +315,19 @@ export function medalPlaceholder(medal) {
  * One medal icon, osu-web's `badge-achievement`, with no text beside it -- the name,
  * description and date live in the hover card (see `medalCard` in main.js).
  *
- * `size` picks the modifier: `listing` in the Medals section, `recent-activity` in the
- * Recent feed, `tooltip` inside the card itself. The first two carry `data-medal` so the
+ * `size` picks the modifier: `listing` in the Medals section, `latest` in its first row,
+ * `recent-activity` in the Recent feed, `tooltip` inside the card itself. All but the last carry `data-medal` so the
  * card can find what to show, and are focusable so it opens from the keyboard or a tap.
  */
 export function medalBadge(medal, size = 'listing') {
   const locked = medal.achievedAt === null;
   const interactive = size !== 'tooltip';
+  // There are hundreds, so each waits to be scrolled to -- but not for a screenshot, which never scrolls.
+  const lazy = size !== 'listing' || globalThis.document?.body?.classList.contains('export-mode') ? '' : ' loading="lazy"';
   return `<div class="badge-achievement badge-achievement--${size}${locked ? ' badge-achievement--locked' : ''}"
     ${interactive ? `tabindex="0" data-medal="${escapeHtml(medal.slug)}"` : ''}
     role="img" aria-label="${escapeHtml(medal.name)}">
   ${medalPlaceholder(medal)}
-  <!-- Not lazy: a full-page screenshot renders below the fold without ever scrolling there,
-       and lazy icons never loaded. -->
-  <img class="badge-achievement__image" src="${escapeHtml(medal.icon)}" alt="">
+  <img class="badge-achievement__image"${lazy} src="${escapeHtml(medal.icon)}" alt="">
 </div>`;
 }

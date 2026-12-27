@@ -162,6 +162,16 @@ test("a modded score's card shows the difficulty's star rating and its own, nami
   assert.deepEqual(ratings({ ratingMods: [], stars: 3.1, difficultyStars: null }), { shown: ['3.10'], mods: null, arrow: false });
 });
 
+test("a card's star ratings open the parts osu! works them out from, in osu!standard", () => {
+  const modded = scoreCard({ ...detail, id: 7, mode: 0, ratingMods: ['DT'], stars: 4.52, difficultyStars: 3.1 }, owner);
+  assert.match(modded, /data-tooltip="Star rating without mods" data-star-parts="\/api\/scores\/7\/star-parts\?nomod=1"/);
+  assert.match(modded, /data-tooltip="Star rating with DT" data-star-parts="\/api\/scores\/7\/star-parts"/);
+  // The other modes have no parts, and still say which rating is which.
+  const mania = scoreCard({ ...detail, id: 7, mode: 3, ratingMods: ['DT'], stars: 4.52, difficultyStars: 3.1 }, owner);
+  assert.match(mania, /data-tooltip="Star rating without mods"/);
+  assert.doesNotMatch(mania, /data-star-parts/);
+});
+
 test('a score row shows its star rating only when asked', () => {
   const play = { id: 1, title: 'Heart no Shuchou', artist: 'CHiCO', version: "Kowari's Confession", stars: 6.18, mods: [] };
   const plain = playRow(play);

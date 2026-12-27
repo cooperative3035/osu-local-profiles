@@ -199,6 +199,19 @@ public class MedalsTests
         Assert.Null(borrowed.EarnedOn);
     }
 
+    /// <summary>Every group but Mod Introduction was once written as Skill & Dedication.</summary>
+    [Fact]
+    public void An_export_names_each_medals_own_group()
+    {
+        using var h = new Harness();
+        var root = AppContext.BaseDirectory;
+        while (!Directory.Exists(Path.Combine(root, "web", "i18n"))) root = Path.GetDirectoryName(root)!;
+        var table = Export.Tables.MedalsTable(h.H.Db, h.H.ProfileId, Eligibility.Vanilla, new Translator(Path.Combine(root, "web"), "en"));
+        var groups = table.Rows.ToDictionary(r => ((string)r[0]!, (string)r[3]!), r => (string)r[1]!);
+        foreach (var mode in new[] { 0, 1, 2, 3 })
+            foreach (var medal in h.Medals(mode).Medals) Assert.Equal(medal.Grouping, groups[(medal.Name, medal.Description)]);
+    }
+
     [Fact]
     public void Pack_completion_uses_distinct_sets_visible_passes_and_the_correct_mode()
     {

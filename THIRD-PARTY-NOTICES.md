@@ -29,7 +29,7 @@ The rank curves in `dotnet/App/Calc/rank-tables/` are derived from osu!'s public
 [data.ppy.sh](https://data.ppy.sh) dumps. They hold no personal data, only a pp-to-rank curve
 computed from an anonymous sample.
 
-Historical curves in `dotnet/App/Calc/rank-tables/history-*.json` are derived from Ameo's public
+The past months' curves in `dotnet/App/Calc/rank-history.json.br` are derived from Ameo's public
 [osu!track update export](https://i.ameo.link/osutrack_updates_full.csv.gz), linked by the
 [osu!track statistics article](https://cprimozic.ameo.dev/blog/osu-statistics-1/). The app includes
 only sampled pp-to-rank pairs; it does not include player IDs or the source export.

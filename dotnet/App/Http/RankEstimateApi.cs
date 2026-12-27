@@ -5,43 +5,53 @@ using OsuLocalProfiles.Settings;
 
 namespace OsuLocalProfiles.Http;
 
-internal sealed record RankCalculatorAnswer(string Source, long? Rank, string Period, string? Reason, double? Players = null);
+/// <param name="Source">What the rank came from: <c>dumps</c>, <c>osu-api</c> or <c>osu-track</c>.</param>
+/// <param name="Reason">Why there is no rank, when there is none.</param>
+/// <param name="Players">How many players the mode has today, for the rank's tier colour; none for a past month.</param>
+internal sealed record RankCalculatorAnswer(string Source, long? Rank, string? Reason, double? Players = null);
 
-/// <summary>Estimates ranks for an entered pp total using the selected global rank source.</summary>
+/// <summary>The rank calculator: the rank a pp total has now, or had in a past month.</summary>
 internal static class RankEstimateApi
 {
     private static bool Input(HttpRequest request, out double pp, out double mode)
     {
-        var text = request.Query["pp"].ToString();
         mode = ProfileApi.Mode(request);
-        return double.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out pp) && double.IsFinite(pp) && pp > 0
+        return double.TryParse(request.Query["pp"], NumberStyles.Float, CultureInfo.InvariantCulture, out pp) && double.IsFinite(pp) && pp > 0
             && mode is 0 or 1 or 2 or 3;
     }
 
-    public static async Task<RankCalculatorAnswer> Answer(HttpRequest request, ServerOptions opts)
+    /// <summary>The past months the calculator offers for a mode, and the countries it knows.</summary>
+    public static object Choices(HttpRequest request) => new
     {
-        var source = AppConfig.GlobalRankSource(opts.Config["globalRankSource"]) ?? "dumps";
-        var year = AppConfig.RankEstimateYearForSource(opts.Config["globalRankSource"], opts.Config["rankEstimateYear"]);
-        var month = AppConfig.RankEstimateMonthForSource(opts.Config["globalRankSource"], opts.Config["rankEstimateMonth"]);
-        var period = source == "osu-track" ? $"{year}-{month}" : "2026";
-        if (!Input(request, out var pp, out var mode)) return new(source, null, period, "invalid-pp");
-        var players = Ranks.Table(mode, year, month)?.Players;
-        if (source == "osu-api")
+        months = ProfileApi.Mode(request) is (0 or 1 or 2 or 3) and var mode ? RankHistory.MonthsFor((int)mode) : [],
+        countries = CountryCodes.All,
+    };
+
+    public static async Task<RankCalculatorAnswer> Global(HttpRequest request, ServerOptions opts)
+    {
+        var month = request.Query["month"].ToString();
+        var source = month != "" ? "osu-track" : AppConfig.GlobalRankSource(opts.Config["globalRankSource"]) ?? "dumps";
+        if (!Input(request, out var pp, out var mode)) return new(source, null, "unavailable");
+        if (month != "")
         {
-            if (opts.OnlineRanks is not { Connected: true } online) return new(source, null, period, "connect", players);
-            if (online.Refused) return new(source, null, period, "refused", players);
+            var then = RankHistory.Estimate(pp, (int)mode, month);
+            return new(source, then, then is null ? "unavailable" : null);
+        }
+        var players = Ranks.Table(mode)?.Players;
+        // osu!'s own list when chosen and answering, and the app's estimate otherwise, as on the profile.
+        if (source == "osu-api" && opts.OnlineRanks is { Connected: true, Refused: false } online)
+        {
             try
             {
-                var found = await online.Find((int)mode, pp, "", 0, true);
-                return new(source, found.Global, period, found.Global is null ? "beyond" : null, players);
+                if ((await online.Find((int)mode, pp, "", 0, withGlobal: true)).Global is { } found) return new(source, found, null, players);
             }
-            catch (Exception)
+            catch (Exception e) when (e is not OutOfMemoryException)
             {
-                return new(source, null, period, "unavailable", players);
+                Console.WriteLine($"  osu! API ranking: {e.Message}");
             }
         }
-        var estimate = Ranks.Estimate(pp, mode, year, month);
-        return new(source, estimate?.Rank, period, estimate is null ? "unavailable" : null, players);
+        var estimate = Ranks.Estimate(pp, mode);
+        return new("dumps", estimate?.Rank, estimate is null ? "unavailable" : null, players);
     }
 
     public static async Task<CountryRankView> Country(HttpRequest request, ServerOptions opts)

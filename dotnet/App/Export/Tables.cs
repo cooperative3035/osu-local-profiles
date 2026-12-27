@@ -286,8 +286,7 @@ internal static class Tables
     }
 
     /// <summary>The figures at the top of the profile page, one row per mode this profile has played.</summary>
-    public static Table Summary(Database db, long profileId, string profileName, Eligibility e, Translator t,
-        string rankYear = "current", string rankMonth = "12")
+    public static Table Summary(Database db, long profileId, string profileName, Eligibility e, Translator t)
     {
         var medals = Medals.EarnedCount(db, profileId, e);
         var rows = Stats.ModesWithPlays(db, profileId, e).Select(modeValue =>
@@ -297,7 +296,7 @@ internal static class Tables
             return new object?[]
             {
                 profileName, ModeName(modeValue), Round(s.TotalPp, 3), Round(s.BonusPp, 3),
-                Ranks.Estimate(s.TotalPp, mode, rankYear, rankMonth) is { } rank ? (double)rank.Rank : null,
+                Ranks.Estimate(s.TotalPp, mode) is { } rank ? (double)rank.Rank : null,
                 Round(s.Accuracy * 100, 2), s.Playcount, Round(s.PlayTime / 3600, 1), s.RankedScore, s.TotalScore,
                 s.TotalHits, s.HitsPerPlay, s.MaxCombo, Round(s.Level.Current + s.Level.Progress, 2),
                 (double)s.Grades["XH"], (double)s.Grades["X"], (double)s.Grades["SH"], (double)s.Grades["S"], (double)s.Grades["A"],
@@ -380,14 +379,27 @@ internal static class Tables
         _ => t.T("export.allModes"),
     };
 
+    /// <summary>A medal group's heading, as the page's Medals section has it.</summary>
+    private static string MedalGroup(string grouping, Translator t) => t.T(grouping switch
+    {
+        "Mod Introduction" => "medals.modIntroduction",
+        "Hush-Hush" => "medals.hushHush",
+        "Hush-Hush (Expert)" => "medals.hushHushExpert",
+        "Beatmap Packs" => "medals.beatmapPacks",
+        "Beatmap Spotlights" => "medals.beatmapSpotlights",
+        "Beatmap Challenge Packs" => "medals.beatmapChallengePacks",
+        _ => "medals.skillDedication",
+    });
+
     /// <summary>Every medal this app awards, earned first and in the order they were earned.</summary>
     public static Table MedalsTable(Database db, long profileId, Eligibility e, Translator t)
     {
         var seen = new Dictionary<string, object?[]>();
         var order = new List<(string Slug, bool Earned, double At)>();
+        var extras = ExtraMedals.Earned(db, profileId, e);
         foreach (var mode in new double[] { 0, 1, 2, 3 })
         {
-            var medals = Medals.Compute(db, profileId, mode, e).Medals;
+            var medals = Medals.Compute(db, profileId, mode, e, extras).Medals;
             for (var i = 0; i < medals.Count; i++)
             {
                 var m = medals[i];
@@ -397,7 +409,7 @@ internal static class Tables
                 seen[m.Slug] =
                 [
                     m.Name,
-                    m.Grouping == "Mod Introduction" ? t.T("medals.modIntroduction") : t.T("medals.skillDedication"),
+                    MedalGroup(m.Grouping, t),
                     MedalMode(m.Slug, t),
                     m.Description,
                     Yes(earned, t),
@@ -418,8 +430,7 @@ internal static class Tables
     }
 
     /// <summary>The whole workbook: every score, each mode's alone when there is more than one, then the rest.</summary>
-    public static List<Table> Workbook(Database db, long profileId, string profileName, Eligibility e, FavoriteScope favorites, Translator t,
-        string rankYear = "current", string rankMonth = "12")
+    public static List<Table> Workbook(Database db, long profileId, string profileName, Eligibility e, FavoriteScope favorites, Translator t)
     {
         var modes = Stats.ModesWithPlays(db, profileId, e);
         var tables = new List<Table> { Scores(db, profileId, e, null, t) };
@@ -428,7 +439,7 @@ internal static class Tables
             tables.AddRange(modes.Select(m => Scores(db, profileId, e, Convert.ToDouble(m), t,
                 t.T("export.sheetScoresMode", ("mode", ModeName(m) ?? "")))));
         }
-        tables.Add(Summary(db, profileId, profileName, e, t, rankYear, rankMonth));
+        tables.Add(Summary(db, profileId, profileName, e, t));
         tables.Add(MostPlayed(db, profileId, e, t));
         tables.Add(Favorites(db, favorites, t));
         tables.Add(MedalsTable(db, profileId, e, t));

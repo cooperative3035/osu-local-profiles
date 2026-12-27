@@ -89,7 +89,6 @@
               <div class="sep"></div>
               <button id="optProfiles" type="button" data-i18n="optProfiles">Profiles</button>
               <button id="optPpCalc" type="button" data-i18n="optPpCalc">pp calculator</button>
-              <button id="optRankCalculator" type="button" data-i18n="optRankCalculator">Rank calculator</button>
               <div class="sep"></div>
               <div class="menu__heading" data-i18n="settingsPage.tracking">Tracking</div>
               <button id="optBackfill" type="button" data-i18n="optBackfill">Import scores</button>
@@ -1193,55 +1192,13 @@
             </div>
             <div id="osuApiConnected" hidden>
               <div class="identity-linked"><span id="osuApiState"></span> <button type="button" id="osuApiDisconnect" data-i18n="osuApi.disconnect">Disconnect</button></div>
-            </div>
-          </div>
-          <div class="setting" data-search="global rank source osu api osu!track">
-            <label class="field">
-              <span data-i18n="installSettings.globalRankSource">Global ranking source</span>
-              <select id="globalRankSourceSetting">
-                <option value="dumps" data-i18n="installSettings.globalRankDumps">osu! data dumps</option>
-                <option value="osu-api" data-i18n="osuApi.title">osu! API</option>
-                <option value="osu-track" data-i18n="installSettings.globalRankOsuTrack">osu!track</option>
-              </select>
-            </label>
-            <div id="osuTrackRankSettings" hidden>
-              <div class="global-rank-period__fields">
               <label class="field">
-                <span data-i18n="installSettings.rankEstimateYear">Year</span>
-                <select id="rankEstimateYearSetting">
-                  <option value="2014">2014</option>
-                  <option value="2015">2015</option>
-                  <option value="2016">2016</option>
-                  <option value="2017">2017</option>
-                  <option value="2018">2018</option>
-                  <option value="2019">2019</option>
-                  <option value="2020">2020</option>
-                  <option value="2021">2021</option>
-                  <option value="2022">2022</option>
-                  <option value="2023">2023</option>
-                  <option value="2024">2024</option>
-                  <option value="2025">2025</option>
+                <span data-i18n="installSettings.globalRankSource">Global ranking source</span>
+                <select id="globalRankSourceSetting">
+                  <option value="dumps" data-i18n="installSettings.globalRankDumps">osu! data dumps</option>
+                  <option value="osu-api" data-i18n="osuApi.title">osu! API</option>
                 </select>
               </label>
-              <label class="field">
-                <span data-i18n="installSettings.rankEstimateMonth">Month</span>
-                <select id="rankEstimateMonthSetting">
-                  <option value="01">January</option>
-                  <option value="02">February</option>
-                  <option value="03">March</option>
-                  <option value="04">April</option>
-                  <option value="05">May</option>
-                  <option value="06">June</option>
-                  <option value="07">July</option>
-                  <option value="08">August</option>
-                  <option value="09">September</option>
-                  <option value="10">October</option>
-                  <option value="11">November</option>
-                  <option value="12">December</option>
-                </select>
-              </label>
-              </div>
-              <div class="setting__hint" data-i18n="installSettings.rankEstimateYearHint">Uses osu!track's monthly snapshots for 2014–2025 where data is available.</div>
             </div>
           </div>
 
@@ -1300,6 +1257,12 @@
                 <div class="removed-list" id="ppSourceBuildList"></div>
               </div>
             </div>
+          </div>
+
+          <h5 class="settings-group" data-i18n="rankCalculator.title">Rank calculator</h5>
+          <div class="setting">
+            <button type="button" class="btn-osu-big btn-osu-big--rounded" id="settingsOpenRankCalculator" data-i18n="rankCalculator.title">Rank calculator</button>
+            <div class="setting__hint" data-i18n="rankCalculator.hint">The rank a pp total has now, or had in a past month.</div>
           </div>
         </section>
 
@@ -1772,6 +1735,7 @@
             </label>
             <div class="setting__hint" data-i18n="installSettings.updateRankEstimatesHint">Downloads a few MB of osu!'s ranking data each month, from data.ppy.sh.</div>
           </div>
+
           <h5 class="settings-group" data-i18n="appReset.group">Reset</h5>
 
           <div class="share-option">
@@ -2147,6 +2111,7 @@
   <div class="modal rank-calculator" role="dialog" aria-modal="true" aria-labelledby="rankCalculatorTitle">
     <div class="pp-calc__head">
       <h3 id="rankCalculatorTitle" data-i18n="rankCalculator.title">Rank calculator</h3>
+      <span class="pp-calc__default" id="rankCalculatorMode"></span>
     </div>
     <form id="rankCalculatorForm">
       <label class="checkgroup__item rank-calculator__toggle">
@@ -2158,14 +2123,18 @@
           <span data-i18n="rankCalculator.pp">pp</span>
           <input type="number" id="rankCalculatorPp" min="0.01" max="1000000000" step="any" required inputmode="decimal">
         </label>
+        <label class="field">
+          <span data-i18n="rankCalculator.month">Month</span>
+          <select id="rankCalculatorMonth"></select>
+        </label>
         <label class="field" id="rankCalculatorCountryField" hidden>
           <span data-i18n="profileEdit.country">Country</span>
-          <select id="rankCalculatorCountry">
+          <select id="rankCalculatorCountrySelect">
             <option value="" data-i18n="rankCalculator.chooseCountry">Choose a country</option>
           </select>
         </label>
       </div>
-      <p class="setting__hint" id="rankCalculatorCountryHint" data-i18n="rankCalculator.countryHint" hidden>Country rankings use current osu! API data.</p>
+      <p class="setting__hint" id="rankCalculatorCountryHint" data-i18n="rankCalculator.countryHint" hidden>The country ranking is always today's.</p>
       <div class="rank-calculator__results" id="rankCalculatorResult" role="status" hidden>
         <div class="pp-calc__result">
           <span data-i18n="page.globalRanking">Global Ranking</span>
@@ -2174,8 +2143,8 @@
         </div>
         <div class="pp-calc__result" id="rankCalculatorCountryResult" hidden>
           <span data-i18n="page.countryRanking">Country Ranking</span>
-          <div class="pp-calc__pp" id="rankCalculatorLocal"></div>
-          <small id="rankCalculatorLocalNote"></small>
+          <div class="pp-calc__pp" id="rankCalculatorCountry"></div>
+          <small id="rankCalculatorCountryNote"></small>
         </div>
       </div>
       <div class="actions">

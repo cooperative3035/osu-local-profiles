@@ -49,8 +49,9 @@ The reasons are in `docs/architecture.md`.
   5.58). Never offered for download, since they hold no cursor data. McOsu's own mods
   (Nightmare, experimental) are one app-own mod, `MC`, never one each and never shown to osu!'s
   calculator.
-- **Medals: osu!'s own definitions plus Mod Introduction only.** Don't add other medal groups
-  without asking.
+- **Medals: osu!'s own groups, by osu!'s own rules**, with Hush-Hush as Osekai
+  (https://inex.osekai.net/medals) has it (`ExtraMedals.cs`, roadmap 5.92). A fact that isn't known
+  never earns one. Don't add medals osu! doesn't have without asking.
 - **No play counter from osu!stable's `osu!.db` last-played time** without asking: it can't
   count retries or tell a fail from a pass.
 - **The updater never touches `data/`**, swaps nothing until the new build is verified, refuses

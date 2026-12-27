@@ -149,6 +149,10 @@ What's deliberately not identical, and why. Anything else that looks wrong is a 
   page, as osu!'s is.
 - **The score card's Global Rank and "Watched" rows** are left out: both are facts about osu!'s
   leaderboards. The user card's online dot says whether the profile is tracking.
+- **Locked pack, spotlight and Hush-Hush medals** are behind a "show more" in each group, where osu-web
+  lists every medal on your own profile. There are over two hundred, and they made the section four times
+  taller. The owner's choice (roadmap 5.92). The groups, rows, sizes and order are osu-web's.
+- **Hovering a star rating** lists what it is made of, in osu!standard. osu-web has no such thing.
 - **Country rank** shows `-` until the player connects the osu! API (see `docs/architecture.md`).
 - **The app's own buttons** (tracking, language, Options, Quit) are at the right end of the bar
   above the cover, where osu-web has its user menu. Below the desktop breakpoint the bar stays

@@ -85,7 +85,8 @@ test('Favorite Beatmaps difficulty links open osu! in a new tab', () => {
     id: 3,
     difficulties: [{ id: 30, mode: 'osu', stars: 2, version: 'Normal' }],
   } as Parameters<typeof beatmapsPopupContent>[0]);
-  assert.match(html, /data-star-map="30"/);
+  assert.match(html, /data-star-parts="\/api\/beatmaps\/30\/star-parts"/);
+  assert.doesNotMatch(html, /tabindex/, 'the link is the one tab stop');
   assert.match(html, /href="https:\/\/osu\.ppy\.sh\/beatmaps\/30" target="_blank" rel="noreferrer noopener"/);
 });
 

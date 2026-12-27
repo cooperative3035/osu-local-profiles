@@ -1891,11 +1891,11 @@ if (about.blank) {
 
 console.log('\nmedals');
 check(
-  "medals are osu!'s groups, in its order: Mod Introduction, then Skill & Dedication",
+  "medals are osu!'s groups, in its order",
   await evaluate(
     "[...document.querySelectorAll('#medalGroups .medals-group__title')].map((t) => t.textContent).join('|')",
   ),
-  'Mod Introduction|Skill & Dedication',
+  'Beatmap Challenge Packs|Beatmap Packs|Beatmap Spotlights|Hush-Hush|Hush-Hush (Expert)|Mod Introduction|Skill & Dedication',
 );
 check(
   'the section heading carries no count',
@@ -1910,11 +1910,13 @@ check(
   'the medals themselves carry no text',
   await evaluate(`(async () => {
     const images = [...document.querySelectorAll('#medalGroups img')];
+    // They wait to be scrolled to otherwise.
+    for (const image of images) image.loading = 'eager';
     await Promise.all(images.map((i) => i.complete ? null : new Promise((r) => { i.onload = i.onerror = r; })));
     await new Promise((r) => setTimeout(r, 50));
-    return document.getElementById('medalGroups').innerText.replace(/\\s+/g, ' ').trim();
+    return [...document.querySelectorAll('#medalGroups .badge-achievement')].map((m) => m.innerText.trim()).join('');
   })()`),
-  'Mod Introduction Skill & Dedication',
+  '',
 );
 check(
   'there are no progress bars',
@@ -1937,8 +1939,38 @@ check(
 );
 check(
   "a listing medal is osu!'s 70px wide",
-  await evaluate("document.querySelector('#medalGroups .badge-achievement').getBoundingClientRect().width"),
+  await evaluate("document.querySelector('.medals-group .badge-achievement').getBoundingClientRect().width"),
   70,
+);
+const latestMedals = JSON.parse(
+  await evaluate(`(() => {
+    const box = (el) => el?.getBoundingClientRect();
+    const band = document.querySelector('.medals-latest');
+    const earned = [...document.querySelectorAll('.medals-group .badge-achievement:not(.badge-achievement--locked)')].length;
+    return JSON.stringify(band === null ? { none: earned === 0 } : {
+      count: band.querySelectorAll('.badge-achievement').length,
+      locked: band.querySelectorAll('.badge-achievement--locked').length,
+      height: Math.round(box(band.querySelector('.badge-achievement')).height),
+      level: Math.round(box(band.querySelector('.medals-latest__title')).left - box(document.querySelector('.medals-group__title')).left),
+    });
+  })()`),
+);
+if (latestMedals.none !== undefined) check('with no medal earned there is no Latest', latestMedals.none, true);
+else {
+  check('Latest has at most eight, all earned', latestMedals.count <= 8 && latestMedals.locked === 0, true);
+  check("a latest medal is osu!'s 90px tall", latestMedals.height, 90);
+  check('and Latest lines up with the groups', latestMedals.level, 0);
+}
+check(
+  '"show more" shows a group\'s locked medals, in a row for each of osu!\'s orderings',
+  await evaluate(`(() => {
+    const group = () => [...document.querySelectorAll('.medals-group__group')].find((g) => g.querySelector('h3').textContent === 'Beatmap Packs');
+    const lockedBefore = group().querySelectorAll('.badge-achievement--locked').length;
+    group().querySelector('[data-whole-medals]').click();
+    return [lockedBefore, group().querySelectorAll('.badge-achievement').length > 50, group().querySelectorAll('.medals-group__medals').length,
+      group().querySelector('[data-whole-medals]')].join('|');
+  })()`),
+  '0|true|2|',
 );
 check(
   'the medal card is hidden on load',
@@ -1948,7 +1980,7 @@ check(
 
 // Hover a medal in view, as a pointer would, and read the card that comes up.
 const card = await evaluate(`(async () => {
-  const badge = document.querySelector('#medalGroups [data-medal]');
+  const badge = document.querySelector('.medals-group [data-medal]');
   badge.scrollIntoView({ block: 'center' });
   await new Promise((r) => setTimeout(r, 50));
   badge.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }));
@@ -1962,7 +1994,7 @@ const card = await evaluate(`(async () => {
       badge.closest('.medals-group__group').querySelector('.medals-group__title').textContent,
     name: el.querySelector('.medal-tooltip__name')?.textContent === badge.getAttribute('aria-label'),
     description: (el.querySelector('.medal-tooltip__description')?.textContent ?? '').length > 0,
-    date: /^(Achieved|Locked)/.test(el.querySelector('.medal-tooltip__date')?.textContent.trim() ?? ''),
+    date: /^(Achieved|Locked|Cannot)/.test(el.querySelector('.medal-tooltip__date')?.textContent.trim() ?? ''),
     width: c.width,
     placed: c.bottom <= b.top || c.top >= b.bottom,
     onScreen: c.left >= 0 && c.right <= innerWidth && c.top >= 0 && c.bottom <= innerHeight,
@@ -1985,6 +2017,45 @@ check(
   })()`),
   'none',
 );
+
+console.log('\nrank calculator');
+const rankCalc = JSON.parse(
+  await evaluate(`(async () => {
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    const until = async (test) => { for (let i = 0; i < 50 && !test(); i++) await wait(100); return test(); };
+    const $ = (id) => document.getElementById(id);
+    $('optionsBtn').click();
+    $('optSettings').click();
+    document.querySelector('#settingsNav [data-settings-page="scores"]').click();
+    $('settingsOpenRankCalculator').click();
+    const out = { opens: !$('rankCalculatorModal').hidden, mode: $('rankCalculatorMode').textContent };
+    out.months = await until(() => $('rankCalculatorMonth').options.length > 100);
+    const ask = async (month) => {
+      $('rankCalculatorPp').value = '5000';
+      $('rankCalculatorMonth').value = month;
+      $('rankCalculatorForm').requestSubmit();
+      await until(() => !$('rankCalculatorResult').hidden);
+      return Number($('rankCalculatorGlobal').textContent.replace(/[^0-9]/g, ''));
+    };
+    const now = await ask('');
+    $('rankCalculatorMonth').dispatchEvent(new Event('change'));
+    out.stale = $('rankCalculatorResult').hidden;
+    const then = await ask('2016-06');
+    out.climbed = then > 0 && then < now;
+    out.note = $('rankCalculatorGlobalNote').textContent;
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    out.closed = $('rankCalculatorModal').hidden && !$('settingsModal').hidden;
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    return JSON.stringify(out);
+  })()`),
+);
+check('Settings -> Scores & pp opens it', rankCalc.opens, true);
+check('it says which mode it is for', rankCalc.mode.startsWith('osu!'), true);
+check('it offers the months there are curves for', rankCalc.months, true);
+check('changing the question clears the old answer', rankCalc.stale, true);
+check('the same pp was a better rank in 2016', rankCalc.climbed, true);
+check('and says where that comes from', rankCalc.note, 'osu!track, June 2016');
+check('Escape closes it, and leaves Settings open', rankCalc.closed, true);
 
 console.log('\nsection order');
 check(

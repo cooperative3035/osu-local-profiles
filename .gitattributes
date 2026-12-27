@@ -8,3 +8,6 @@ web/feed-icons/** -text
 
 # Run on the maintenance VM (docs/automated-maintenance.md), where bash and systemd reject CRLF.
 tools/maintenance/** text eol=lf
+
+# The past months' rank curves (scripts/build-osutrack-rank-tables.mjs), compressed.
+*.br binary

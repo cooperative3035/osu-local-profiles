@@ -5,12 +5,13 @@ import { escapeHtml, fmt, shortDate } from './format.js';
 import { medalBadge } from './badges.js';
 import { toast } from './ui.js';
 import { plural, t, tOwn } from './i18n.js';
+import { moreButton } from './sections.js';
 
 const $ = (id) => document.getElementById(id);
 
 /**
- * The Medals section, laid out as osu-web's `medals-group`: one group, "Skill & Dedication",
- * holding one row of icons per family in osu!'s own `ordering`. There is no text on the
+ * The Medals section, laid out as osu-web's `medals-group`: osu!'s groups, each holding one
+ * row of icons per `ordering`. There is no text on the
  * page at all -- a medal's name, description and date are in the card that appears on
  * hover, exactly as on osu!.
  *
@@ -19,20 +20,54 @@ const $ = (id) => document.getElementById(id);
  * page has to be complete with no network.
  */
 
-/*
- * osu!'s groups, in the order its page lists them, each heading its icons and its medals'
- * cards. Within a group every `ordering` is one row: Mod Introduction is a single row, and
- * Skill & Dedication's families are combo 0, plays 1, rank 2, hits 3, pass 4, fc 5.
- */
+/** osu!'s groups, in the order its page lists them. */
 const MEDAL_GROUPS = [
-  ['Beatmap Challenge Packs', ['pack']],
-  ['Beatmap Packs', ['pack']],
-  ['Beatmap Spotlights', ['pack']],
-  ['Hush-Hush', ['secret']],
-  ['Hush-Hush (Expert)', ['secret']],
-  ['Mod Introduction', ['intro']],
-  ['Skill & Dedication', ['combo', 'plays', 'rank', 'hits', 'pass', 'fc']],
+  'Beatmap Challenge Packs',
+  'Beatmap Packs',
+  'Beatmap Spotlights',
+  'Hush-Hush',
+  'Hush-Hush (Expert)',
+  'Mod Introduction',
+  'Skill & Dedication',
 ];
+
+/** The groups whose locked medals osu!'s page always showed here: they fit in a few rows. */
+const ALWAYS_WHOLE = new Set(['Mod Introduction', 'Skill & Dedication']);
+
+/** Skill & Dedication's rows, by osu!'s `ordering`: combo 0, plays 1, rank 2, hits 3, pass 4, fc 5. */
+const SKILL_ROWS = ['combo', 'plays', 'rank', 'hits', 'pass', 'fc'];
+const rowOf = (medal) => medal.ordering ?? SKILL_ROWS.indexOf(medal.family);
+
+/** The groups whose locked medals have been asked for, until the page is reloaded. */
+const wholeGroups = new Set();
+let lastRender = null;
+
+/**
+ * One group's rows. The pack, spotlight and Hush-Hush medals still locked are over two hundred,
+ * several screens of grey icons, so they wait behind "show more": the one way this section means
+ * to differ from osu!'s own (docs/osu-web-fidelity.md).
+ */
+function medalGroup(grouping, all) {
+  const medals = all.filter((m) => m.grouping === grouping);
+  if (medals.length === 0) return '';
+  const whole = ALWAYS_WHOLE.has(grouping) || wholeGroups.has(grouping);
+  const listed = whole ? medals : medals.filter((m) => m.achievedAt !== null);
+  const rows = [...new Set(listed.map(rowOf))].sort((a, b) => a - b).map((row) =>
+    `<div class="medals-group__medals">${listed.filter((m) => rowOf(m) === row).map((m) => medalBadge(m)).join('')}</div>`,
+  );
+  return `<div class="medals-group__group">
+    <h3 class="medals-group__title">${escapeHtml(groupTitle(grouping))}</h3>
+    ${rows.join('')}
+    ${listed.length < medals.length ? moreButton(`data-whole-medals="${escapeHtml(grouping)}"`) : ''}
+  </div>`;
+}
+
+document.addEventListener('click', (e) => {
+  const button = e.target.closest?.('[data-whole-medals]');
+  if (!button || lastRender === null) return;
+  wholeGroups.add(button.dataset.wholeMedals);
+  renderGroups(lastRender);
+});
 
 /**
  * A medal group's heading, in the reader's language.
@@ -106,6 +141,7 @@ export function renderMedals(summary, mode, { showNote = true, profileId = null 
 
   medalsBySlug = new Map(summary.medals.map((m) => [m.slug, m]));
   announceNewMedals(summary, medalBaselineKey(profileId, mode));
+  lastRender = summary;
 
   /*
    * An FC cannot be told from a near-miss without the beatmap's own maximum combo, which
@@ -136,28 +172,21 @@ export function renderMedals(summary, mode, { showNote = true, profileId = null 
     note.innerHTML = '';
   }
 
-  const groups = MEDAL_GROUPS.map(([grouping, families]) => {
-    const rows = families.map((family) => {
-      const medals = summary.medals.filter((m) => m.family === family && m.grouping === grouping);
-      if (medals.length === 0) return '';
-      return `<div class="medals-group__medals">${medals.map((m) => medalBadge(m)).join('')}</div>`;
-    }).join('');
-    return rows
-      ? `<div class="medals-group__group">
-          <h3 class="medals-group__title">${escapeHtml(groupTitle(grouping))}</h3>
-          ${rows}
-        </div>`
-      : '';
-  }).join('');
+  renderGroups(summary);
+}
 
+function renderGroups(summary) {
+  const groups = MEDAL_GROUPS.map((grouping) => medalGroup(grouping, summary.medals)).join('');
+
+  // osu-web's newest 8.
   const latest = summary.medals
     .filter((medal) => medal.achievedAt !== null && medal.dated !== false)
     .sort((a, b) => Number(b.achievedAt) - Number(a.achievedAt))
     .slice(0, 8);
   const latestHtml = latest.length
-    ? `<section class="medals-latest"><h3 class="medals-latest__title">${escapeHtml(t('medals.latest'))}</h3>
+    ? `<div class="medals-latest"><h3 class="title title--sub medals-latest__title">${escapeHtml(t('medals.latest'))}</h3>
         <div class="medals-latest__medals">${latest.map((medal) => medalBadge(medal, 'latest')).join('')}</div>
-      </section>`
+      </div>`
     : '';
   $('medalGroups').innerHTML = groups
     ? `${latestHtml}<div class="medals-group">${groups}</div>`

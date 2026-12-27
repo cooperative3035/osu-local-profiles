@@ -601,6 +601,13 @@ internal sealed class PlayTracker(Database db, BeatmapResolver resolver, IReadOn
         Enqueue(async () => calculator is null ? null : await calculator.Difficulty(osuPath, mode, mods));
 
     /// <summary>
+    /// What an osu!standard star rating is made of, or null when the calculator can't say. Not on the
+    /// queue: someone is waiting with the pointer over it, and an import can hold the queue for minutes.
+    /// </summary>
+    public async Task<Calc.StarParts?> StarParts(string osuPath, IReadOnlyList<JsonElement> mods) =>
+        calculator is { } current && await current.Difficulty(osuPath, 0, mods) is { Parts: { Aim: not null } parts } ? parts : null;
+
+    /// <summary>
     /// A beatmap's star rating without mods in a ruleset: its own for a list of beatmaps to pick
     /// from, the score's for a converted play's card. Kept for as long as the same calculator is in
     /// use, since a list asks for the same ones again.

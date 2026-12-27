@@ -93,8 +93,6 @@ internal sealed class AppConfig
         ["showCountryRank"] = JsonText.From(true),
         // Where the global rank comes from: osu!'s data dumps, or osu! API v2 once it is connected.
         ["globalRankSource"] = JsonText.From("dumps"),
-        ["rankEstimateYear"] = JsonText.From("2025"),
-        ["rankEstimateMonth"] = JsonText.From("12"),
         ["showOnlineStats"] = JsonText.From(false),
         ["lowerGrades"] = JsonText.From("hover"),
         // The profile's section links kept at the top of the window as it scrolls (#57).
@@ -337,41 +335,8 @@ internal sealed class AppConfig
     /// <summary>A background blur from 0 to <see cref="MaxScoreBackgroundBlur"/> pixels, or null when <paramref name="value"/> is not one.</summary>
     public static int? ScoreBackgroundBlur(JsonElement? value) => WholeNumber(value, MaxScoreBackgroundBlur);
 
-    /// <summary>Where the global rank comes from, or null for anything else.</summary>
-    public static string? GlobalRankSource(JsonElement? value) => Js.IsString(value, out var source) && source is "dumps" or "osu-api" or "osu-track" ? source : null;
-
-    /// <summary>The selected global rank estimate year, or null when it is not supported.</summary>
-    public static string? RankEstimateYear(JsonElement? value)
-    {
-        if (!Js.IsString(value, out var year)) return null;
-        if (year == "current") return year;
-        return int.TryParse(year, out var parsed) && parsed is >= 2014 and <= 2026 ? year : null;
-    }
-
-    /// <summary>The year displayed by the osu!track period selector.</summary>
-    public static string RankEstimateYearSelection(JsonElement? value)
-    {
-        var year = RankEstimateYear(value) ?? "2025";
-        return year is "current" or "2026" ? "2025" : year;
-    }
-
-    /// <summary>The selected historical rank estimate month as two digits, or null when invalid.</summary>
-    public static string? RankEstimateMonth(JsonElement? value)
-    {
-        if (!Js.IsString(value, out var month) || !int.TryParse(month, out var parsed) || parsed is < 1 or > 12) return null;
-        return parsed.ToString("00", System.Globalization.CultureInfo.InvariantCulture);
-    }
-
-    /// <summary>The period to use for a global rank source; osu!track's default is its latest year.</summary>
-    public static string RankEstimateYearForSource(JsonElement? source, JsonElement? value)
-    {
-        if (GlobalRankSource(source) != "osu-track") return "current";
-        return RankEstimateYearSelection(value);
-    }
-
-    /// <summary>The month to use for a global rank source; other sources use the current curve.</summary>
-    public static string RankEstimateMonthForSource(JsonElement? source, JsonElement? value) =>
-        GlobalRankSource(source) == "osu-track" ? RankEstimateMonth(value) ?? "12" : "12";
+    /// <summary>Where the global rank comes from, <c>dumps</c> or <c>osu-api</c>, or null for anything else.</summary>
+    public static string? GlobalRankSource(JsonElement? value) => Js.IsString(value, out var source) && source is "dumps" or "osu-api" ? source : null;
 
     /// <summary>me!'s typeface: Inter, the page's own (<c>page</c>), or one of its choices; null for anything else.</summary>
     public static string? AboutFont(JsonElement? value) =>
@@ -419,8 +384,6 @@ internal sealed class AppConfig
         ["rankTiers"] = this["rankTiers"] is { ValueKind: JsonValueKind.True },
         ["showCountryRank"] = this["showCountryRank"] is not { ValueKind: JsonValueKind.False },
         ["globalRankSource"] = GlobalRankSource(this["globalRankSource"]) ?? "dumps",
-        ["rankEstimateYear"] = RankEstimateYearSelection(this["rankEstimateYear"]),
-        ["rankEstimateMonth"] = RankEstimateMonth(this["rankEstimateMonth"]) ?? "12",
         ["showOnlineStats"] = this["showOnlineStats"] is { ValueKind: JsonValueKind.True },
         ["stickySectionTabs"] = this["stickySectionTabs"] is { ValueKind: JsonValueKind.True },
         ["tweaks"] = Tweaks(this["tweaks"]) ?? new TweaksView("osu", []),

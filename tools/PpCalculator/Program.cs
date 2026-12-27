@@ -384,12 +384,19 @@ public static class Program
             ], reworkMods)[1];
         }
 
+        // The parts of osu!'s own star rating, which a rework's is not made of.
+        var parts = rework is null ? attributes as osu.Game.Rulesets.Osu.Difficulty.OsuDifficultyAttributes : null;
+
         return new
         {
             ok = true,
             stars,
-            aim = (attributes as osu.Game.Rulesets.Osu.Difficulty.OsuDifficultyAttributes)?.AimDifficulty,
-            speed = (attributes as osu.Game.Rulesets.Osu.Difficulty.OsuDifficultyAttributes)?.SpeedDifficulty,
+            aim = parts?.AimDifficulty,
+            speed = parts?.SpeedDifficulty,
+#if !OSU_SOURCE_LACKS_READING
+            reading = parts?.ReadingDifficulty,
+#endif
+            flashlight = mods.Any(m => m is ModFlashlight) ? parts?.FlashlightDifficulty : null,
             maxCombo = attributes.MaxCombo,
             // As osu-web's beatmapset page has it: from the start of the song to the end of its last object.
             lengthMs = BeatmapExtensions.CalculatePlayableBounds(playable.HitObjects).end / rate,
