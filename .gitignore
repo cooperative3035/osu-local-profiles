@@ -27,3 +27,9 @@ dotnet/**/obj/
 
 # A rosu-pp build (dotnet/App/Calc/RosuHelper.cs), made in the player's data folder, never here.
 tools/RosuCalculator/target/
+tools/PpCalculator/bin
+tools/PpCalculator/obj
+dotnet/App/bin
+dotnet/App/obj
+dotnet/App.Tests/bin
+dotnet/App.Tests/obj

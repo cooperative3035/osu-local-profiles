@@ -7136,6 +7136,10 @@ $('optPpCalc').onclick = () => {
   if (app.config?.ppCalcBehavior === 'settings') openSettings('scores', { section: 'settingsOpenPpCalculator' });
   else openPpCalculator(mode);
 };
+$('optRankCalculator').onclick = () => {
+  setMenuOpen(false);
+  openRankCalculator(mode, { country: settings.country, place: osuApiPlace() });
+};
 $('settingsOpenRankCalculator').onclick = () => openRankCalculator(mode, { country: settings.country, place: osuApiPlace() });
 $('settingsOpenPpCalculator').onclick = () => openPpCalculator(mode);
 
