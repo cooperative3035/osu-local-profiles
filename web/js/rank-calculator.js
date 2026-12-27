@@ -51,6 +51,8 @@ function clearResult() {
   $('rankCalculatorCalculate').disabled = false;
 }
 
+const inverseDirection = () => $('rankCalculatorDirection').querySelector('[data-direction="pp"]').getAttribute('aria-pressed') === 'true';
+
 function show(id, rank, tier, note) {
   const el = $(`rankCalculator${id}`);
   el.textContent = rank == null ? '-' : `#${fmt(rank)}`;
@@ -87,13 +89,51 @@ async function showCountry(question, country, place) {
   return () => show('Country', answer?.rank, null, answer?.rank == null ? why() : name);
 }
 
+function updateDirection() {
+  clearResult();
+  const inverse = inverseDirection();
+  const country = $('rankCalculatorUseCountry').checked;
+  $('rankCalculatorPpField').hidden = inverse;
+  $('rankCalculatorPp').disabled = inverse;
+  $('rankCalculatorRankField').hidden = !inverse;
+  $('rankCalculatorRank').disabled = !inverse;
+  $('rankCalculatorRank').required = inverse;
+  $('rankCalculatorMonth').disabled = inverse && country;
+  if (inverse && country) $('rankCalculatorMonth').value = '';
+  const label = $('rankCalculatorResultLabel');
+  const key = inverse ? 'rankCalculator.pp' : 'page.globalRanking';
+  label.dataset.i18n = key;
+  label.textContent = t(key);
+}
+
+async function showPp(rank, month, country, place) {
+  let answer = null;
+  try {
+    answer = await ask('/api/rank-pp', { rank, mode, month, ...(country ? { country } : {}) });
+  } catch { /* said below */ }
+  return () => {
+    const el = $('rankCalculatorGlobal');
+    colourRank(el, null);
+    el.textContent = answer?.pp == null ? '-' : `${fmt(answer.pp, 2)}pp`;
+    const why = {
+      connect: () => t('countryRank.connect', { place }),
+      refused: () => t('countryRank.refused', { place }),
+      beyond: () => t('rankCalculator.outsideRange'),
+    }[answer?.reason];
+    $('rankCalculatorGlobalNote').textContent = answer?.pp == null ? (why?.() ?? t('rankCalculator.unavailable'))
+      : country ? countryName(country) : answer.source === 'osu-track' ? `osu!track, ${monthName(month)}`
+        : answer.source === 'osu-api' ? t('osuApi.title') : t('installSettings.globalRankDumps');
+  };
+}
+
 /** `country` is the profile's own, to start from, and `place` where the osu! API is connected. */
 export function openRankCalculator(currentMode, { country, place }) {
   mode = currentMode;
   clearResult();
   $('rankCalculatorMode').textContent = MODE_NAMES[mode];
   $('rankCalculatorModal').hidden = false;
-  $('rankCalculatorPp').focus();
+  updateDirection();
+  (inverseDirection() ? $('rankCalculatorRank') : $('rankCalculatorPp')).focus();
   void fillChoices(country).catch(() => {});
 
   $('rankCalculatorForm').onsubmit = async (event) => {
@@ -103,6 +143,17 @@ export function openRankCalculator(currentMode, { country, place }) {
     $('rankCalculatorCalculate').disabled = true;
     const params = { pp: $('rankCalculatorPp').value, mode };
     const inCountry = $('rankCalculatorUseCountry').checked;
+    const inverse = inverseDirection();
+    if (inverse) {
+      const put = await showPp($('rankCalculatorRank').value, $('rankCalculatorMonth').value,
+        inCountry ? $('rankCalculatorCountrySelect').value : '', place);
+      if (question !== asked) return;
+      put();
+      $('rankCalculatorCountryResult').hidden = true;
+      $('rankCalculatorResult').hidden = false;
+      $('rankCalculatorCalculate').disabled = false;
+      return;
+    }
     const answers = await Promise.all([
       showGlobal(params, $('rankCalculatorMonth').value),
       ...(inCountry ? [showCountry(params, $('rankCalculatorCountrySelect').value, place)] : []),
@@ -123,12 +174,20 @@ export function closeRankCalculator() {
 }
 
 $('rankCalculatorUseCountry').onchange = () => {
-  clearResult();
+  updateDirection();
   const on = $('rankCalculatorUseCountry').checked;
   $('rankCalculatorCountryField').hidden = !on;
   $('rankCalculatorCountryHint').hidden = !on;
   $('rankCalculatorCountrySelect').required = on;
 };
+for (const button of $('rankCalculatorDirection').querySelectorAll('button')) {
+  button.onclick = () => {
+    for (const other of $('rankCalculatorDirection').querySelectorAll('button'))
+      other.setAttribute('aria-pressed', String(other === button));
+    updateDirection();
+  };
+}
+$('rankCalculatorRank').oninput = clearResult;
 $('rankCalculatorMonth').onchange = clearResult;
 $('rankCalculatorCountrySelect').onchange = clearResult;
 $('rankCalculatorPp').oninput = clearResult;

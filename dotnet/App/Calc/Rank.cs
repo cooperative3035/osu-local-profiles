@@ -126,4 +126,22 @@ internal static class Ranks
         var rank = Math.Exp(Math.Log(rankLo) + t * (Math.Log(rankHi) - Math.Log(rankLo)));
         return (long)Math.Max(1, Js.Round(rank));
     }
+
+    /// <summary>The pp needed to reach a rank on this curve, or null outside its observed range.</summary>
+    public static double? PpForRank(double[][] points, long rank, double exact = 0)
+    {
+        if (rank < 1 || points.Length < 2 || rank > points[0][1] || rank < points[^1][1]) return null;
+        if (rank == points[0][1]) return points[0][0];
+        for (var i = 1; i < points.Length; i++)
+        {
+            var lo = points[i - 1];
+            var hi = points[i];
+            if (hi[1] > rank) continue;
+            // The top ranks in a current dump are individual players, so use the next step.
+            if ((exact > 0 && lo[1] <= exact) || hi[1] == rank) return hi[0];
+            var span = Math.Log(hi[1]) - Math.Log(lo[1]);
+            return span == 0 ? hi[0] : lo[0] + (hi[0] - lo[0]) * (Math.Log(rank) - Math.Log(lo[1])) / span;
+        }
+        return null;
+    }
 }

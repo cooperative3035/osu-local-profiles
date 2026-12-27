@@ -56,12 +56,52 @@ public sealed class RankHistoryTests : IDisposable
         Assert.Null(RankHistory.Players(3, "2014-12"));
     }
 
+    [Fact]
+    public void Rank_to_pp_inverts_log_interpolation_and_respects_the_curve_limits()
+    {
+        double[][] points = [[100, 1000], [200, 100], [300, 10], [400, 1]];
+        Assert.Equal(150, Ranks.PpForRank(points, 316)!.Value, 0);
+        Assert.Equal(300, Ranks.PpForRank(points, 10)!.Value);
+        Assert.Equal(400, Ranks.PpForRank(points, 5, exact: 100)!.Value);
+        Assert.Null(Ranks.PpForRank(points, 1001));
+        Assert.Null(Ranks.PpForRank(points, 0));
+        Assert.Null(Ranks.PpForRank([[100, 1000], [200, 20]], 1));
+        foreach (var month in RankHistory.MonthsFor(0))
+        {
+            var curve = RankHistory.Points(0, month)!;
+            var rank = (long)Math.Sqrt(curve[0][1] * curve[^1][1]);
+            var pp = Ranks.PpForRank(curve, rank)!.Value;
+            Assert.InRange(Ranks.Interpolate(curve, pp)!.Value, rank - 1, rank + 1);
+        }
+    }
+
     private Task<RankCalculatorAnswer> Ask(string query)
     {
         var context = new DefaultHttpContext();
         context.Request.QueryString = new QueryString("?" + query);
         var paths = new AppPaths(temp.Root);
         return RankEstimateApi.Global(context.Request, new ServerOptions { Db = data.Db, Paths = paths, Config = AppConfig.Load(paths.DataDir), Port = 0 });
+    }
+
+    private Task<RankPpAnswer> AskPp(string query)
+    {
+        var context = new DefaultHttpContext();
+        context.Request.QueryString = new QueryString("?" + query);
+        var paths = new AppPaths(temp.Root);
+        return RankEstimateApi.Pp(context.Request, new ServerOptions { Db = data.Db, Paths = paths, Config = AppConfig.Load(paths.DataDir), Port = 0 });
+    }
+
+    [Fact]
+    public async Task Rank_to_pp_uses_the_selected_curve_and_requires_a_connection_for_countries()
+    {
+        var then = await AskPp("rank=1000&mode=0&month=2014-12");
+        Assert.Equal("osu-track", then.Source);
+        Assert.Equal(Ranks.PpForRank(RankHistory.Points(0, "2014-12")!, 1000), then.Pp);
+        Assert.NotNull(then.Pp);
+        Assert.Equal("connect", (await AskPp("rank=1&mode=0&country=US")).Reason);
+        Assert.Equal("country", (await AskPp("rank=1&mode=0&country=XX")).Reason);
+        Assert.Null((await AskPp("rank=0&mode=0")).Pp);
+        Assert.Null((await AskPp("rank=1&mode=3&month=2014-12")).Pp);
     }
 
     [Fact]

@@ -382,6 +382,11 @@ internal static partial class Server
             await Json(context, await RankEstimateApi.Global(request, opts));
             return;
         }
+        if (pathname == "/api/rank-pp" && method is "GET" or "HEAD")
+        {
+            await Json(context, await RankEstimateApi.Pp(request, opts));
+            return;
+        }
         if (pathname == "/api/rank-country" && method is "GET" or "HEAD")
         {
             await Json(context, await RankEstimateApi.Country(request, opts));

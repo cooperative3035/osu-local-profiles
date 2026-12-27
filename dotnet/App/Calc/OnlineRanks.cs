@@ -90,6 +90,24 @@ internal sealed class OnlineRanks(Database db, OsuApi api, Action updated)
     /// <summary>Every question asked so far answered, for a test.</summary>
     internal Task Settled() => Task.WhenAll(asking.Values);
 
+    /// <summary>Read the pp at a place on the current global or country list.</summary>
+    internal async Task<(double? Pp, string? Reason)> PpAtRank(int mode, long rank, string country)
+    {
+        if (mode is < 0 or > 3 || rank < 1) return (null, "unavailable");
+        if (country != "" && !CountryCodes.IsKnown(country)) return (null, "country");
+        if (!api.Connected) return (null, "connect");
+        if (api.Refused) return (null, "refused");
+        if (rank > ListLimit) return (null, "beyond");
+        try
+        {
+            var page = await ReadPage(mode, country, (int)((rank - 1) / PageLength) + 1);
+            var index = (int)((rank - 1) % PageLength);
+            return index < page.Players.Count ? (page.Players[index].Pp, null) : (null, "beyond");
+        }
+        catch (OsuApiAnswer e) when (e.Refused) { return (null, "refused"); }
+        catch (Exception) { return (null, "unavailable"); }
+    }
+
     /// <summary>Find where an entered pp total would place on the current country ranking.</summary>
     internal async Task<CountryRankView> EstimateCountry(double pp, double mode, string country)
     {

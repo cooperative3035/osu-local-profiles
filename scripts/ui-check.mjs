@@ -2043,6 +2043,14 @@ const rankCalc = JSON.parse(
     const then = await ask('2016-06');
     out.climbed = then > 0 && then < now;
     out.note = $('rankCalculatorGlobalNote').textContent;
+    const inverse = $('rankCalculatorDirection').querySelector('[data-direction="pp"]');
+    out.inverseVisible = inverse.getBoundingClientRect().height > 0;
+    inverse.click();
+    out.rankInput = !$('rankCalculatorRankField').hidden && $('rankCalculatorPpField').hidden;
+    $('rankCalculatorRank').value = '1000';
+    $('rankCalculatorForm').requestSubmit();
+    out.ppAnswer = await until(() => !$('rankCalculatorResult').hidden && $('rankCalculatorGlobal').textContent.endsWith('pp'));
+    $('rankCalculatorDirection').querySelector('[data-direction="rank"]').click();
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
     out.closed = $('rankCalculatorModal').hidden && !$('settingsModal').hidden;
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
@@ -2055,6 +2063,7 @@ check('it offers the months there are curves for', rankCalc.months, true);
 check('changing the question clears the old answer', rankCalc.stale, true);
 check('the same pp was a better rank in 2016', rankCalc.climbed, true);
 check('and says where that comes from', rankCalc.note, 'osu!track, June 2016');
+check('offers pp from rank', rankCalc.inverseVisible && rankCalc.rankInput && rankCalc.ppAnswer, true);
 check('Escape closes it, and leaves Settings open', rankCalc.closed, true);
 
 console.log('\nglobal ranking source');

@@ -10,9 +10,43 @@ namespace OsuLocalProfiles.Http;
 /// <param name="Players">The estimated ranked population for the tier colour.</param>
 internal sealed record RankCalculatorAnswer(string Source, long? Rank, string? Reason, double? Players = null);
 
+/// <summary>The pp needed for a requested rank.</summary>
+internal sealed record RankPpAnswer(string Source, double? Pp, string? Reason);
+
 /// <summary>The rank calculator: the rank a pp total has now, or had in a past month.</summary>
 internal static class RankEstimateApi
 {
+    public static async Task<RankPpAnswer> Pp(HttpRequest request, ServerOptions opts)
+    {
+        var mode = ProfileApi.Mode(request);
+        var month = request.Query["month"].ToString();
+        var country = request.Query["country"].ToString().ToUpperInvariant();
+        var source = country != "" ? "osu-api" : month != "" ? "osu-track" : AppConfig.GlobalRankSource(opts.Config["globalRankSource"]) == "osu-api" ? "osu-api" : "dumps";
+        if (mode is not (0 or 1 or 2 or 3) || !long.TryParse(request.Query["rank"], NumberStyles.None, CultureInfo.InvariantCulture, out var rank) || rank < 1)
+            return new(source, null, "unavailable");
+        if (country != "")
+        {
+            if (!CountryCodes.IsKnown(country)) return new(source, null, "country");
+            if (month != "") return new(source, null, "unavailable");
+            var answer = opts.OnlineRanks is { } online ? await online.PpAtRank((int)mode, rank, country) : (null, "connect");
+            return new(source, answer.Item1, answer.Item2);
+        }
+        if (month != "")
+        {
+            var points = RankHistory.Points((int)mode, month);
+            var pp = points is null ? null : Ranks.PpForRank(points, rank);
+            return new(source, pp, pp is null ? "beyond" : null);
+        }
+        if (source == "osu-api" && opts.OnlineRanks is { } api)
+        {
+            var answer = await api.PpAtRank((int)mode, rank, "");
+            if (answer.Pp is { } pp) return new(source, pp, null);
+        }
+        var table = Ranks.Table(mode);
+        var estimate = table is null ? null : Ranks.PpForRank(table.Points, rank, table.Exact);
+        return new("dumps", estimate, estimate is null ? "beyond" : null);
+    }
+
     private static bool Input(HttpRequest request, out double pp, out double mode)
     {
         mode = ProfileApi.Mode(request);

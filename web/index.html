@@ -2118,14 +2118,28 @@
       <span class="pp-calc__default" id="rankCalculatorMode"></span>
     </div>
     <form id="rankCalculatorForm">
+      <div class="rank-calculator__directions" id="rankCalculatorDirection" role="group" aria-label="Calculate" data-i18n-attr="aria-label:rankCalculator.calculate">
+        <button type="button" data-direction="rank" aria-pressed="true">
+          <span class="rank-calculator__key" aria-hidden="true">pp</span>
+          <span data-i18n="rankCalculator.toRank">Rank from pp</span>
+        </button>
+        <button type="button" data-direction="pp" aria-pressed="false">
+          <span class="rank-calculator__key" aria-hidden="true">#</span>
+          <span data-i18n="rankCalculator.toPp">pp from rank</span>
+        </button>
+      </div>
       <label class="checkgroup__item rank-calculator__toggle">
         <input type="checkbox" id="rankCalculatorUseCountry">
         <span data-i18n="page.countryRanking">Country Ranking</span>
       </label>
       <div class="rank-calculator__fields">
-        <label class="field">
+        <label class="field" id="rankCalculatorPpField">
           <span data-i18n="rankCalculator.pp">pp</span>
           <input type="number" id="rankCalculatorPp" min="0.01" max="1000000000" step="any" required inputmode="decimal">
+        </label>
+        <label class="field" id="rankCalculatorRankField" hidden>
+          <span data-i18n="rankCalculator.rank">Rank</span>
+          <input type="number" id="rankCalculatorRank" min="1" max="9007199254740991" step="1" inputmode="numeric" disabled>
         </label>
         <label class="field">
           <span data-i18n="rankCalculator.month">Month</span>
@@ -2141,7 +2155,7 @@
       <p class="setting__hint" id="rankCalculatorCountryHint" data-i18n="rankCalculator.countryHint" hidden>The country ranking is always today's.</p>
       <div class="rank-calculator__results" id="rankCalculatorResult" role="status" hidden>
         <div class="pp-calc__result">
-          <span data-i18n="page.globalRanking">Global Ranking</span>
+          <span id="rankCalculatorResultLabel" data-i18n="page.globalRanking">Global Ranking</span>
           <div class="pp-calc__pp" id="rankCalculatorGlobal"></div>
           <small id="rankCalculatorGlobalNote"></small>
         </div>
