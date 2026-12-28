@@ -309,7 +309,11 @@ internal sealed partial class OsuWeb
                 if (attempt >= SlowDownRetries) throw new SlowDown();
                 continue;
             }
-            if (!response.IsSuccessStatusCode) throw new OsuApiAnswer((int)response.StatusCode);
+            if (!response.IsSuccessStatusCode)
+            {
+                var detail = await response.Content.ReadAsStringAsync(cancel.Token);
+                throw new OsuApiAnswer((int)response.StatusCode, request.RequestUri?.Host ?? "API", detail);
+            }
             return await response.Content.ReadAsStringAsync(cancel.Token);
         }
     }

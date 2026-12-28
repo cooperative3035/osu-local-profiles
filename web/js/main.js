@@ -880,17 +880,21 @@ function renderRank(data) {
   const title = data.rank
     ? (data.rank.dump === 'osu-api'
         ? t('rank.fromOsuApi')
+        : data.rank.dump === 'custom-akatsuki' || data.rank.dump === 'custom-realistik' || data.rank.dump === 'custom-titanic' || data.rank.dump === 'custom-gatari' || data.rank.dump === 'custom-ezppfarm'
+          ? t(({ 'custom-akatsuki': 'rank.fromAkatsuki', 'custom-realistik': 'rank.fromRealistik', 'custom-titanic': 'rank.fromTitanic', 'custom-gatari': 'rank.fromGatari', 'custom-ezppfarm': 'rank.fromEzppfarm' })[data.rank.dump])
         : rankMonth(data.rank) ? t('rank.fromMonth', { month: monthName(data.rank.dump) })
         : t('rank.estimatedFrom', { dump: data.rankSource?.dump ?? data.rank.dump }) +
           (data.rankSource
             ? t('rank.sampleSize', { n: fmt(data.rankSource.sampled) })
             : '')) +
       '. ' +
-      (rankMonth(data.rank) ? '' : t('rank.approximate')) +
+      (rankMonth(data.rank) || data.rank.dump.startsWith('custom-') ? '' : t('rank.approximate')) +
       // The ladder is release pp; pp from the player's own source is measured against it anyway.
       (data.counting?.ppSource
         ? ` ${data.counting.ppSource.startsWith('rosu-pp ') ? t('rank.fromRework') : t('rank.fromSource')}`
         : '')
+    : app.config?.globalRankSource === 'custom-akatsuki' || app.config?.globalRankSource === 'custom-realistik' || app.config?.globalRankSource === 'custom-titanic' || app.config?.globalRankSource === 'custom-gatari' || app.config?.globalRankSource === 'custom-ezppfarm'
+      ? t(({ 'custom-akatsuki': 'rank.noAkatsukiRank', 'custom-realistik': 'rank.noRealistikRank', 'custom-titanic': 'rank.noTitanicRank', 'custom-gatari': 'rank.noGatariRank', 'custom-ezppfarm': 'rank.noEzppfarmRank' })[app.config.globalRankSource])
     : stats?.totalPp > 0
       ? t('rank.noCurve')
       : t('rank.noPp');
@@ -920,7 +924,8 @@ const osuApiPlace = () => `${t('optSettings')} > ${t('settingsPage.scores')}`;
 function countryRankTitle(country) {
   if (!country) return '';
   const name = country.country ? countryName(country.country) : '';
-  if (country.rank) return t('countryRank.from', { country: name });
+  const isCustomServer = country.source?.startsWith('custom-') || app.config?.globalRankSource?.startsWith('custom-');
+  if (country.rank) return t(isCustomServer ? 'countryRank.fromCustomServer' : 'countryRank.from', { country: name });
   if (isStatic) return '';
   switch (country.reason) {
     case 'connect': return t('countryRank.connect', { place: osuApiPlace() });
@@ -928,7 +933,7 @@ function countryRankTitle(country) {
     case 'refused': return t('countryRank.refused', { place: osuApiPlace() });
     case 'pending': return t('countryRank.pending');
     case 'beyond': return t('countryRank.beyond', { country: name });
-    case 'unavailable': return t('countryRank.unavailable');
+    case 'unavailable': return t(isCustomServer ? 'countryRank.customUnavailable' : 'countryRank.unavailable');
     default: return '';
   }
 }
@@ -5059,23 +5064,53 @@ $('readStableMemorySetting').onchange = async () => {
   setTimeout(() => void loadState().catch(() => {}), 3500);
 };
 $('lowerGradesSetting').onchange = () => void saveInstallSetting({ lowerGrades: $('lowerGradesSetting').value });
-$('globalRankSourceSetting').onchange = () => void saveInstallSetting({ globalRankSource: $('globalRankSourceSetting').value });
+$('globalRankSourceSetting').onchange = () => {
+  const source = $('globalRankSourceSetting').value;
+  if (source === 'osu-track') {
+    $('globalRankCustomServerSetting').hidden = true;
+    const month = $('globalRankMonthSetting').value || rankMonths?.[0];
+    if (month) {
+      $('globalRankMonthSetting').value = month;
+      $('globalRankMonthSetting').hidden = false;
+      void saveInstallSetting({ globalRankSource: month });
+    }
+  } else if (source === 'custom-server') {
+    $('globalRankMonthSetting').hidden = true;
+    const server = $('globalRankCustomServerSetting').value || 'custom-akatsuki';
+    $('globalRankCustomServerSetting').value = server;
+    $('globalRankCustomServerSetting').hidden = false;
+    void saveInstallSetting({ globalRankSource: server });
+  } else {
+    $('globalRankMonthSetting').hidden = true;
+    $('globalRankCustomServerSetting').hidden = true;
+    void saveInstallSetting({ globalRankSource: source });
+  }
+};
+$('globalRankMonthSetting').onchange = () => void saveInstallSetting({ globalRankSource: $('globalRankMonthSetting').value });
+$('globalRankCustomServerSetting').onchange = () => void saveInstallSetting({ globalRankSource: $('globalRankCustomServerSetting').value });
 
 /** Global ranking source: now, osu!'s own ranking once the API is connected, or a past month. */
 let rankMonths = null;
 async function fillRankSource() {
   const select = $('globalRankSourceSetting');
+  const monthSelect = $('globalRankMonthSetting');
+  const serverSelect = $('globalRankCustomServerSetting');
   const show = () => {
     const chosen = app.config?.globalRankSource ?? 'dumps';
-    select.value = chosen === 'osu-api' && $('globalRankOsuApi').disabled ? 'dumps' : chosen;
+    const isMonth = /^\d{4}-\d{2}$/.test(chosen);
+    const isCustom = chosen === 'custom-akatsuki' || chosen === 'custom-realistik' || chosen === 'custom-titanic' || chosen === 'custom-gatari' || chosen === 'custom-ezppfarm';
+    select.value = isMonth ? 'osu-track' : isCustom ? 'custom-server' : chosen === 'osu-api' && $('globalRankOsuApi').disabled ? 'dumps' : chosen;
+    monthSelect.hidden = !isMonth;
+    serverSelect.hidden = !isCustom;
+    if (isMonth) monthSelect.value = chosen;
+    if (isCustom) serverSelect.value = chosen;
   };
   show();
   try {
     // osu!standard has every month; another mode without the one chosen keeps today's rank.
     rankMonths ??= (await (await fetch('/api/rank-choices?mode=0')).json()).months;
     // Named again each time, for the page's language may have changed.
-    for (const group of select.querySelectorAll('optgroup')) group.remove();
-    select.append(...monthOptions(rankMonths));
+    monthSelect.replaceChildren(...monthOptions(rankMonths));
     show();
   } catch {
     /* the app is stopping */

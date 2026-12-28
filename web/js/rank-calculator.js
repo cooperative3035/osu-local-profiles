@@ -72,7 +72,8 @@ async function showGlobal(question, month) {
   return () => show('Global', answer?.rank, rankTier(answer?.rank, answer?.players),
     answer?.rank == null ? t('rankCalculator.unavailable')
       : answer.source === 'osu-track' ? `osu!track, ${monthName(month)}`
-        : answer.source === 'osu-api' ? t('osuApi.title') : t('installSettings.globalRankDumps'));
+      : answer.source === 'osu-api' ? t('osuApi.title')
+        : answer.source.startsWith('custom-') ? t(({ 'custom-akatsuki': 'rank.fromAkatsuki', 'custom-realistik': 'rank.fromRealistik', 'custom-titanic': 'rank.fromTitanic', 'custom-gatari': 'rank.fromGatari', 'custom-ezppfarm': 'rank.fromEzppfarm' })[answer.source]) : t('installSettings.globalRankDumps'));
 }
 
 async function showCountry(question, country, place) {
@@ -87,6 +88,7 @@ async function showCountry(question, country, place) {
     connect: () => t('countryRank.connect', { place }),
     refused: () => t('countryRank.refused', { place }),
     beyond: () => t('countryRank.beyond', { country: name }),
+    unavailable: () => t(answer?.source?.startsWith('custom-') ? 'countryRank.customUnavailable' : 'countryRank.unavailable'),
   }[answer?.reason] ?? (() => t('countryRank.unavailable'));
   return () => show('Country', answer?.rank, null, answer?.rank == null ? why() : name);
 }
@@ -121,10 +123,12 @@ async function showPp(rank, month, country, place) {
       connect: () => t('countryRank.connect', { place }),
       refused: () => t('countryRank.refused', { place }),
       beyond: () => t('rankCalculator.outsideRange'),
+      unavailable: () => t(answer?.source?.startsWith('custom-') ? 'countryRank.customUnavailable' : 'countryRank.unavailable'),
     }[answer?.reason];
     $('rankCalculatorGlobalNote').textContent = answer?.pp == null ? (why?.() ?? t('rankCalculator.unavailable'))
       : country ? countryName(country) : answer.source === 'osu-track' ? `osu!track, ${monthName(month)}`
-        : answer.source === 'osu-api' ? t('osuApi.title') : t('installSettings.globalRankDumps');
+        : answer.source === 'osu-api' ? t('osuApi.title')
+          : answer.source.startsWith('custom-') ? t(({ 'custom-akatsuki': 'rank.fromAkatsuki', 'custom-realistik': 'rank.fromRealistik', 'custom-titanic': 'rank.fromTitanic', 'custom-gatari': 'rank.fromGatari', 'custom-ezppfarm': 'rank.fromEzppfarm' })[answer.source]) : t('installSettings.globalRankDumps');
   };
 }
 

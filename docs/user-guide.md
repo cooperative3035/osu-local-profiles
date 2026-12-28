@@ -195,6 +195,12 @@ rank medals and rankings follow it, and go back when you choose **Current**. Med
 stay. pp is still today's, so an old month gives a much better rank unless a rosu-pp rework from that time
 is in use. Hover the rank to see which month it is for.
 
+Choose **Custom Server** to estimate where the profile's pp would place on Akatsuki, Realistik,
+Titanic, Gatari or EZPPFarm. Akatsuki and Realistik provide hypothetical-rank endpoints. Titanic,
+Gatari and EZPPFarm use their pp-sorted leaderboards. When the profile has a country set, its
+country rank is fetched from the server too. Both ranks are fetched when the profile loads.
+Custom server estimates are not used for rank history or medals.
+
 **Settings → Scores & pp → Rank calculator** says what rank a pp total has now, in the mode the page is
 on, or had in a past month. Those go back to May 2014, or August 2015 for taiko, catch and mania, and come
 from the players osu!track followed. Tick **Country Ranking** for a country's too, which needs the osu!

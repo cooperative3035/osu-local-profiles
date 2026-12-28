@@ -64,7 +64,7 @@ internal static class ProfileApi
     /// <summary>What a rank read from osu!'s own ranking names as its source, where an estimate names its dump.</summary>
     public const string OnlineRankSource = "osu-api";
 
-    public static object Answer(HttpRequest request, ServerOptions opts, ProfileCache cache, long profileId)
+    public static async Task<object> Answer(HttpRequest request, ServerOptions opts, ProfileCache cache, long profileId)
     {
         var db = opts.Db;
         var mode = Mode(request);
@@ -92,17 +92,37 @@ internal static class ProfileApi
         // its own key so changing the incomplete-play display does not invalidate unrelated work.
         var recentTotal = cache.Remember($"recentTotal:{rulesKey}:{settings.ShowIncompleteInRecent}",
             () => Stats.RecentPlayTotal(db, profileId, mode, e, settings.ShowIncompleteInRecent));
-        var online = opts.OnlineRanks?.View(profileId, mode is 0 or 1 or 2 or 3 ? (int)mode : -1, stats.TotalPp, settings.Country, (long)settings.LinkedUserId,
-            withGlobal: AppConfig.GlobalRankSource(opts.Config["globalRankSource"]) == "osu-api");
+        var globalRankSource = AppConfig.GlobalRankSource(opts.Config["globalRankSource"]);
+        var isCustomServer = globalRankSource is "custom-akatsuki" or "custom-realistik" or "custom-titanic" or "custom-gatari" or "custom-ezppfarm";
+        var online = opts.OnlineRanks?.View(profileId, mode is 0 or 1 or 2 or 3 ? (int)mode : -1, stats.TotalPp, isCustomServer ? "" : settings.Country, (long)settings.LinkedUserId,
+            withGlobal: globalRankSource == "osu-api");
 
         // osu!'s own ranking when asked for and answered, and the app's estimate otherwise.
-        var rank = online?.Global is { } onlineRank ? new RankEstimate(onlineRank, OnlineRankSource) : Ranks.Estimate(stats.TotalPp, mode);
+        long? customRank = null;
+        CountryRankView? customCountryRank = null;
+        if (isCustomServer && mode is 0 or 1 or 2 or 3 && opts.CustomServerRanks is { } customRanks)
+        {
+            try { customRank = await customRanks.Estimate(globalRankSource!, (int)mode, stats.TotalPp); }
+            catch (Exception ex) when (ex is not OutOfMemoryException)
+            {
+                Console.WriteLine($"  custom server rank estimate: {ex.Message}");
+            }
+            try { customCountryRank = await customRanks.EstimateCountry(globalRankSource!, (int)mode, stats.TotalPp, settings.Country); }
+            catch (Exception ex) when (ex is not OutOfMemoryException)
+            {
+                Console.WriteLine($"  custom server country rank estimate: {ex.Message}");
+            }
+        }
+        var rank = customRank is { } custom
+            ? new RankEstimate(custom, globalRankSource!)
+            : isCustomServer ? null
+            : online?.Global is { } onlineRank ? new RankEstimate(onlineRank, OnlineRankSource) : Ranks.Estimate(stats.TotalPp, mode);
         // Historical curves only cover observed players. Their largest rank is a lower bound
         // on the population, just as the last place in a current curve estimates it.
         var historicalPlayers = rank is not null && rank.Dump == Ranks.Month && mode is 0 or 1 or 2 or 3
             ? RankHistory.Players((int)mode, rank.Dump) : null;
         var table = Ranks.Table(mode);
-        var rankSource = historicalPlayers is { } players
+        var rankSource = isCustomServer ? null : historicalPlayers is { } players
             ? new { Dump = rank!.Dump, Sampled = (double?)null, Players = players }
             : table is null ? null : new { table.Dump, Sampled = (double?)table.Sampled, table.Players };
 
@@ -133,7 +153,7 @@ internal static class ProfileApi
                     && (Calc.RosuHelper.Rework(inUse) is null || mode == 0) ? opts.CalculatorVersion : null,
             },
             rank,
-            countryRank = online?.Country,
+            countryRank = isCustomServer ? customCountryRank : online?.Country,
             // Players: what the page divides the rank by for its tier, as osu-web does (issue #30).
             rankSource,
             imported = stats.BonusPpBorrowed ? Standing.Imported(db, profileId, mode) : null,

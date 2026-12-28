@@ -7,7 +7,8 @@ namespace OsuLocalProfiles.Clients;
 internal sealed record OsuApiAccount(string ClientId, string ClientSecret);
 
 /// <summary>osu! API v2 answered something other than success.</summary>
-internal sealed class OsuApiAnswer(int status) : InvalidOperationException($"osu.ppy.sh answered {status}")
+internal sealed class OsuApiAnswer(int status, string host, string? detail = null) : InvalidOperationException(
+    $"{host} answered {status}" + (string.IsNullOrWhiteSpace(detail) ? "" : $": {(detail.Length <= 400 ? detail : detail[..400])}"))
 {
     public int Status { get; } = status;
 

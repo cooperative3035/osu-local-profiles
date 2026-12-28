@@ -860,6 +860,12 @@ waits five minutes, doubling to an hour.
 between the global ranks of the profile's neighbours in its country's list. With neither, it is the
 app's own estimate.
 
+`custom-akatsuki` and `custom-realistik` ask that server's hypothetical-rank endpoint where the profile's
+pp would place, for the four standard modes with Relax disabled. Both endpoints take whole-number pp;
+the app rounds the profile total to the nearest integer. The profile request waits for the answer and
+keeps it in `kv` for an hour, one entry per server and mode. These estimates do not replace rank history
+or medals; private server histories and pp ladders do not share osu!'s meaning.
+
 ## Watchers: never pass an unresolved path
 
 On Windows, Node's `fs.watch` compared the filename from `ReadDirectoryChangesW` against the path it

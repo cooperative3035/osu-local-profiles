@@ -1184,13 +1184,25 @@
 
           <div class="setting">
             <label class="field">
-              <span data-i18n="installSettings.globalRankSource">Global ranking source</span>
-              <select id="globalRankSourceSetting">
-                <option value="dumps" data-i18n="installSettings.globalRankCurrent">Current</option>
-                <option value="osu-api" id="globalRankOsuApi" data-i18n="osuApi.title" hidden disabled>osu! API</option>
-              </select>
+              <span data-i18n="installSettings.globalRankSource">Ranking source</span>
+              <span class="global-rank-source__controls">
+                <select id="globalRankCustomServerSetting" aria-label="Custom server" hidden>
+                  <option value="custom-akatsuki">Akatsuki</option>
+                  <option value="custom-realistik">Realistik</option>
+                  <option value="custom-titanic">Titanic</option>
+                  <option value="custom-gatari">Gatari</option>
+                  <option value="custom-ezppfarm">EZPPFarm</option>
+                </select>
+                <select id="globalRankMonthSetting" aria-label="Past month" hidden></select>
+                <select id="globalRankSourceSetting">
+                  <option value="dumps" data-i18n="installSettings.globalRankDumps">osu! data dumps</option>
+                  <option value="osu-api" id="globalRankOsuApi" data-i18n="osuApi.title" hidden disabled>osu! API</option>
+                  <option value="osu-track" data-i18n="installSettings.globalRankPastMonths">osu!track (Past Months)</option>
+                  <option value="custom-server" data-i18n="installSettings.globalRankCustomServer">Custom Server</option>
+                </select>
+              </span>
             </label>
-            <div class="setting__hint" data-i18n="installSettings.globalRankHint">Global leaderboard - changes your rank, graph, and medals; not your pp.</div>
+            <div class="setting__hint" data-i18n="installSettings.globalRankHint">Global leaderboard changes your rank, graph, and medals, not your pp. Country rank comes from osu!'s API for osu! data dumps, osu! API, and osu!track, or the selected server's API for custom servers.</div>
           </div>
 
           <!-- data/osu-api.json (dotnet/App/Clients/OsuApi.cs): the player's own OAuth application. -->

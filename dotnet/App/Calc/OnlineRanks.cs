@@ -8,7 +8,7 @@ namespace OsuLocalProfiles.Calc;
 
 /// <summary>The country rank as the page shows it: the rank, or why there is none (<c>countryRank.*</c>).</summary>
 /// <param name="Reason">connect, country, refused, pending, beyond, unavailable; null with a rank, or with no pp.</param>
-internal sealed record CountryRankView(long? Rank, string Country, string? Reason);
+internal sealed record CountryRankView(long? Rank, string Country, string? Reason, string? Source = null);
 
 /// <summary>What the online rankings say of a profile in one ruleset.</summary>
 internal sealed record OnlineRankView(long? Global, CountryRankView Country);

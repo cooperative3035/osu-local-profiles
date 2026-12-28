@@ -268,7 +268,7 @@ internal static partial class Server
         {
             if (AppConfig.GlobalRankSource(rankSource) is null)
             {
-                await Json(context, new { error = "globalRankSource must be dumps, osu-api or a month there are curves of" }, 400);
+                await Json(context, new { error = "globalRankSource must be dumps, osu-api, a custom server or a month there are curves of" }, 400);
                 return;
             }
             patch["globalRankSource"] = rankSource;

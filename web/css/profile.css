@@ -5322,6 +5322,27 @@ html.sticky-section-tabs {
   min-width: 0;
 }
 
+.global-rank-source__controls {
+  display: flex;
+  flex: 0 0 auto;
+  min-width: 0;
+  gap: 6px;
+}
+
+.global-rank-source__controls #globalRankCustomServerSetting {
+  order: -1;
+}
+
+.setting .field .global-rank-source__controls select {
+  flex: 0 0 240px;
+  width: 240px;
+  box-sizing: border-box;
+}
+
+.setting .field > span:first-child {
+  white-space: nowrap;
+}
+
 .setting .field select,
 .declined-reason select,
 #manualMode {

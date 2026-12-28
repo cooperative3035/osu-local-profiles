@@ -5,7 +5,7 @@ using OsuLocalProfiles.Settings;
 
 namespace OsuLocalProfiles.Http;
 
-/// <param name="Source">What the rank came from: <c>dumps</c>, <c>osu-api</c> or <c>osu-track</c>.</param>
+/// <param name="Source">What the rank came from: dumps, osu! API, osu!track, or a custom server.</param>
 /// <param name="Reason">Why there is no rank, when there is none.</param>
 /// <param name="Players">The estimated ranked population for the tier colour.</param>
 internal sealed record RankCalculatorAnswer(string Source, long? Rank, string? Reason, double? Players = null);
@@ -21,13 +21,23 @@ internal static class RankEstimateApi
         var mode = ProfileApi.Mode(request);
         var month = request.Query["month"].ToString();
         var country = request.Query["country"].ToString().ToUpperInvariant();
-        var source = country != "" ? "osu-api" : month != "" ? "osu-track" : AppConfig.GlobalRankSource(opts.Config["globalRankSource"]) == "osu-api" ? "osu-api" : "dumps";
+        var configured = AppConfig.GlobalRankSource(opts.Config["globalRankSource"]);
+        var isCustom = configured is "custom-akatsuki" or "custom-realistik" or "custom-titanic" or "custom-gatari" or "custom-ezppfarm";
+        var source = country != "" ? isCustom ? configured! : "osu-api" : month != "" ? "osu-track"
+            : isCustom ? configured!
+            : configured == "osu-api" ? "osu-api" : "dumps";
         if (mode is not (0 or 1 or 2 or 3) || !long.TryParse(request.Query["rank"], NumberStyles.None, CultureInfo.InvariantCulture, out var rank) || rank < 1)
             return new(source, null, "unavailable");
         if (country != "")
         {
             if (!CountryCodes.IsKnown(country)) return new(source, null, "country");
             if (month != "") return new(source, null, "unavailable");
+            if (isCustom)
+            {
+                var customAnswer = opts.CustomServerRanks is { } custom
+                    ? await custom.PpAtCountryRank(source, (int)mode, rank, country) : (null, "unavailable");
+                return new(source, customAnswer.Item1, customAnswer.Item2);
+            }
             var answer = opts.OnlineRanks is { } online ? await online.PpAtRank((int)mode, rank, country) : (null, "connect");
             return new(source, answer.Item1, answer.Item2);
         }
@@ -37,6 +47,7 @@ internal static class RankEstimateApi
             var pp = points is null ? null : Ranks.PpForRank(points, rank);
             return new(source, pp, pp is null ? "beyond" : null);
         }
+        if (source is "custom-akatsuki" or "custom-realistik" or "custom-titanic" or "custom-gatari" or "custom-ezppfarm") return new(source, null, "unavailable");
         if (source == "osu-api" && opts.OnlineRanks is { } api)
         {
             var answer = await api.PpAtRank((int)mode, rank, "");
@@ -64,12 +75,29 @@ internal static class RankEstimateApi
     public static async Task<RankCalculatorAnswer> Global(HttpRequest request, ServerOptions opts)
     {
         var month = request.Query["month"].ToString();
-        var source = month != "" ? "osu-track" : AppConfig.GlobalRankSource(opts.Config["globalRankSource"]) == "osu-api" ? "osu-api" : "dumps";
+        var configured = AppConfig.GlobalRankSource(opts.Config["globalRankSource"]);
+        var source = month != "" ? "osu-track"
+            : configured is "custom-akatsuki" or "custom-realistik" or "custom-titanic" or "custom-gatari" or "custom-ezppfarm" or "osu-api" ? configured
+            : "dumps";
         if (!Input(request, out var pp, out var mode)) return new(source, null, "unavailable");
         if (month != "")
         {
             var then = RankHistory.Estimate(pp, (int)mode, month);
             return new(source, then, then is null ? "unavailable" : null, RankHistory.Players((int)mode, month));
+        }
+        if (source is "custom-akatsuki" or "custom-realistik" or "custom-titanic" or "custom-gatari" or "custom-ezppfarm")
+        {
+            try
+            {
+                var customRank = opts.CustomServerRanks is { } custom
+                    ? await custom.Estimate(source, (int)mode, pp) : null;
+                return new(source, customRank, customRank is null ? "unavailable" : null);
+            }
+            catch (Exception e) when (e is not OutOfMemoryException)
+            {
+                Console.WriteLine($"  custom server rank estimate: {e.Message}");
+                return new(source, null, "unavailable");
+            }
         }
         var players = Ranks.Table(mode)?.Players;
         // osu!'s own list when chosen and answering, and the app's estimate otherwise, as on the profile.
@@ -93,6 +121,11 @@ internal static class RankEstimateApi
         var country = request.Query["country"].ToString().ToUpperInvariant();
         if (!CountryCodes.IsKnown(country)) return new(null, "", "country");
         if (!Input(request, out var pp, out var mode)) return new(null, country, "unavailable");
+        var source = AppConfig.GlobalRankSource(opts.Config["globalRankSource"]);
+        if (source is "custom-akatsuki" or "custom-realistik" or "custom-titanic" or "custom-gatari" or "custom-ezppfarm")
+            return opts.CustomServerRanks is { } custom
+                ? await custom.EstimateCountry(source, (int)mode, pp, country)
+                : new(null, country, "unavailable");
         return opts.OnlineRanks is { } online
             ? await online.EstimateCountry(pp, mode, country)
             : new(null, country, "connect");

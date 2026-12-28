@@ -87,6 +87,9 @@ internal sealed class ServerOptions
     /// <summary>The country rank and osu!'s own global rank, made with the server where there is an API.</summary>
     internal Calc.OnlineRanks? OnlineRanks { get; set; }
 
+    /// <summary>Reported ranks from Akatsuki and Realistik when a custom server is selected.</summary>
+    internal Calc.CustomServerRanks? CustomServerRanks { get; set; }
+
     /// <summary>
     /// Exit with this code once an update is handed to its swapper, which waits for this process to
     /// end. Null where nothing may stop the process (the tests).
@@ -146,6 +149,7 @@ internal static partial class Server
         opts.OsuImport.Changed += state => opts.Events.Broadcast("osu-import", state);
         // osu!'s own rankings, once its API is connected: the page asks again when an answer comes.
         if (opts.OsuApi is { } osuApi) opts.OnlineRanks = new Calc.OnlineRanks(opts.Db, osuApi, () => opts.Events.Broadcast("online-rank", new { }));
+        opts.CustomServerRanks = new Calc.CustomServerRanks(opts.Db);
         if (opts.Tracker is { } tracker)
         {
             opts.Events.Follow(tracker);
@@ -373,7 +377,7 @@ internal static partial class Server
 
         if (pathname == "/api/profile")
         {
-            await Json(context, ProfileApi.Answer(request, opts, opts.Cache!, Viewed()));
+            await Json(context, await ProfileApi.Answer(request, opts, opts.Cache!, Viewed()));
             return;
         }
 
