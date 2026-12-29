@@ -2167,9 +2167,29 @@
           <span data-i18n="rankCalculator.rank">Rank</span>
           <input type="number" id="rankCalculatorRank" min="1" max="9007199254740991" step="1" inputmode="numeric" disabled>
         </label>
-        <label class="field">
-          <span data-i18n="rankCalculator.month">Month</span>
-          <select id="rankCalculatorMonth"></select>
+        <label class="field" id="rankCalculatorSourceField">
+          <span data-i18n="installSettings.globalRankSource">Ranking source</span>
+          <span class="rank-calculator__source-controls global-rank-source__controls">
+            <select id="rankCalculatorCustomVariant" aria-label="Custom server mode" hidden>
+              <option value="vn">VN</option>
+              <option value="rx">RX</option>
+              <option value="ap">AP</option>
+            </select>
+            <select id="rankCalculatorCustomServer" aria-label="Custom server" hidden>
+              <option value="custom-akatsuki">Akatsuki</option>
+              <option value="custom-ezppfarm">EZPPFarm</option>
+              <option value="custom-realistik">Realistik</option>
+              <option value="custom-gatari">Gatari</option>
+              <option value="custom-titanic">Titanic</option>
+            </select>
+            <select id="rankCalculatorMonth" aria-label="Past month" hidden></select>
+            <select id="rankCalculatorSource">
+              <option value="dumps" data-i18n="installSettings.globalRankDumps">osu! data dumps</option>
+              <option value="osu-api" id="rankCalculatorOsuApi" data-i18n="osuApi.title" hidden disabled>osu! API</option>
+              <option value="osu-track" data-i18n="installSettings.globalRankPastMonths">osu!track (Past Months)</option>
+              <option value="custom-server" data-i18n="installSettings.globalRankCustomServer">Custom Server</option>
+            </select>
+          </span>
         </label>
         <label class="field" id="rankCalculatorCountryField" hidden>
           <span data-i18n="profileEdit.country">Country</span>

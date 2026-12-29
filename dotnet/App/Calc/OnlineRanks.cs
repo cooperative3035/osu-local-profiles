@@ -11,7 +11,7 @@ namespace OsuLocalProfiles.Calc;
 internal sealed record CountryRankView(long? Rank, string Country, string? Reason, string? Source = null);
 
 /// <summary>What the online rankings say of a profile in one ruleset.</summary>
-internal sealed record OnlineRankView(long? Global, CountryRankView Country);
+internal sealed record OnlineRankView(long? Global, CountryRankView Country, string? GlobalReason = null);
 
 /// <summary>
 /// Where a profile's pp places on osu!'s own performance rankings, read through osu! API v2 once the
@@ -84,7 +84,13 @@ internal sealed class OnlineRanks(Database db, OsuApi api, Action updated)
             : known is not null ? "beyond"
             : "unavailable";
         // With no answer on its way for a new pp, the app's own estimate is nearer than the last answer.
-        return new OnlineRankView(withGlobal && (samePp || waiting) ? stored?.Global : null, new CountryRankView(known?.CountryRank, code, reason));
+        var global = withGlobal && (samePp || waiting) ? stored?.Global : null;
+        var globalReason = !withGlobal ? null
+            : api.Refused ? "refused"
+            : current ? global is null ? "beyond" : null
+            : waiting ? "pending"
+            : "unavailable";
+        return new OnlineRankView(global, new CountryRankView(known?.CountryRank, code, reason), globalReason);
     }
 
     /// <summary>Every question asked so far answered, for a test.</summary>

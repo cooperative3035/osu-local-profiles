@@ -5341,6 +5341,38 @@ html.sticky-section-tabs {
   width: 68px;
 }
 
+.rank-calculator__source-controls #rankCalculatorCustomServer {
+  order: -1;
+  flex: 0 0 140px;
+  width: 140px;
+}
+
+.rank-calculator__source-controls #rankCalculatorCustomVariant {
+  order: -2;
+  flex: 0 0 68px;
+  width: 68px;
+}
+
+.rank-calculator__source-controls #rankCalculatorMonth {
+  order: -1;
+  flex: 0 0 200px;
+  width: 200px;
+}
+
+.rank-calculator__source-controls #rankCalculatorSource {
+  flex: 0 0 200px;
+  width: 200px;
+}
+
+#rankCalculatorSourceField {
+  grid-column: 1 / -1;
+}
+
+.rank-calculator__source-controls {
+  align-self: stretch;
+  flex-wrap: wrap;
+}
+
 .setting .field .global-rank-source__controls select {
   flex: 0 0 240px;
   width: 240px;

@@ -7210,9 +7210,9 @@ $('optPpCalc').onclick = () => {
 };
 $('optRankCalculator').onclick = () => {
   setMenuOpen(false);
-  openRankCalculator(mode, { country: settings.country, place: osuApiPlace() });
+  openRankCalculator(mode, { country: settings.country, place: osuApiPlace(), source: app.config?.globalRankSource });
 };
-$('settingsOpenRankCalculator').onclick = () => openRankCalculator(mode, { country: settings.country, place: osuApiPlace() });
+$('settingsOpenRankCalculator').onclick = () => openRankCalculator(mode, { country: settings.country, place: osuApiPlace(), source: app.config?.globalRankSource });
 $('settingsOpenPpCalculator').onclick = () => openPpCalculator(mode);
 
 /**

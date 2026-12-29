@@ -11,6 +11,8 @@ import { t } from './i18n.js';
 const $ = (id) => document.getElementById(id);
 
 let mode = 0;
+let rankMonths = [];
+let profileCountry = '';
 /** Counts the questions asked, so a late answer to an earlier one is dropped. */
 let asked = 0;
 
@@ -30,15 +32,54 @@ export function monthOptions(months) {
   });
 }
 
+function updateVariantOptions() {
+  const isTitanic = $('rankCalculatorCustomServer').value === 'custom-titanic';
+  for (const option of $('rankCalculatorCustomVariant').options)
+    option.disabled = isTitanic && option.value !== 'vn';
+  if (isTitanic) $('rankCalculatorCustomVariant').value = 'vn';
+}
+
+function selectedSource() {
+  const source = $('rankCalculatorSource').value;
+  if (source === 'custom-server') {
+    const server = $('rankCalculatorCustomServer').value || 'custom-akatsuki';
+    return server === 'custom-titanic' ? server : `${server}-${$('rankCalculatorCustomVariant').value || 'vn'}`;
+  }
+  return source;
+}
+
+function showSource(source) {
+  const sourceSelect = $('rankCalculatorSource');
+  const serverSelect = $('rankCalculatorCustomServer');
+  const variantSelect = $('rankCalculatorCustomVariant');
+  const monthSelect = $('rankCalculatorMonth');
+  const isMonth = /^\d{4}-\d{2}$/.test(source);
+  const isTrack = isMonth || source === 'osu-track';
+  const isCustom = source.startsWith('custom-');
+  sourceSelect.value = isTrack ? 'osu-track' : isCustom ? 'custom-server' : source;
+  monthSelect.hidden = !isTrack;
+  serverSelect.hidden = !isCustom;
+  variantSelect.hidden = !isCustom;
+  if (isMonth) monthSelect.value = source;
+  if (isCustom) {
+    const variant = /-(vn|rx|ap)$/.exec(source)?.[1];
+    serverSelect.value = variant ? source.slice(0, -variant.length - 1) : source;
+    variantSelect.value = variant ?? 'vn';
+    updateVariantOptions();
+  }
+}
+
 /** The months this mode has a curve for, and the countries. */
-async function fillChoices(country) {
+async function fillChoices(country, source) {
   const requestedMode = mode;
   const { months, countries } = await ask('/api/rank-choices', { mode: requestedMode });
   if (requestedMode !== mode) return;
+  rankMonths = months;
   const month = $('rankCalculatorMonth');
   const chosen = month.value;
-  month.replaceChildren(new Option(t('rankCalculator.now'), ''), ...monthOptions(months));
-  month.value = months.includes(chosen) ? chosen : '';
+  month.replaceChildren(...monthOptions(months));
+  month.value = months.includes(chosen) ? chosen : months[0] ?? '';
+  showSource(source);
 
   const select = $('rankCalculatorCountrySelect');
   if (select.options.length > 1) return;
@@ -69,15 +110,15 @@ function customRankSourceName(source) {
   return `${t(key)}${variant ? ` (${variant})` : ''}`;
 }
 
-async function showGlobal(question, month) {
+async function showGlobal(question, source, month) {
   let answer = null;
   try {
-    answer = await ask('/api/rank-estimate', { ...question, month });
+    answer = await ask('/api/rank-estimate', { ...question, source, month, country: profileCountry });
   } catch {
     /* said below */
   }
   return () => show('Global', answer?.rank, rankTier(answer?.rank, answer?.players),
-    answer?.rank == null ? t('rankCalculator.unavailable')
+    answer?.rank == null ? t(answer?.reason === 'beyond' ? 'rankCalculator.outsideRange' : 'rankCalculator.unavailable')
       : answer.source === 'osu-track' ? `osu!track, ${monthName(month)}`
       : answer.source === 'osu-api' ? t('osuApi.title')
       : answer.source.startsWith('custom-') ? customRankSourceName(answer.source) : t('installSettings.globalRankDumps'));
@@ -110,17 +151,16 @@ function updateDirection() {
   $('rankCalculatorRank').disabled = !inverse;
   $('rankCalculatorRank').required = inverse;
   $('rankCalculatorMonth').disabled = inverse && country;
-  if (inverse && country) $('rankCalculatorMonth').value = '';
   const label = $('rankCalculatorResultLabel');
   const key = inverse ? 'rankCalculator.pp' : 'page.globalRanking';
   label.dataset.i18n = key;
   label.textContent = t(key);
 }
 
-async function showPp(rank, month, country, place) {
+async function showPp(rank, source, month, country, place) {
   let answer = null;
   try {
-    answer = await ask('/api/rank-pp', { rank, mode, month, ...(country ? { country } : {}) });
+    answer = await ask('/api/rank-pp', { rank, mode, source, month, ...(country ? { country } : {}) });
   } catch { /* said below */ }
   return () => {
     const el = $('rankCalculatorGlobal');
@@ -140,26 +180,32 @@ async function showPp(rank, month, country, place) {
 }
 
 /** `country` is the profile's own, to start from, and `place` where the osu! API is connected. */
-export function openRankCalculator(currentMode, { country, place }) {
+export function openRankCalculator(currentMode, { country, place, source = 'dumps' }) {
   mode = currentMode;
+  profileCountry = country ?? '';
   selectMode(mode);
   clearResult();
+  const osuApiAvailable = !$('globalRankOsuApi').disabled;
+  $('rankCalculatorOsuApi').hidden = !osuApiAvailable;
+  $('rankCalculatorOsuApi').disabled = !osuApiAvailable;
   $('rankCalculatorMode').textContent = MODE_NAMES[mode];
   $('rankCalculatorModal').hidden = false;
   updateDirection();
   (inverseDirection() ? $('rankCalculatorRank') : $('rankCalculatorPp')).focus();
-  void fillChoices(country).catch(() => {});
+  void fillChoices(country, source === 'osu-api' && !osuApiAvailable ? 'dumps' : source).catch(() => {});
 
   $('rankCalculatorForm').onsubmit = async (event) => {
     event.preventDefault();
     clearResult();
     const question = asked;
     $('rankCalculatorCalculate').disabled = true;
-    const params = { pp: $('rankCalculatorPp').value, mode };
+    const source = selectedSource();
+    const month = source === 'osu-track' ? $('rankCalculatorMonth').value : '';
+    const params = { pp: $('rankCalculatorPp').value, mode, source };
     const inCountry = $('rankCalculatorUseCountry').checked;
     const inverse = inverseDirection();
     if (inverse) {
-      const put = await showPp($('rankCalculatorRank').value, $('rankCalculatorMonth').value,
+      const put = await showPp($('rankCalculatorRank').value, source, month,
         inCountry ? $('rankCalculatorCountrySelect').value : '', place);
       if (question !== asked) return;
       put();
@@ -169,7 +215,7 @@ export function openRankCalculator(currentMode, { country, place }) {
       return;
     }
     const answers = await Promise.all([
-      showGlobal(params, $('rankCalculatorMonth').value),
+      showGlobal(params, source, month),
       ...(inCountry ? [showCountry(params, $('rankCalculatorCountrySelect').value, place)] : []),
     ]);
     if (question !== asked) return;
@@ -193,9 +239,7 @@ for (const button of $('rankCalculatorModes').querySelectorAll('button')) {
     const next = Number(button.dataset.mode);
     if (next === mode) return;
     selectMode(next);
-    const month = $('rankCalculatorMonth');
-    month.replaceChildren(new Option(t('rankCalculator.now'), ''));
-    void fillChoices().catch(() => {});
+    void fillChoices($('rankCalculatorCountrySelect').value, selectedSource()).catch(() => {});
   };
 }
 
@@ -213,6 +257,24 @@ $('rankCalculatorUseCountry').onchange = () => {
   $('rankCalculatorCountryHint').hidden = !on;
   $('rankCalculatorCountrySelect').required = on;
 };
+$('rankCalculatorSource').onchange = () => {
+  const source = $('rankCalculatorSource').value;
+  const isTrack = source === 'osu-track';
+  const isCustom = source === 'custom-server';
+  $('rankCalculatorMonth').hidden = !isTrack;
+  $('rankCalculatorCustomServer').hidden = !isCustom;
+  $('rankCalculatorCustomVariant').hidden = !isCustom;
+  if (isTrack && !rankMonths.includes($('rankCalculatorMonth').value))
+    $('rankCalculatorMonth').value = rankMonths[0] ?? '';
+  if (isCustom) updateVariantOptions();
+  clearResult();
+};
+$('rankCalculatorCustomServer').onchange = () => {
+  updateVariantOptions();
+  clearResult();
+};
+$('rankCalculatorCustomVariant').onchange = clearResult;
+$('rankCalculatorMonth').onchange = clearResult;
 for (const button of $('rankCalculatorDirection').querySelectorAll('button')) {
   button.onclick = () => {
     for (const other of $('rankCalculatorDirection').querySelectorAll('button'))
@@ -221,7 +283,6 @@ for (const button of $('rankCalculatorDirection').querySelectorAll('button')) {
   };
 }
 $('rankCalculatorRank').oninput = clearResult;
-$('rankCalculatorMonth').onchange = clearResult;
 $('rankCalculatorCountrySelect').onchange = clearResult;
 $('rankCalculatorPp').oninput = clearResult;
 $('rankCalculatorClose').onclick = closeRankCalculator;

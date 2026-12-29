@@ -89,6 +89,26 @@ internal sealed class CustomServerRanks(Database db)
         }
     }
 
+    /// <summary>Read the pp at a place on the selected server's global leaderboard.</summary>
+    internal async Task<(double? Pp, string? Reason)> PpAtRank(string server, int mode, long rank)
+    {
+        if (!IsSource(server) || mode is < 0 or > 3 || rank < 1) return (null, "unavailable");
+        if (rank > MaxPosition) return (null, "beyond");
+        try
+        {
+            var selected = ParseSource(NormalizeSource(server)!);
+            var pageNumber = (int)((rank - 1) / PageSize) + 1;
+            var page = await LeaderboardPage(selected, mode, pageNumber, "");
+            var offset = (int)((rank - 1) % PageSize);
+            return offset < page.Count ? (page[offset], null) : (null, "beyond");
+        }
+        catch (Exception e) when (e is not OutOfMemoryException)
+        {
+            Console.WriteLine($"  custom server rank lookup: {e.Message}");
+            return (null, "unavailable");
+        }
+    }
+
     private async Task<long?> Estimate(string server, int mode, double pp, string country)
     {
         if (!IsSource(server) || mode is < 0 or > 3 || !double.IsFinite(pp) || pp <= 0) return null;
@@ -193,7 +213,7 @@ internal sealed class CustomServerRanks(Database db)
         else if (server is "custom-akatsuki" or "custom-realistik")
         {
             var host = server == "custom-akatsuki" ? "akatsuki.gg" : "ussr.pl";
-            doc = await GetJson($"https://{host}/api/v1/leaderboard?mode={mode}&rx={selected.Variant}&sort=pp&country={Uri.EscapeDataString(country)}&p={page}&l={PageSize}");
+            doc = await GetJson($"https://{host}/api/v1/leaderboard?mode={mode}&rx={selected.Variant}&sort=pp{countryQuery}&p={page}&l={PageSize}");
         }
         else
         {

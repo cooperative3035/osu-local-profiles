@@ -97,7 +97,8 @@ internal static class ProfileApi
         var online = opts.OnlineRanks?.View(profileId, mode is 0 or 1 or 2 or 3 ? (int)mode : -1, stats.TotalPp, isCustomServer ? "" : settings.Country, (long)settings.LinkedUserId,
             withGlobal: globalRankSource == "osu-api");
 
-        // osu!'s own ranking when asked for and answered, and the app's estimate otherwise.
+        // An explicitly selected source owns the answer. osu!'s rank list ends at 10,000,
+        // so an unranked pp total must not be presented as a data dump estimate.
         long? customRank = null;
         CountryRankView? customCountryRank = null;
         if (isCustomServer && mode is 0 or 1 or 2 or 3 && opts.CustomServerRanks is { } customRanks)
@@ -116,6 +117,8 @@ internal static class ProfileApi
         var rank = customRank is { } custom
             ? new RankEstimate(custom, globalRankSource!)
             : isCustomServer ? null
+            : globalRankSource == OnlineRankSource ? online?.Global is { } selectedOnlineRank ? new RankEstimate(selectedOnlineRank, OnlineRankSource)
+                : online?.GlobalReason == "beyond" ? Ranks.Estimate(stats.TotalPp, mode) : null
             : online?.Global is { } onlineRank ? new RankEstimate(onlineRank, OnlineRankSource) : Ranks.Estimate(stats.TotalPp, mode);
         // Historical curves only cover observed players. Their largest rank is a lower bound
         // on the population, just as the last place in a current curve estimates it.
