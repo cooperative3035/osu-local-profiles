@@ -921,7 +921,9 @@ function renderRank(data) {
 
   const country = data.countryRank;
   for (const el of [$('countryRank'), $('v2CountryRank')]) {
-    el.textContent = country?.rank ? `#${fmt(country.rank)}` : '-';
+    const beyond = !country?.rank && country?.reason === 'beyond';
+    el.textContent = country?.rank ? `#${fmt(country.rank)}` : beyond ? '#10,000+' : '-';
+    el.classList.toggle('value-display__value--beyond', beyond);
     el.title = countryRankTitle(country);
   }
 }

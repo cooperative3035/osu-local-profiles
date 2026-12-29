@@ -1192,6 +1192,8 @@
   line-height: 1.15;
 }
 
+.value-display__value--beyond { color: hsl(var(--hsl-f1)); }
+
 .value-display--rank {
   --label-font-size: var(--fs-small);
   --label-font-weight: 400;
