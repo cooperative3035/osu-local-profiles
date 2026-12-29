@@ -20,6 +20,29 @@ internal sealed class CustomServerRanks(Database db)
     }) { Timeout = TimeSpan.FromSeconds(10) };
     private readonly ConcurrentDictionary<string, Stored> answers = new(StringComparer.Ordinal);
     private sealed record Stored(double Pp, long? Rank, double At);
+    private readonly record struct ServerMode(string Server, int Variant);
+
+    /// <summary>Canonical source ids. Older server-only ids mean their vanilla leaderboard.</summary>
+    internal static string? NormalizeSource(string source) => source switch
+    {
+        "custom-akatsuki" or "custom-realistik" or "custom-gatari" or "custom-ezppfarm" => $"{source}-vn",
+        "custom-titanic" or
+        "custom-akatsuki-vn" or "custom-akatsuki-rx" or "custom-akatsuki-ap" or
+        "custom-realistik-vn" or "custom-realistik-rx" or "custom-realistik-ap" or
+        "custom-gatari-vn" or "custom-gatari-rx" or "custom-gatari-ap" or
+        "custom-ezppfarm-vn" or "custom-ezppfarm-rx" or "custom-ezppfarm-ap" => source,
+        _ => null,
+    };
+
+    internal static bool IsSource(string? source) => source is not null && NormalizeSource(source) is not null;
+
+    private static ServerMode ParseSource(string source)
+    {
+        var variant = source.EndsWith("-rx", StringComparison.Ordinal) ? 1
+            : source.EndsWith("-ap", StringComparison.Ordinal) ? 2 : 0;
+        var server = source == "custom-titanic" ? source : source[..source.LastIndexOf('-')];
+        return new(server, variant);
+    }
 
     /// <summary>Fetch or return the cached placement for a pp total.</summary>
     internal async Task<long?> Estimate(string server, int mode, double pp)
@@ -49,12 +72,13 @@ internal sealed class CustomServerRanks(Database db)
     {
         var code = CountryCodes.IsKnown(country) ? country.ToUpperInvariant() : "";
         if (code == "") return (null, "country");
-        if (mode is < 0 or > 3 || rank < 1) return (null, "unavailable");
+        if (!IsSource(server) || mode is < 0 or > 3 || rank < 1) return (null, "unavailable");
         if (rank > MaxPosition) return (null, "beyond");
         try
         {
+            var selected = ParseSource(NormalizeSource(server)!);
             var pageNumber = (int)((rank - 1) / PageSize) + 1;
-            var page = await LeaderboardPage(server, mode, pageNumber, code);
+            var page = await LeaderboardPage(selected, mode, pageNumber, code);
             var offset = (int)((rank - 1) % PageSize);
             return offset < page.Count ? (page[offset], null) : (null, "beyond");
         }
@@ -67,13 +91,15 @@ internal sealed class CustomServerRanks(Database db)
 
     private async Task<long?> Estimate(string server, int mode, double pp, string country)
     {
-        if (server is not ("custom-akatsuki" or "custom-realistik" or "custom-titanic" or "custom-gatari" or "custom-ezppfarm") || mode is < 0 or > 3 || !double.IsFinite(pp) || pp <= 0) return null;
+        if (!IsSource(server) || mode is < 0 or > 3 || !double.IsFinite(pp) || pp <= 0) return null;
+        server = NormalizeSource(server)!;
+        var selected = ParseSource(server);
         var key = $"customServerRank:{server}:{mode}{(country == "" ? "" : $":{country}")}";
         var cached = answers.GetOrAdd(key, Read);
         if (Math.Abs(cached.Pp - pp) < 0.005 && Js.Now() - cached.At < FreshMs) return cached.Rank;
-        var rank = country == "" && server is "custom-akatsuki" or "custom-realistik"
-            ? await FetchHypotheticalRank(server, mode, pp)
-            : await FetchLeaderboardRank(server, mode, pp, country);
+        var rank = country == "" && selected.Server is "custom-akatsuki" or "custom-realistik"
+            ? await FetchHypotheticalRank(selected, mode, pp)
+            : await FetchLeaderboardRank(selected, mode, pp, country);
         var stored = new Stored(pp, rank, Js.Now());
         answers[key] = stored;
         if (db.Writable)
@@ -92,12 +118,12 @@ internal sealed class CustomServerRanks(Database db)
         catch (JsonException) { return new Stored(0, null, 0); }
     }
 
-    private static async Task<long?> FetchHypotheticalRank(string server, int mode, double pp)
+    private static async Task<long?> FetchHypotheticalRank(ServerMode selected, int mode, double pp)
     {
-        var host = server == "custom-akatsuki" ? "akatsuki.gg" : "ussr.pl";
+        var host = selected.Server == "custom-akatsuki" ? "akatsuki.gg" : "ussr.pl";
         // These endpoints parse pp as an integer and reject decimal values.
         var ppText = Math.Round(pp, MidpointRounding.AwayFromZero).ToString("0", CultureInfo.InvariantCulture);
-        using var doc = await GetJson($"https://{host}/api/v1/hypothetical-rank?pp={ppText}&mode={mode}&rx=0");
+        using var doc = await GetJson($"https://{host}/api/v1/hypothetical-rank?pp={ppText}&mode={mode}&rx={selected.Variant}");
         var root = doc.RootElement;
         if (Number(Js.Get(root, "code")) is { } code && code != 200) return null;
         if (PositiveRank(Js.Get(root, "rank")) is { } rank) return rank;
@@ -106,14 +132,14 @@ internal sealed class CustomServerRanks(Database db)
         return RankFrom(root);
     }
 
-    private static async Task<long?> FetchLeaderboardRank(string server, int mode, double pp, string country)
+    private static async Task<long?> FetchLeaderboardRank(ServerMode selected, int mode, double pp, string country)
     {
         var low = 1;
         var high = 1;
         // Find an upper page whose last score reaches the requested pp, or the end.
         while (high <= MaxPosition / PageSize)
         {
-            var page = await LeaderboardPage(server, mode, high, country);
+            var page = await LeaderboardPage(selected, mode, high, country);
             // A short page is the end of the filtered leaderboard. Avoid probing a later page:
             // some servers return an error there instead of an empty page.
             if (page.Count > 0 && page.Count < PageSize && page[^1] > pp)
@@ -128,16 +154,16 @@ internal sealed class CustomServerRanks(Database db)
         while (low < high)
         {
             var middle = low + (high - low) / 2;
-            var page = await LeaderboardPage(server, mode, middle, country);
+            var page = await LeaderboardPage(selected, mode, middle, country);
             if (page.Count == 0 || page[^1] <= pp) high = middle;
             else low = middle + 1;
         }
 
-        var result = await LeaderboardPage(server, mode, low, country);
+        var result = await LeaderboardPage(selected, mode, low, country);
         if (result.Count == 0)
         {
             if (low == 1) return null;
-            var last = await LeaderboardPage(server, mode, low - 1, country);
+            var last = await LeaderboardPage(selected, mode, low - 1, country);
             return last.Count == 0 ? null : (long)(low - 2) * PageSize + last.Count + 1;
         }
         var priorPages = low - 1;
@@ -147,8 +173,9 @@ internal sealed class CustomServerRanks(Database db)
         return (long)priorPages * PageSize + within + 1;
     }
 
-    private static async Task<List<double>> LeaderboardPage(string server, int mode, int page, string country)
+    private static async Task<List<double>> LeaderboardPage(ServerMode selected, int mode, int page, string country)
     {
+        var server = selected.Server;
         JsonDocument doc;
         var countryQuery = country == "" ? "" : $"&country={Uri.EscapeDataString(country)}";
         if (server == "custom-titanic")
@@ -160,16 +187,17 @@ internal sealed class CustomServerRanks(Database db)
         else if (server == "custom-ezppfarm")
         {
             var offset = (page - 1) * PageSize;
-            doc = await GetJson($"https://api.ez-pp.farm/v1/get_leaderboard?sort=pp&mode={mode}&limit={PageSize}&offset={offset}{countryQuery}");
+            var ezMode = mode + (selected.Variant switch { 1 => 4, 2 => 8, _ => 0 });
+            doc = await GetJson($"https://api.ez-pp.farm/v1/get_leaderboard?sort=pp&mode={ezMode}&limit={PageSize}&offset={offset}{countryQuery}");
         }
         else if (server is "custom-akatsuki" or "custom-realistik")
         {
             var host = server == "custom-akatsuki" ? "akatsuki.gg" : "ussr.pl";
-            doc = await GetJson($"https://{host}/api/v1/leaderboard?mode={mode}&rx=0&sort=pp&country={Uri.EscapeDataString(country)}&p={page}&l={PageSize}");
+            doc = await GetJson($"https://{host}/api/v1/leaderboard?mode={mode}&rx={selected.Variant}&sort=pp&country={Uri.EscapeDataString(country)}&p={page}&l={PageSize}");
         }
         else
         {
-            doc = await GetJson($"https://api.gatari.pw/leaderboard/pp?m={mode}&p={page}{countryQuery}");
+            doc = await GetJson($"https://api.gatari.pw/leaderboard/pp?m={mode}&p={page}&rx={selected.Variant}{countryQuery}");
         }
         using (doc)
         {

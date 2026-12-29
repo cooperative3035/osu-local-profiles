@@ -21,8 +21,8 @@ internal static class RankEstimateApi
         var mode = ProfileApi.Mode(request);
         var month = request.Query["month"].ToString();
         var country = request.Query["country"].ToString().ToUpperInvariant();
-        var configured = AppConfig.GlobalRankSource(opts.Config["globalRankSource"]);
-        var isCustom = configured is "custom-akatsuki" or "custom-realistik" or "custom-titanic" or "custom-gatari" or "custom-ezppfarm";
+        var configured = AppConfig.GlobalRankSource(opts.Config["globalRankSource"]) ?? "dumps";
+        var isCustom = CustomServerRanks.IsSource(configured);
         var source = country != "" ? isCustom ? configured! : "osu-api" : month != "" ? "osu-track"
             : isCustom ? configured!
             : configured == "osu-api" ? "osu-api" : "dumps";
@@ -47,7 +47,7 @@ internal static class RankEstimateApi
             var pp = points is null ? null : Ranks.PpForRank(points, rank);
             return new(source, pp, pp is null ? "beyond" : null);
         }
-        if (source is "custom-akatsuki" or "custom-realistik" or "custom-titanic" or "custom-gatari" or "custom-ezppfarm") return new(source, null, "unavailable");
+        if (CustomServerRanks.IsSource(source)) return new(source, null, "unavailable");
         if (source == "osu-api" && opts.OnlineRanks is { } api)
         {
             var answer = await api.PpAtRank((int)mode, rank, "");
@@ -75,9 +75,9 @@ internal static class RankEstimateApi
     public static async Task<RankCalculatorAnswer> Global(HttpRequest request, ServerOptions opts)
     {
         var month = request.Query["month"].ToString();
-        var configured = AppConfig.GlobalRankSource(opts.Config["globalRankSource"]);
+        var configured = AppConfig.GlobalRankSource(opts.Config["globalRankSource"]) ?? "dumps";
         var source = month != "" ? "osu-track"
-            : configured is "custom-akatsuki" or "custom-realistik" or "custom-titanic" or "custom-gatari" or "custom-ezppfarm" or "osu-api" ? configured
+            : CustomServerRanks.IsSource(configured) || configured == "osu-api" ? configured
             : "dumps";
         if (!Input(request, out var pp, out var mode)) return new(source, null, "unavailable");
         if (month != "")
@@ -85,7 +85,7 @@ internal static class RankEstimateApi
             var then = RankHistory.Estimate(pp, (int)mode, month);
             return new(source, then, then is null ? "unavailable" : null, RankHistory.Players((int)mode, month));
         }
-        if (source is "custom-akatsuki" or "custom-realistik" or "custom-titanic" or "custom-gatari" or "custom-ezppfarm")
+        if (CustomServerRanks.IsSource(source))
         {
             try
             {
@@ -121,8 +121,8 @@ internal static class RankEstimateApi
         var country = request.Query["country"].ToString().ToUpperInvariant();
         if (!CountryCodes.IsKnown(country)) return new(null, "", "country");
         if (!Input(request, out var pp, out var mode)) return new(null, country, "unavailable");
-        var source = AppConfig.GlobalRankSource(opts.Config["globalRankSource"]);
-        if (source is "custom-akatsuki" or "custom-realistik" or "custom-titanic" or "custom-gatari" or "custom-ezppfarm")
+        var source = AppConfig.GlobalRankSource(opts.Config["globalRankSource"]) ?? "dumps";
+        if (CustomServerRanks.IsSource(source))
             return opts.CustomServerRanks is { } custom
                 ? await custom.EstimateCountry(source, (int)mode, pp, country)
                 : new(null, country, "unavailable");

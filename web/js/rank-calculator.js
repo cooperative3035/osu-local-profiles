@@ -62,6 +62,13 @@ function show(id, rank, tier, note) {
   $(`rankCalculator${id}Note`).textContent = note;
 }
 
+function customRankSourceName(source) {
+  const variant = /-(vn|rx|ap)$/.exec(source)?.[1];
+  const base = variant ? source.slice(0, -variant.length - 1) : source;
+  const key = ({ 'custom-akatsuki': 'rank.fromAkatsuki', 'custom-realistik': 'rank.fromRealistik', 'custom-titanic': 'rank.fromTitanic', 'custom-gatari': 'rank.fromGatari', 'custom-ezppfarm': 'rank.fromEzppfarm' })[base];
+  return `${t(key)}${variant ? ` (${variant})` : ''}`;
+}
+
 async function showGlobal(question, month) {
   let answer = null;
   try {
@@ -73,7 +80,7 @@ async function showGlobal(question, month) {
     answer?.rank == null ? t('rankCalculator.unavailable')
       : answer.source === 'osu-track' ? `osu!track, ${monthName(month)}`
       : answer.source === 'osu-api' ? t('osuApi.title')
-        : answer.source.startsWith('custom-') ? t(({ 'custom-akatsuki': 'rank.fromAkatsuki', 'custom-realistik': 'rank.fromRealistik', 'custom-titanic': 'rank.fromTitanic', 'custom-gatari': 'rank.fromGatari', 'custom-ezppfarm': 'rank.fromEzppfarm' })[answer.source]) : t('installSettings.globalRankDumps'));
+      : answer.source.startsWith('custom-') ? customRankSourceName(answer.source) : t('installSettings.globalRankDumps'));
 }
 
 async function showCountry(question, country, place) {
@@ -128,7 +135,7 @@ async function showPp(rank, month, country, place) {
     $('rankCalculatorGlobalNote').textContent = answer?.pp == null ? (why?.() ?? t('rankCalculator.unavailable'))
       : country ? countryName(country) : answer.source === 'osu-track' ? `osu!track, ${monthName(month)}`
         : answer.source === 'osu-api' ? t('osuApi.title')
-          : answer.source.startsWith('custom-') ? t(({ 'custom-akatsuki': 'rank.fromAkatsuki', 'custom-realistik': 'rank.fromRealistik', 'custom-titanic': 'rank.fromTitanic', 'custom-gatari': 'rank.fromGatari', 'custom-ezppfarm': 'rank.fromEzppfarm' })[answer.source]) : t('installSettings.globalRankDumps');
+        : answer.source.startsWith('custom-') ? customRankSourceName(answer.source) : t('installSettings.globalRankDumps');
   };
 }
 

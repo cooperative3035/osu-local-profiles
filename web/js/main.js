@@ -874,14 +874,23 @@ function renderStats(next, medalTotal, imported) {
  * spread over ~200 countries is far too thin to interpolate per country, and a made-up
  * number would be worse than an honest dash.
  */
+function customRankSourceName(source, unavailable = false) {
+  const variant = /-(vn|rx|ap)$/.exec(source)?.[1];
+  const base = variant ? source.slice(0, -variant.length - 1) : source;
+  const keys = unavailable
+    ? { 'custom-akatsuki': 'rank.noAkatsukiRank', 'custom-realistik': 'rank.noRealistikRank', 'custom-titanic': 'rank.noTitanicRank', 'custom-gatari': 'rank.noGatariRank', 'custom-ezppfarm': 'rank.noEzppfarmRank' }
+    : { 'custom-akatsuki': 'rank.fromAkatsuki', 'custom-realistik': 'rank.fromRealistik', 'custom-titanic': 'rank.fromTitanic', 'custom-gatari': 'rank.fromGatari', 'custom-ezppfarm': 'rank.fromEzppfarm' };
+  return `${t(keys[base])}${variant ? ` (${variant})` : ''}`;
+}
+
 function renderRank(data) {
   // osu-web's tier colour (issue #30): always in Show more details, and in the first view when Settings asks.
   const rankedTier = data.rank ? rankTier(data.rank.rank, data.rankSource?.players) : null;
   const title = data.rank
     ? (data.rank.dump === 'osu-api'
         ? t('rank.fromOsuApi')
-        : data.rank.dump === 'custom-akatsuki' || data.rank.dump === 'custom-realistik' || data.rank.dump === 'custom-titanic' || data.rank.dump === 'custom-gatari' || data.rank.dump === 'custom-ezppfarm'
-          ? t(({ 'custom-akatsuki': 'rank.fromAkatsuki', 'custom-realistik': 'rank.fromRealistik', 'custom-titanic': 'rank.fromTitanic', 'custom-gatari': 'rank.fromGatari', 'custom-ezppfarm': 'rank.fromEzppfarm' })[data.rank.dump])
+        : data.rank.dump.startsWith('custom-')
+          ? customRankSourceName(data.rank.dump)
         : rankMonth(data.rank) ? t('rank.fromMonth', { month: monthName(data.rank.dump) })
         : t('rank.estimatedFrom', { dump: data.rankSource?.dump ?? data.rank.dump }) +
           (data.rankSource
@@ -893,8 +902,8 @@ function renderRank(data) {
       (data.counting?.ppSource
         ? ` ${data.counting.ppSource.startsWith('rosu-pp ') ? t('rank.fromRework') : t('rank.fromSource')}`
         : '')
-    : app.config?.globalRankSource === 'custom-akatsuki' || app.config?.globalRankSource === 'custom-realistik' || app.config?.globalRankSource === 'custom-titanic' || app.config?.globalRankSource === 'custom-gatari' || app.config?.globalRankSource === 'custom-ezppfarm'
-      ? t(({ 'custom-akatsuki': 'rank.noAkatsukiRank', 'custom-realistik': 'rank.noRealistikRank', 'custom-titanic': 'rank.noTitanicRank', 'custom-gatari': 'rank.noGatariRank', 'custom-ezppfarm': 'rank.noEzppfarmRank' })[app.config.globalRankSource])
+    : app.config?.globalRankSource?.startsWith('custom-')
+      ? customRankSourceName(app.config.globalRankSource, true)
     : stats?.totalPp > 0
       ? t('rank.noCurve')
       : t('rank.noPp');
@@ -5064,9 +5073,24 @@ $('readStableMemorySetting').onchange = async () => {
   setTimeout(() => void loadState().catch(() => {}), 3500);
 };
 $('lowerGradesSetting').onchange = () => void saveInstallSetting({ lowerGrades: $('lowerGradesSetting').value });
+function updateCustomRankVariantOptions() {
+  const isTitanic = $('globalRankCustomServerSetting').value === 'custom-titanic';
+  for (const option of $('globalRankCustomVariantSetting').options) {
+    option.disabled = isTitanic && option.value !== 'vn';
+  }
+  if (isTitanic) $('globalRankCustomVariantSetting').value = 'vn';
+}
+
+function selectedCustomRankSource() {
+  const server = $('globalRankCustomServerSetting').value || 'custom-akatsuki';
+  const variant = $('globalRankCustomVariantSetting').value || 'vn';
+  return server === 'custom-titanic' ? server : `${server}-${variant}`;
+}
+
 $('globalRankSourceSetting').onchange = () => {
   const source = $('globalRankSourceSetting').value;
   if (source === 'osu-track') {
+    $('globalRankCustomVariantSetting').hidden = true;
     $('globalRankCustomServerSetting').hidden = true;
     const month = $('globalRankMonthSetting').value || rankMonths?.[0];
     if (month) {
@@ -5076,18 +5100,24 @@ $('globalRankSourceSetting').onchange = () => {
     }
   } else if (source === 'custom-server') {
     $('globalRankMonthSetting').hidden = true;
-    const server = $('globalRankCustomServerSetting').value || 'custom-akatsuki';
-    $('globalRankCustomServerSetting').value = server;
+    updateCustomRankVariantOptions();
+    const server = selectedCustomRankSource();
+    $('globalRankCustomVariantSetting').hidden = false;
     $('globalRankCustomServerSetting').hidden = false;
     void saveInstallSetting({ globalRankSource: server });
   } else {
     $('globalRankMonthSetting').hidden = true;
+    $('globalRankCustomVariantSetting').hidden = true;
     $('globalRankCustomServerSetting').hidden = true;
     void saveInstallSetting({ globalRankSource: source });
   }
 };
 $('globalRankMonthSetting').onchange = () => void saveInstallSetting({ globalRankSource: $('globalRankMonthSetting').value });
-$('globalRankCustomServerSetting').onchange = () => void saveInstallSetting({ globalRankSource: $('globalRankCustomServerSetting').value });
+$('globalRankCustomServerSetting').onchange = () => {
+  updateCustomRankVariantOptions();
+  void saveInstallSetting({ globalRankSource: selectedCustomRankSource() });
+};
+$('globalRankCustomVariantSetting').onchange = () => void saveInstallSetting({ globalRankSource: selectedCustomRankSource() });
 
 /** Global ranking source: now, osu!'s own ranking once the API is connected, or a past month. */
 let rankMonths = null;
@@ -5095,15 +5125,22 @@ async function fillRankSource() {
   const select = $('globalRankSourceSetting');
   const monthSelect = $('globalRankMonthSetting');
   const serverSelect = $('globalRankCustomServerSetting');
+  const variantSelect = $('globalRankCustomVariantSetting');
   const show = () => {
     const chosen = app.config?.globalRankSource ?? 'dumps';
     const isMonth = /^\d{4}-\d{2}$/.test(chosen);
-    const isCustom = chosen === 'custom-akatsuki' || chosen === 'custom-realistik' || chosen === 'custom-titanic' || chosen === 'custom-gatari' || chosen === 'custom-ezppfarm';
+    const isCustom = chosen.startsWith('custom-');
     select.value = isMonth ? 'osu-track' : isCustom ? 'custom-server' : chosen === 'osu-api' && $('globalRankOsuApi').disabled ? 'dumps' : chosen;
     monthSelect.hidden = !isMonth;
     serverSelect.hidden = !isCustom;
+    variantSelect.hidden = !isCustom;
     if (isMonth) monthSelect.value = chosen;
-    if (isCustom) serverSelect.value = chosen;
+    if (isCustom) {
+      const suffix = /-(vn|rx|ap)$/.exec(chosen)?.[1];
+      serverSelect.value = suffix ? chosen.slice(0, -suffix.length - 1) : chosen;
+      variantSelect.value = suffix ?? 'vn';
+      updateCustomRankVariantOptions();
+    }
   };
   show();
   try {

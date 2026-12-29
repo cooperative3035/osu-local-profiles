@@ -271,7 +271,7 @@ internal static partial class Server
                 await Json(context, new { error = "globalRankSource must be dumps, osu-api, a custom server or a month there are curves of" }, 400);
                 return;
             }
-            patch["globalRankSource"] = rankSource;
+            patch["globalRankSource"] = JsonText.From(AppConfig.GlobalRankSource(rankSource)!);
         }
         if (Js.Get(body, "tweaks") is { } tweaks)
         {

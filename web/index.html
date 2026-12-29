@@ -1186,12 +1186,17 @@
             <label class="field">
               <span data-i18n="installSettings.globalRankSource">Ranking source</span>
               <span class="global-rank-source__controls">
+                <select id="globalRankCustomVariantSetting" aria-label="Custom server mode" hidden>
+                  <option value="vn">VN</option>
+                  <option value="rx">RX</option>
+                  <option value="ap">AP</option>
+                </select>
                 <select id="globalRankCustomServerSetting" aria-label="Custom server" hidden>
                   <option value="custom-akatsuki">Akatsuki</option>
-                  <option value="custom-realistik">Realistik</option>
-                  <option value="custom-titanic">Titanic</option>
-                  <option value="custom-gatari">Gatari</option>
                   <option value="custom-ezppfarm">EZPPFarm</option>
+                  <option value="custom-realistik">Realistik</option>
+                  <option value="custom-gatari">Gatari</option>
+                  <option value="custom-titanic">Titanic</option>
                 </select>
                 <select id="globalRankMonthSetting" aria-label="Past month" hidden></select>
                 <select id="globalRankSourceSetting">

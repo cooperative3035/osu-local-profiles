@@ -5331,6 +5331,14 @@ html.sticky-section-tabs {
 
 .global-rank-source__controls #globalRankCustomServerSetting {
   order: -1;
+  flex: 0 0 160px;
+  width: 160px;
+}
+
+.global-rank-source__controls #globalRankCustomVariantSetting {
+  order: -2;
+  flex: 0 0 68px;
+  width: 68px;
 }
 
 .setting .field .global-rank-source__controls select {

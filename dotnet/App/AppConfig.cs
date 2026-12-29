@@ -336,13 +336,16 @@ internal sealed class AppConfig
     public static int? ScoreBackgroundBlur(JsonElement? value) => WholeNumber(value, MaxScoreBackgroundBlur);
 
     /// <summary>
-    /// Where the global rank comes from: <c>dumps</c>, <c>osu-api</c>, one of the custom servers, or a past month.
+    /// Where the global rank comes from: <c>dumps</c>, <c>osu-api</c>, one of the custom server modes, or a past month.
     /// </summary>
-    public static string? GlobalRankSource(JsonElement? value) =>
-        Js.IsString(value, out var source) && (source is "dumps" or "osu-api" or "custom-akatsuki" or "custom-realistik" or "custom-titanic" or "custom-gatari" or "custom-ezppfarm" || Calc.RankHistory.Has(source)) ? source : null;
+    public static string? GlobalRankSource(JsonElement? value)
+    {
+        if (!Js.IsString(value, out var source)) return null;
+        return Calc.CustomServerRanks.NormalizeSource(source) ?? (source is "dumps" or "osu-api" || Calc.RankHistory.Has(source) ? source : null);
+    }
 
     /// <summary>The past month the global rank is for, or null for today's (<see cref="Calc.Ranks.Month"/>).</summary>
-    public string? RankMonth => GlobalRankSource(this["globalRankSource"]) is { } source and not ("dumps" or "osu-api" or "custom-akatsuki" or "custom-realistik" or "custom-titanic" or "custom-gatari" or "custom-ezppfarm") ? source : null;
+    public string? RankMonth => GlobalRankSource(this["globalRankSource"]) is { } source and not ("dumps" or "osu-api") && !Calc.CustomServerRanks.IsSource(source) ? source : null;
 
     /// <summary>me!'s typeface: Inter, the page's own (<c>page</c>), or one of its choices; null for anything else.</summary>
     public static string? AboutFont(JsonElement? value) =>

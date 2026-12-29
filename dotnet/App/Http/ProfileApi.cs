@@ -93,7 +93,7 @@ internal static class ProfileApi
         var recentTotal = cache.Remember($"recentTotal:{rulesKey}:{settings.ShowIncompleteInRecent}",
             () => Stats.RecentPlayTotal(db, profileId, mode, e, settings.ShowIncompleteInRecent));
         var globalRankSource = AppConfig.GlobalRankSource(opts.Config["globalRankSource"]);
-        var isCustomServer = globalRankSource is "custom-akatsuki" or "custom-realistik" or "custom-titanic" or "custom-gatari" or "custom-ezppfarm";
+        var isCustomServer = CustomServerRanks.IsSource(globalRankSource);
         var online = opts.OnlineRanks?.View(profileId, mode is 0 or 1 or 2 or 3 ? (int)mode : -1, stats.TotalPp, isCustomServer ? "" : settings.Country, (long)settings.LinkedUserId,
             withGlobal: globalRankSource == "osu-api");
 
