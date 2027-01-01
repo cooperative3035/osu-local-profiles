@@ -45,5 +45,5 @@ test('the app carries every month in one small file', () => {
   const file = path.join(root, 'dotnet', 'App', 'Calc', 'rank-history.json.br');
   assert.ok(fs.statSync(file).size < 600_000);
   const { months } = JSON.parse(zlib.brotliDecompressSync(fs.readFileSync(file)).toString());
-  assert.equal(Object.values(months).flatMap((m) => Object.keys(m as object)).length, 515);
+  assert.equal(Object.values(months).flatMap((m) => Object.keys(m as object)).length, 555);
 });

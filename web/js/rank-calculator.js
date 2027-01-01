@@ -13,6 +13,7 @@ const $ = (id) => document.getElementById(id);
 let mode = 0;
 let rankMonths = [];
 let profileCountry = '';
+let osuApiConnected = false;
 /** Counts the questions asked, so a late answer to an earlier one is dropped. */
 let asked = 0;
 
@@ -95,6 +96,11 @@ function clearResult() {
 }
 
 const inverseDirection = () => $('rankCalculatorDirection').querySelector('[data-direction="pp"]').getAttribute('aria-pressed') === 'true';
+
+export function setRankCalculatorOsuApiConnected(connected) {
+  osuApiConnected = connected === true;
+  $('rankCalculatorOsuApi').disabled = !osuApiConnected;
+}
 
 function show(id, rank, tier, note) {
   const el = $(`rankCalculator${id}`);
@@ -185,14 +191,18 @@ export function openRankCalculator(currentMode, { country, place, source = 'dump
   profileCountry = country ?? '';
   selectMode(mode);
   clearResult();
-  const osuApiAvailable = !$('globalRankOsuApi').disabled;
-  $('rankCalculatorOsuApi').hidden = !osuApiAvailable;
+  const osuApiAvailable = osuApiConnected;
+  $('rankCalculatorOsuApi').hidden = false;
   $('rankCalculatorOsuApi').disabled = !osuApiAvailable;
   $('rankCalculatorMode').textContent = MODE_NAMES[mode];
   $('rankCalculatorModal').hidden = false;
   updateDirection();
   (inverseDirection() ? $('rankCalculatorRank') : $('rankCalculatorPp')).focus();
   void fillChoices(country, source === 'osu-api' && !osuApiAvailable ? 'dumps' : source).catch(() => {});
+  void ask('/api/osu-api', {}).then((state) => {
+    setRankCalculatorOsuApiConnected(state.connected);
+    if (rankCalculatorOpen() && source === 'osu-api' && state.connected) showSource('osu-api');
+  }).catch(() => setRankCalculatorOsuApiConnected(false));
 
   $('rankCalculatorForm').onsubmit = async (event) => {
     event.preventDefault();

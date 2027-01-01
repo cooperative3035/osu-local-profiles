@@ -828,10 +828,11 @@ graph, rank medals, rankings and exports the same month; a mode with no curve fo
 Rank medals are never stored or dated, so going back takes them away with nothing in Recent to undo;
 one imported from osu! stays. `Ranks.Today` is for what must stay current: the calculator's Now, and
 where to look in osu!'s own list. Country rank is always today's. `Calc/RankHistory.cs` reads
-`rank-history.json.br` on first use: 515 curves, 2014-05 to 2025-12, in 0.4 MB. osu!taiko, osu!catch
+`rank-history.json.br` on first use: 555 curves, 2014-05 to 2026-10, in 0.4 MB. osu!taiko, osu!catch
 and osu!mania start in 2015-08. `npm run rank:history -- <osutrack_updates_full.csv.gz>` builds it from
 osu!track's public updates: each player's newest pp and rank in a month, thinned to a curve. The
-players osu!track followed are a sample, but the ranks are osu!'s own.
+players osu!track followed are a sample, but the ranks are osu!'s own. The available export currently
+ends in October 2026, so November and December have no historical curves yet.
 
 **Each install also keeps its curves current itself** (`docs/rank-self-update.md`). When
 data.ppy.sh lists a newer dump, the app reads only the stats table out of each of a played mode's

@@ -23,7 +23,9 @@ public sealed class RankHistoryTests : IDisposable
         // osu!track followed the other modes later.
         Assert.Equal("2014-05", RankHistory.MonthsFor(0)[0]);
         Assert.Equal("2015-08", RankHistory.MonthsFor(3)[0]);
-        Assert.Equal(515, Enumerable.Range(0, 4).Sum(mode => RankHistory.MonthsFor(mode).Count));
+        Assert.Equal(555, Enumerable.Range(0, 4).Sum(mode => RankHistory.MonthsFor(mode).Count));
+        Assert.Equal("2026-10", RankHistory.MonthsFor(0)[^1]);
+        Assert.Equal("2026-10", RankHistory.MonthsFor(3)[^1]);
         for (var mode = 0; mode < 4; mode++)
         {
             foreach (var month in RankHistory.MonthsFor(mode))

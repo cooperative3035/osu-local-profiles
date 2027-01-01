@@ -73,7 +73,7 @@ import { bindOsuFolders, loadOsuFolders } from './osu-folders.js';
 import { bbcodeHtml } from './bbcode.js';
 import { buildInteractiveHtml } from './share-copy.js';
 import { forgetAnnouncedMedals, renderMedals } from './medals.js';
-import { closeRankCalculator, monthOptions, openRankCalculator, rankCalculatorOpen } from './rank-calculator.js';
+import { closeRankCalculator, monthOptions, openRankCalculator, rankCalculatorOpen, setRankCalculatorOsuApiConnected } from './rank-calculator.js';
 import { colourRank, rankTier } from './rank-tier.js';
 import { dailyChallengeBig, dailyChallengeBox, rankedPlayBox, rankedPlayCard } from './detail-stats.js';
 import {
@@ -5170,6 +5170,7 @@ async function loadOsuApi() {
 }
 
 function renderOsuApi(state) {
+  setRankCalculatorOsuApiConnected(state.connected);
   $('osuApiConnect').hidden = state.connected && !state.refused;
   $('osuApiConnected').hidden = !state.connected;
   $('globalRankOsuApi').hidden = $('globalRankOsuApi').disabled = !state.connected;
